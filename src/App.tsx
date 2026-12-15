@@ -29,9 +29,9 @@ import {
 /* ─── Dark mode hook ──────────────────────────────────────────────────── */
 
 export function useDarkMode() {
-  // Always default to dark mode for every visitor. No stored preference or
+  // Always default to light mode for every visitor. No stored preference or
   // system preference is read on load, and the choice is never persisted.
-  const [isDark, setIsDark] = useState(true);
+  const [isDark, setIsDark] = useState(false);
 
   useEffect(() => {
     const html = document.documentElement;
