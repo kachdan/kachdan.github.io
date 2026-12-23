@@ -11,6 +11,7 @@ export default defineConfig({
       input: {
         main: path.resolve(__dirname, 'index.html'),
         fieldReport: path.resolve(__dirname, 'field-report/index.html'),
+        designSystem: path.resolve(__dirname, 'design-system/index.html'),
       },
     },
   },

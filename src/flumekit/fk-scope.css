@@ -1,0 +1,41 @@
+/* Panels that show live FlumeKit components inside the portfolio frame.
+   Each panel sets data-theme so light and dark sit side by side. */
+.fk-scope {
+  background: var(--fk-color-bg-default);
+  color: var(--fk-color-text-default);
+  font-family: var(--fk-font-family-sans);
+  padding: 24px;
+  min-width: 0;
+}
+.fk-scope__mode {
+  font: 500 12px/1.4 var(--fk-font-family-sans);
+  letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--fk-color-text-muted); margin: 0 0 16px;
+}
+.fk-demo { display: grid; gap: 16px; max-width: 460px; }
+.fk-demo__buttons { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; padding-top: 4px; }
+.fk-demo__buttons > :first-child { margin-right: auto; }
+@media (min-width: 768px) and (max-width: 1279px) { .fk-demo__buttons > :first-child { margin-right: 0; } }
+.fk-lights { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.fk-lights__tile {
+  display: flex; align-items: center; justify-content: center; min-height: 88px; padding: 16px;
+  border: 1px solid var(--fk-color-border-default); border-radius: var(--fk-radius-container, 12px);
+  background: var(--fk-color-bg-surface);
+}
+.fk-lights__tile > * { width: 100%; }
+.fk-lights__tile .fk-button { width: auto; }
+.fk-urgent {
+  display: block; height: 6px; border-radius: 3px; background: var(--fk-color-status-danger-default, #c62828);
+  box-shadow: 0 0 12px 1px color-mix(in srgb, var(--fk-color-status-danger-default, #c62828) 55%, transparent);
+}
+.fk-ai {
+  display: grid; gap: 2px; padding: 10px 12px; border-radius: var(--fk-radius-container, 12px);
+  border: 1.5px solid transparent; font: 500 13px/1.4 var(--fk-font-family-sans);
+  background: linear-gradient(var(--fk-color-bg-surface), var(--fk-color-bg-surface)) padding-box,
+              linear-gradient(120deg, var(--fk-color-violet-300), var(--fk-color-blue-300)) border-box;
+}
+[data-theme="light"] .fk-ai {
+  background: linear-gradient(var(--fk-color-bg-surface), var(--fk-color-bg-surface)) padding-box,
+              linear-gradient(120deg, var(--fk-color-violet-500), var(--fk-color-blue-600)) border-box;
+}
+.fk-ai span { font-size: 11px; color: var(--fk-color-text-muted); font-weight: 400; }

@@ -1,0 +1,1 @@
+A snapshot of FlumeKit components and tokens, copied from the private kachdan/flumekit repo so the design system page can show the real components live. Refresh it by copying src/*.tsx, src/*.css, src/index.ts (no stories) and dist/tokens.css again.
