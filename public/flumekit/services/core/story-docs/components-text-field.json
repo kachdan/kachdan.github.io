@@ -1,0 +1,372 @@
+{
+  "components": {
+    "components-text-field": {
+      "id": "components-text-field",
+      "name": "TextField",
+      "path": "./src/TextField.stories.tsx",
+      "import": "import { Button, TextField } from 'flumekit';",
+      "stories": {
+        "components-text-field--default": {
+          "id": "components-text-field--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <TextField\n    label=\"Email\"\n    placeholder=\"name@example.com\"\n    hint=\"Used for sign in only.\"\n    size=\"md\"\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <TextField",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Email\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"name@example.com\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "hint",
+              "text": "\n    hint=\"Used for sign in only.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"md\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "placeholder",
+                "hint",
+                "size"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-text-field--filled": {
+          "id": "components-text-field--filled",
+          "name": "Filled",
+          "snippet": "const Filled = () => (\n  <TextField\n    label=\"Email\"\n    placeholder=\"name@example.com\"\n    hint=\"Used for sign in only.\"\n    size=\"md\"\n    defaultValue=\"dan@kachdan.com\"\n  />\n);",
+          "template": [
+            "const Filled = () => (\n  <TextField",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Email\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"name@example.com\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "hint",
+              "text": "\n    hint=\"Used for sign in only.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"md\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"dan@kachdan.com\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "placeholder",
+                "hint",
+                "size",
+                "defaultValue"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-text-field--with-error": {
+          "id": "components-text-field--with-error",
+          "name": "Error",
+          "snippet": "const WithError = () => (\n  <TextField\n    label=\"Email\"\n    placeholder=\"name@example.com\"\n    hint={undefined}\n    size=\"md\"\n    defaultValue=\"dan@\"\n    error=\"Enter an email address like name@example.com.\"\n  />\n);",
+          "template": [
+            "const WithError = () => (\n  <TextField",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Email\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"name@example.com\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "hint",
+              "text": "\n    hint={undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"md\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"dan@\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "error",
+              "text": "\n    error=\"Enter an email address like name@example.com.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "placeholder",
+                "hint",
+                "size",
+                "defaultValue",
+                "error"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-text-field--optional": {
+          "id": "components-text-field--optional",
+          "name": "Optional",
+          "snippet": "const Optional = () => (\n  <TextField\n    label=\"Company\"\n    placeholder=\"Acme Inc.\"\n    hint={undefined}\n    size=\"md\"\n    optional\n  />\n);",
+          "template": [
+            "const Optional = () => (\n  <TextField",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Company\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"Acme Inc.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "hint",
+              "text": "\n    hint={undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"md\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "optional",
+              "text": "\n    optional",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "placeholder",
+                "hint",
+                "size",
+                "optional"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-text-field--disabled": {
+          "id": "components-text-field--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <TextField\n    label=\"Email\"\n    placeholder=\"name@example.com\"\n    hint=\"Used for sign in only.\"\n    size=\"md\"\n    disabled\n  />\n);",
+          "template": [
+            "const Disabled = () => (\n  <TextField",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Email\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"name@example.com\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "hint",
+              "text": "\n    hint=\"Used for sign in only.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"md\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n    disabled",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "placeholder",
+                "hint",
+                "size",
+                "disabled"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-text-field--sizes": {
+          "id": "components-text-field--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => <div style={{ display: \"grid\", gap: 24 }}>\n  <TextField\n    placeholder=\"name@example.com\"\n    hint=\"Used for sign in only.\"\n    size=\"sm\"\n    label=\"Small\"\n  />\n  <TextField\n    placeholder=\"name@example.com\"\n    hint=\"Used for sign in only.\"\n    size=\"md\"\n    label=\"Medium\"\n  />\n  <TextField\n    placeholder=\"name@example.com\"\n    hint=\"Used for sign in only.\"\n    size=\"lg\"\n    label=\"Large\"\n  />\n</div>;",
+          "template": [
+            "const Sizes = () => <div style={{ display: \"grid\", gap: 24 }}>\n  <TextField",
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"name@example.com\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "hint",
+              "text": "\n    hint=\"Used for sign in only.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "label",
+                "placeholder",
+                "hint"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    size=\"sm\"\n    label=\"Small\"\n  />\n  <TextField",
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"name@example.com\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "hint",
+              "text": "\n    hint=\"Used for sign in only.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "label",
+                "placeholder",
+                "hint"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    size=\"md\"\n    label=\"Medium\"\n  />\n  <TextField",
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"name@example.com\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "hint",
+              "text": "\n    hint=\"Used for sign in only.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "label",
+                "placeholder",
+                "hint"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    size=\"lg\"\n    label=\"Large\"\n  />\n</div>;"
+          ]
+        },
+        "components-text-field--with-button": {
+          "id": "components-text-field--with-button",
+          "name": "Lined up with a button",
+          "snippet": "const WithButton = () => (\n  <form style={{ display: \"flex\", gap: 8, alignItems: \"flex-end\" }} onSubmit={(e) => e.preventDefault()}>\n    <div style={{ flex: 1 }}><TextField label=\"Email\" placeholder=\"name@example.com\" /></div>\n    <Button type=\"submit\">Subscribe</Button>\n  </form>\n);",
+          "template": [
+            "const WithButton = () => (\n  <form style={{ display: \"flex\", gap: 8, alignItems: \"flex-end\" }} onSubmit={(e) => e.preventDefault()}>\n    <div style={{ flex: 1 }}><TextField label=\"Email\" placeholder=\"name@example.com\" /></div>\n    <Button type=\"submit\">Subscribe</Button>\n  </form>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

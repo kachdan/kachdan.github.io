@@ -1,0 +1,121 @@
+{
+  "components": {
+    "components-badge": {
+      "id": "components-badge",
+      "name": "Badge",
+      "path": "./src/Badge.stories.tsx",
+      "import": "import { Badge } from 'flumekit';",
+      "stories": {
+        "components-badge--critical": {
+          "id": "components-badge--critical",
+          "name": "Critical",
+          "snippet": "const Critical = () => <Badge severity=\"critical\" />;",
+          "template": [
+            "const Critical = () => <Badge",
+            {
+              "kind": "attr",
+              "arg": "severity",
+              "text": " severity=\"critical\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "severity"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-badge--high": {
+          "id": "components-badge--high",
+          "name": "High",
+          "snippet": "const High = () => <Badge severity=\"high\" />;",
+          "template": [
+            "const High = () => <Badge",
+            {
+              "kind": "attr",
+              "arg": "severity",
+              "text": " severity=\"high\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "severity"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-badge--medium": {
+          "id": "components-badge--medium",
+          "name": "Medium",
+          "snippet": "const Medium = () => <Badge severity=\"medium\" />;",
+          "template": [
+            "const Medium = () => <Badge",
+            {
+              "kind": "attr",
+              "arg": "severity",
+              "text": " severity=\"medium\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "severity"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-badge--low": {
+          "id": "components-badge--low",
+          "name": "Low",
+          "snippet": "const Low = () => <Badge severity=\"low\" />;",
+          "template": [
+            "const Low = () => <Badge",
+            {
+              "kind": "attr",
+              "arg": "severity",
+              "text": " severity=\"low\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "severity"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-badge--all": {
+          "id": "components-badge--all",
+          "name": "All",
+          "snippet": "const All = () => <div style={{ display: \"flex\", gap: 12 }}><Badge severity=\"critical\" /><Badge severity=\"high\" /><Badge severity=\"medium\" /><Badge severity=\"low\" /></div>;",
+          "template": [
+            "const All = () => <div style={{ display: \"flex\", gap: 12 }}><Badge severity=\"critical\" /><Badge severity=\"high\" /><Badge severity=\"medium\" /><Badge severity=\"low\" /></div>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

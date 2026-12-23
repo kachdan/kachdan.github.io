@@ -1,0 +1,107 @@
+{
+  "components": {
+    "components-badge": {
+      "id": "components-badge",
+      "path": "./src/Badge.stories.tsx",
+      "name": "Badge",
+      "description": "Severity badge. Color is never the only signal: the word always shows.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Badge",
+        "exportName": "Badge",
+        "filePath": "src/Badge.tsx",
+        "props": {
+          "severity": {
+            "name": "severity",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"critical\" | \"high\" | \"medium\" | \"low\"",
+              "value": [
+                {
+                  "value": "\"critical\""
+                },
+                {
+                  "value": "\"high\""
+                },
+                {
+                  "value": "\"medium\""
+                },
+                {
+                  "value": "\"low\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "BadgeProps",
+              "fileName": "src/Badge.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BadgeProps",
+                "fileName": "src/Badge.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Visible word. Defaults to the severity name.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BadgeProps",
+              "fileName": "src/Badge.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BadgeProps",
+                "fileName": "src/Badge.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "severity": {
+          "name": "severity",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "\"critical\" | \"high\" | \"medium\" | \"low\"",
+            "name": "enum",
+            "value": [
+              "critical",
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"critical\" | \"high\" | \"medium\" | \"low\""
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Visible word. Defaults to the severity name.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

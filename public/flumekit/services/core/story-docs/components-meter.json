@@ -1,0 +1,117 @@
+{
+  "components": {
+    "components-meter": {
+      "id": "components-meter",
+      "name": "Meter",
+      "path": "./src/Meter.stories.tsx",
+      "import": "import { Meter } from 'flumekit';",
+      "stories": {
+        "components-meter--low": {
+          "id": "components-meter--low",
+          "name": "Low",
+          "snippet": "const Low = () => <Meter value={12} label=\"Risk score\" />;",
+          "template": [
+            "const Low = () => <Meter",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value={12}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Risk score\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-meter--medium": {
+          "id": "components-meter--medium",
+          "name": "Medium",
+          "snippet": "const Medium = () => <Meter value={58} label=\"Risk score\" />;",
+          "template": [
+            "const Medium = () => <Meter",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value={58}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Risk score\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-meter--high": {
+          "id": "components-meter--high",
+          "name": "High",
+          "snippet": "const High = () => <Meter value={98} label=\"Risk score\" />;",
+          "template": [
+            "const High = () => <Meter",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value={98}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Risk score\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-meter--column": {
+          "id": "components-meter--column",
+          "name": "In a column",
+          "snippet": "const Column = () => <div style={{ display: \"grid\", gap: 16 }}>{[98, 71, 58, 33, 12].map((v) => <Meter key={v} value={v} label={`Risk score ${v}`} />)}</div>;",
+          "template": [
+            "const Column = () => <div style={{ display: \"grid\", gap: 16 }}>{[98, 71, 58, 33, 12].map((v) => <Meter key={v} value={v} label={`Risk score ${v}`} />)}</div>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,2508 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Components Manifest</title>
+  <style>
+      :root {
+          --bg: #0b0c10;
+          --panel: #121318;
+          --muted: #9aa0a6;
+          --fg: #e8eaed;
+          --ok: #22c55e;
+          --info: #1e88e5;
+          --err: #c62828;
+          --ok-bg: #0c1a13;
+          --info-bg: #0c1624;
+          --err-bg: #1a0e0e;
+          --chip: #1f2330;
+          --border: #2b2f3a;
+          --link: #8ab4f8;
+          --active-ring: 1px; /* 1px active ring for pills and toggles */
+      }
+
+      * {
+          box-sizing: border-box;
+      }
+
+      html,
+      body {
+          margin: 0;
+          background: var(--bg);
+          color: var(--fg);
+          font: 14px/1.5 system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Ubuntu,
+          Cantarell,
+          'Helvetica Neue',
+          Arial,
+          'Noto Sans';
+      }
+
+      .wrap {
+          max-width: 1100px;
+          margin: 0 auto;
+          padding: 16px 20px;
+      }
+
+      header {
+          position: sticky;
+          top: 0;
+          backdrop-filter: blur(6px);
+          background: color-mix(in srgb, var(--bg) 84%, transparent);
+          border-bottom: 1px solid var(--border);
+          z-index: 10;
+      }
+
+      h1 {
+          font-size: 20px;
+          margin: 0 0 6px;
+      }
+
+      .summary {
+          display: flex;
+          gap: 12px;
+          flex-wrap: wrap;
+          align-items: center;
+      }
+
+      /* Top filter pills */
+      .filter-pill {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          padding: 6px 12px;
+          border: 1px solid var(--border);
+          border-radius: 999px;
+          background: var(--panel);
+          text-decoration: none;
+          cursor: pointer;
+          user-select: none;
+          color: var(--fg);
+      }
+
+      .filter-pill.ok {
+          color: #b9f6ca;
+          border-color: color-mix(in srgb, var(--ok) 55%, var(--border));
+          background: color-mix(in srgb, var(--ok) 18%, #000);
+      }
+
+      .filter-pill.info {
+          color: #b3d9ff;
+          border-color: color-mix(in srgb, var(--info) 55%, var(--border));
+          background: var(--info-bg);
+      }
+
+      .filter-pill.err {
+          color: #ff9aa0;
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+          background: var(--err-bg);
+      }
+
+      .filter-pill.all {
+          color: #d7dbe0;
+          border-color: var(--border);
+          background: var(--panel);
+      }
+
+      .filter-pill[aria-disabled='true'] {
+          cursor: default;
+          text-decoration: none;
+      }
+
+      .filter-pill:focus,
+      .filter-pill:active {
+          outline: none;
+          box-shadow: none;
+      }
+
+      /* Selected top pill ring via :target */
+      #filter-all:target ~ header .filter-pill[data-k='all'],
+      #filter-errors:target ~ header .filter-pill[data-k='errors'],
+      #filter-infos:target ~ header .filter-pill[data-k='infos'],
+      #filter-story-errors:target ~ header .filter-pill[data-k='story-errors'],
+      #filter-story-warnings:target ~ header .filter-pill[data-k='story-warnings'],
+      #filter-no-api:target ~ header .filter-pill[data-k='no-api'],
+      #filter-doc-errors:target ~ header .filter-pill[data-k='docs'],
+      #filter-docs:target ~ header .filter-pill[data-k='docs'] {
+          box-shadow: 0 0 0 var(--active-ring) currentColor;
+          border-color: currentColor;
+      }
+
+      /* Hidden targets for filtering */
+      #filter-all,
+      #filter-errors,
+      #filter-infos,
+      #filter-story-errors,
+      #filter-story-warnings,
+      #filter-no-api,
+      #filter-doc-errors,
+      #filter-docs {
+          display: none;
+      }
+
+      main {
+          padding: 36px 0 40px;
+      }
+
+      .grid {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 18px;
+      }
+
+      /* one card per row */
+
+      .card {
+          border: 1px solid var(--border);
+          background: var(--panel);
+          border-radius: 14px;
+          padding: 14px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+          /* Keep a deep-linked card clear of the sticky header when scrolled into view */
+          scroll-margin-top: 110px;
+      }
+
+      /* Highlight the card deep-linked via components.html#<manifest-id> */
+      .card:target {
+          box-shadow: 0 0 0 2px var(--info);
+          border-color: var(--info);
+      }
+
+      .head {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+      }
+
+      .title {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+      }
+
+      .title h2 {
+          font-size: 16px;
+          margin: 0;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+      }
+
+      .meta {
+          font-size: 12px;
+          color: var(--muted);
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+      }
+
+      .kv {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 6px;
+      }
+
+      .chip {
+          font-size: 12px;
+          padding: 4px 8px;
+          border-radius: 999px;
+          background: var(--chip);
+          border: 1px solid var(--border);
+      }
+
+      .hint {
+          color: var(--muted);
+          font-size: 12px;
+      }
+
+      .badges {
+          display: flex;
+          gap: 8px;
+          flex-wrap: wrap;
+      }
+
+      /* Per-card badges: labels become toggles when clickable */
+      .badge {
+          font-size: 12px;
+          padding: 3px 8px;
+          border-radius: 999px;
+          border: 1px solid var(--border);
+          background: var(--chip);
+          color: #d7dbe0;
+      }
+
+      .badge.ok {
+          color: #b9f6ca;
+          border-color: color-mix(in srgb, var(--ok) 55%, var(--border));
+      }
+
+      .badge.info {
+          color: #b3d9ff;
+          border-color: color-mix(in srgb, var(--info) 55%, var(--border));
+      }
+
+      .badge.err {
+          color: #ff9aa0;
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+      }
+
+      .snippet-warning {
+          margin-top: 8px;
+          padding: 8px 10px;
+          border-radius: 8px;
+          border: 1px solid color-mix(in srgb, var(--info) 45%, var(--border));
+          background: var(--info-bg);
+          color: #b3d9ff;
+          font-size: 12px;
+      }
+
+      .as-toggle {
+          cursor: pointer;
+      }
+
+      /* 1px ring on active toggle */
+      .tg-err:checked + label.as-toggle,
+      .tg-info:checked + label.as-toggle,
+      .tg-stories:checked + label.as-toggle,
+      .tg-docs:checked + label.as-toggle,
+      .tg-subcomponents:checked + label.as-toggle,
+      .tg-content:checked + label.as-toggle,
+      .tg-props:checked + label.as-toggle {
+          box-shadow: 0 0 0 var(--active-ring) currentColor;
+          border-color: currentColor;
+      }
+
+      /* Panels: hidden by default, shown when respective toggle checked */
+      .panels {
+          display: grid;
+          gap: 10px;
+      }
+
+      .panel {
+          display: none;
+      }
+
+      .tg-err:checked ~ .panels .panel-err {
+          display: grid;
+      }
+
+      .tg-info:checked ~ .panels .panel-info {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-stories:checked ~ .panels .panel-stories {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-docs:checked ~ .panels .panel-docs {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-subcomponents:checked ~ .panels .panel-subcomponents {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-content:checked ~ .panels .panel-content {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-props:checked ~ .panels .panel-props {
+          display: grid;
+      }
+
+      /* Colored notes for API error + info */
+      .note {
+          padding: 12px;
+          border: 1px solid var(--border);
+          border-radius: 10px;
+      }
+
+      .note.err {
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+          background: var(--err-bg);
+          color: #ffd1d4;
+      }
+
+      .note.info {
+          border-color: color-mix(in srgb, var(--info) 55%, var(--border));
+          background: var(--info-bg);
+          color: #d6e8ff;
+      }
+
+      .note.ok {
+          border-color: color-mix(in srgb, var(--ok) 55%, var(--border));
+          background: var(--ok-bg);
+          color: var(--fg);
+      }
+
+      .note-title {
+          font-weight: 600;
+          margin-bottom: 6px;
+      }
+
+      .note-body {
+          white-space: normal;
+      }
+
+      /* Story error cards */
+      .ex {
+          padding: 10px;
+          border: 1px solid var(--border);
+          border-radius: 10px;
+          background: #0f131b;
+      }
+
+      .ex.err {
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+      }
+
+      .row {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          flex-wrap: wrap;
+      }
+
+      .status-dot {
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+          display: inline-block;
+      }
+
+      .dot-ok {
+          background: var(--ok);
+      }
+
+      .dot-err {
+          background: var(--err);
+      }
+
+      .ex-name {
+          font-weight: 600;
+      }
+
+      /* Error groups (visible in errors filter) */
+      .error-groups {
+          display: none;
+          margin-bottom: 16px;
+      }
+
+      .group {
+          border: 1px solid var(--border);
+          background: var(--panel);
+          border-radius: 14px;
+          overflow: hidden;
+      }
+
+      .group + .group {
+          margin-top: 12px;
+      }
+
+      .group-header {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          padding: 12px 14px;
+          cursor: pointer;
+          border-bottom: 1px solid var(--border);
+      }
+
+      .group-header:hover {
+          background: #141722;
+      }
+
+      .group-title {
+          font-weight: 600;
+          flex: 1;
+      }
+
+      .group-count {
+          font-size: 12px;
+          color: var(--muted);
+      }
+
+      .group-cards {
+          display: none;
+          padding: 12px;
+      }
+
+      .group .card {
+          margin: 12px 0;
+      }
+
+      .group .card:first-child {
+          margin-top: 0;
+      }
+
+      .group .card:last-child {
+          margin-bottom: 0;
+      }
+
+      /* caret rotation */
+      .group-tg:checked + label .caret {
+          transform: rotate(90deg);
+      }
+
+      .caret {
+          transition: transform 0.15s ease;
+      }
+
+      /* toggle body */
+      .group-tg:checked ~ .group-cards {
+          display: block;
+      }
+
+      /* CSS-only filtering of cards via top pills */
+      #filter-errors:target ~ main .card:not(.has-error):not(.has-story-error) {
+          display: none;
+      }
+
+      #filter-infos:target ~ main .card:not(.has-info) {
+          display: none;
+      }
+
+      #filter-story-errors:target ~ main .card:not(.has-story-error) {
+          display: none;
+      }
+
+      #filter-story-warnings:target ~ main .card:not(.has-story-warning) {
+          display: none;
+      }
+
+      #filter-no-api:target ~ main .card:not(.missing-api) {
+          display: none;
+      }
+
+      #filter-doc-errors:target ~ main .card:not(.has-doc-error) {
+          display: none;
+      }
+
+      #filter-docs:target ~ main .card:has(> .tg-docs),
+      #filter-docs:target ~ main .card.is-doc {
+          display: block;
+      }
+
+      #filter-docs:target ~ main .card:not(:has(> .tg-docs)):not(.is-doc) {
+          display: none;
+      }
+
+      #filter-all:target ~ main .card {
+          display: block;
+      }
+
+      /* In errors view, hide standalone component-error cards in the regular grid (they will appear in groups) */
+      #filter-errors:target ~ main .grid .card.has-error {
+          display: none;
+      }
+
+      /* Show grouped section only in errors view */
+      #filter-errors:target ~ main .error-groups {
+          display: block;
+      }
+
+      /* Section titles */
+      .section-title {
+          font-size: 16px;
+          font-weight: 600;
+          color: var(--muted);
+          margin: 24px 0 12px;
+          padding-bottom: 8px;
+          border-bottom: 1px solid var(--border);
+      }
+      .section-title:first-child {
+          margin-top: 0;
+      }
+
+      /* When a toggle is checked, show the corresponding panel */
+      .card > .tg-err:checked ~ .panels .panel-err {
+          display: grid;
+      }
+      
+      .card > .tg-info:checked ~ .panels .panel-info {
+          display: grid;
+      }
+      
+      .card > .tg-stories:checked ~ .panels .panel-stories {
+          display: grid;
+      }
+
+      .card > .tg-docs:checked ~ .panels .panel-docs {
+          display: grid;
+      }
+
+      .card > .tg-subcomponents:checked ~ .panels .panel-subcomponents {
+          display: grid;
+      }
+
+      .card > .tg-content:checked ~ .panels .panel-content {
+          display: grid;
+      }
+
+      /* Add vertical spacing around panels only when any panel is visible */
+      .card > .tg-err:checked ~ .panels,
+      .card > .tg-info:checked ~ .panels,
+      .card > .tg-stories:checked ~ .panels,
+      .card > .tg-docs:checked ~ .panels,
+      .card > .tg-subcomponents:checked ~ .panels,
+      .card > .tg-content:checked ~ .panels,
+      .card > .tg-props:checked ~ .panels {
+          margin: 10px 0;
+      }
+
+      /* Optional: a subtle 1px ring on the active badge, using :has() if available */
+      @supports selector(.card:has(.tg-err:checked)) {
+          .card:has(.tg-err:checked) label[for$='-err'],
+          .card:has(.tg-info:checked) label[for$='-info'],
+          .card:has(.tg-stories:checked) label[for$='-stories'],
+          .card:has(.tg-docs:checked) label[for$='-docs'],
+          .card:has(.tg-subcomponents:checked) label[for$='-subcomponents'],
+          .card:has(.tg-content:checked) label[for$='-content'],
+          .card:has(.tg-props:checked) label[for$='-props'] {
+              box-shadow: 0 0 0 1px currentColor;
+              border-color: currentColor;
+          }
+      }
+
+      /* Wrap long lines in code blocks at ~120 characters */
+      pre, code {
+          font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      }
+      pre {
+          white-space: pre-wrap;
+          overflow-wrap: anywhere;
+          word-break: break-word;
+          overflow-x: auto; /* fallback for extremely long tokens */
+          margin: 8px 0 0;
+      }
+      pre > code {
+          display: block;
+          white-space: inherit;
+          overflow-wrap: inherit;
+          word-break: inherit;
+          inline-size: min(100%, 120ch);
+      }
+
+      /* MDX content container for docs */
+      .mdx-content {
+          background: #0f131b;
+          border: 1px solid var(--border);
+          border-radius: 10px;
+          padding: 12px;
+          max-height: 400px;
+          overflow-y: auto;
+          margin-top: 8px;
+      }
+  </style>
+</head>
+<body>
+<!-- Hidden targets for the top-level filters -->
+<span id="filter-all"></span>
+<span id="filter-errors"></span>
+<span id="filter-infos"></span>
+<span id="filter-story-errors"></span>
+<span id="filter-story-warnings"></span>
+<span id="filter-no-api"></span>
+<span id="filter-doc-errors"></span>
+<span id="filter-docs"></span>
+<header>
+  <div class="wrap">
+    <h1>Manifest Debugger</h1>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">13 components ok</span><a class="filter-pill info" data-k="infos" href="#filter-infos">1/13 info</a><span class="filter-pill ok" aria-disabled="true">51 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">3/51 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">2 docs ok</a></div>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <div class="note ok" style="margin-bottom: 16px;">
+              Using <code>react-component-meta</code>. Generation took <strong>0.0s</strong>.
+            </div>
+    <h2 class="section-title">Components</h2>
+    <div class="grid" role="list">
+      
+<article
+  id="components-avatar"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Avatar">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Avatar</h2>
+      <div class="badges">
+        <label for="c-0-components-avatar-props" class="badge ok as-toggle">3 prop types</label>
+        <label for="c-0-components-avatar-info" class="badge info as-toggle">1 info</label>
+        <label for="c-0-components-avatar-stories" class="badge ok as-toggle">3 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/Avatar.stories.tsx">components-avatar · ./src/Avatar.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-0-components-avatar-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-0-components-avatar-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-0-components-avatar-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">3 prop types</span>
+            </div>
+            <pre><code>Component: src/Avatar.tsx::Avatar</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * Set true when the name is already written next to it.
+ */
+decorative?: boolean = false
+
+/**
+ * Full name. Used for the initials and the accessible name.
+ */
+name: string
+
+size?: 24 | 32 | 48 = 32</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Avatar } from 'flumekit';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">32</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Size32 = () =&gt; &lt;Avatar name=&quot;Dana Reyes&quot; size={32} /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">24</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Size24 = () =&gt; &lt;Avatar name=&quot;Dana Reyes&quot; size={24} /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">48</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Size48 = () =&gt; &lt;Avatar name=&quot;Dana Reyes&quot; size={48} /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="components-badge"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Badge">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Badge</h2>
+      <div class="badges">
+        <label for="c-1-components-badge-props" class="badge ok as-toggle">2 prop types</label>
+        
+        <label for="c-1-components-badge-stories" class="badge ok as-toggle">5 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/Badge.stories.tsx">components-badge · ./src/Badge.stories.tsx</div>
+    
+    <div class="hint">Severity badge. Color is never the only signal: the word always shows.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-1-components-badge-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-1-components-badge-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">2 prop types</span>
+            </div>
+            <pre><code>Component: src/Badge.tsx::Badge</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * Visible word. Defaults to the severity name.
+ */
+children?: ReactNode
+
+severity: &quot;critical&quot; | &quot;high&quot; | &quot;medium&quot; | &quot;low&quot;</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Badge } from 'flumekit';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Critical</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Critical = () =&gt; &lt;Badge severity=&quot;critical&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">High</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const High = () =&gt; &lt;Badge severity=&quot;high&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Medium</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Medium = () =&gt; &lt;Badge severity=&quot;medium&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Low</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Low = () =&gt; &lt;Badge severity=&quot;low&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">All</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const All = () =&gt; &lt;div style={{ display: &quot;flex&quot;, gap: 12 }}&gt;&lt;Badge severity=&quot;critical&quot; /&gt;&lt;Badge severity=&quot;high&quot; /&gt;&lt;Badge severity=&quot;medium&quot; /&gt;&lt;Badge severity=&quot;low&quot; /&gt;&lt;/div&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="components-button"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Button">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Button</h2>
+      <div class="badges">
+        <label for="c-2-components-button-props" class="badge ok as-toggle">4 prop types</label>
+        
+        <label for="c-2-components-button-stories" class="badge ok as-toggle">7 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/Button.stories.tsx">components-button · ./src/Button.stories.tsx</div>
+    
+    <div class="hint">FlumeKit Button. A native &lt;button&gt;, so keyboard, focus and screen readers work by default.
+Colors, spacing, radius and type all come from FlumeKit tokens, matching the Figma component.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-2-components-button-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-2-components-button-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">4 prop types</span>
+            </div>
+            <pre><code>Component: src/Button.tsx::Button</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>children: ReactNode
+
+/**
+ * Optional icon before the label. Decorative, so it is hidden from screen readers.
+ */
+icon?: ReactNode
+
+/**
+ * Height: sm 32px, md 40px, lg 48px.
+ */
+size?: &quot;sm&quot; | &quot;md&quot; | &quot;lg&quot; = &quot;md&quot;
+
+/**
+ * Visual weight. Primary for the one main action on a screen. Danger for destructive actions like Delete.
+ */
+variant?: &quot;primary&quot; | &quot;secondary&quot; | &quot;ghost&quot; | &quot;danger&quot; = &quot;primary&quot;</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Button } from 'flumekit';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Primary</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Primary = () =&gt; (
+  &lt;Button variant=&quot;primary&quot; size=&quot;md&quot; disabled={false}&gt;
+    Save changes
+  &lt;/Button&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Danger</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Danger = () =&gt; (
+  &lt;Button variant=&quot;danger&quot; size=&quot;md&quot; disabled={false}&gt;
+    Delete project
+  &lt;/Button&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Secondary</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Secondary = () =&gt; (
+  &lt;Button variant=&quot;secondary&quot; size=&quot;md&quot; disabled={false}&gt;
+    Cancel
+  &lt;/Button&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Ghost</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Ghost = () =&gt; (
+  &lt;Button variant=&quot;ghost&quot; size=&quot;md&quot; disabled={false}&gt;
+    Add filter
+  &lt;/Button&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Sizes</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Sizes = () =&gt; &lt;div style={{ display: &quot;flex&quot;, gap: 16, alignItems: &quot;center&quot; }}&gt;
+  &lt;Button variant=&quot;primary&quot; disabled={false} size=&quot;sm&quot;&gt;Small&lt;/Button&gt;
+  &lt;Button variant=&quot;primary&quot; disabled={false} size=&quot;md&quot;&gt;Medium&lt;/Button&gt;
+  &lt;Button variant=&quot;primary&quot; disabled={false} size=&quot;lg&quot;&gt;Large&lt;/Button&gt;
+&lt;/div&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">In a dialog</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const DialogActions = () =&gt; (
+  &lt;div style={{ display: &quot;flex&quot;, gap: 8, justifyContent: &quot;flex-end&quot;, maxWidth: 400 }}&gt;
+    &lt;Button variant=&quot;secondary&quot;&gt;Cancel&lt;/Button&gt;
+    &lt;Button variant=&quot;danger&quot;&gt;Delete project&lt;/Button&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Disabled</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Disabled = () =&gt; (
+  &lt;Button variant=&quot;primary&quot; size=&quot;md&quot; disabled&gt;
+    Save changes
+  &lt;/Button&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="components-checkbox"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Checkbox">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Checkbox</h2>
+      <div class="badges">
+        <label for="c-3-components-checkbox-props" class="badge ok as-toggle">4 prop types</label>
+        
+        <label for="c-3-components-checkbox-stories" class="badge ok as-toggle">6 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/Checkbox.stories.tsx">components-checkbox · ./src/Checkbox.stories.tsx</div>
+    
+    <div class="hint">FlumeKit Checkbox. A native checkbox, styled from tokens: 16px box, mark corner 2,
+1px edge, check drawn at 2px with round ends. With a label, the whole row is the target.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-3-components-checkbox-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-3-components-checkbox-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">4 prop types</span>
+            </div>
+            <pre><code>Component: src/Checkbox.tsx::Checkbox</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * Optional line under the label.
+ */
+description?: string
+
+/**
+ * Error message. Say what happened and how to fix it.
+ */
+error?: string
+
+/**
+ * Partly selected, for a select all box.
+ */
+indeterminate?: boolean = false
+
+/**
+ * Visible label. Leave out only when the row around it names the box, then pass aria-label.
+ */
+label?: string</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Checkbox } from 'flumekit';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Unchecked</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Unchecked = () =&gt; (
+  &lt;Checkbox
+    label=&quot;Notify me about Critical alerts&quot;
+    description=&quot;Sent to your phone, day or night.&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Checked</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Checked = () =&gt; (
+  &lt;Checkbox
+    label=&quot;Notify me about Critical alerts&quot;
+    description=&quot;Sent to your phone, day or night.&quot;
+    defaultChecked
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Indeterminate</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Indeterminate = () =&gt; (
+  &lt;Checkbox label=&quot;Select all&quot; description={undefined} indeterminate /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Error</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const WithError = () =&gt; (
+  &lt;Checkbox
+    label=&quot;Notify me about Critical alerts&quot;
+    description={undefined}
+    error=&quot;Choose at least one way to be told.&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Disabled</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Disabled = () =&gt; (
+  &lt;Checkbox
+    label=&quot;Notify me about Critical alerts&quot;
+    description=&quot;Sent to your phone, day or night.&quot;
+    disabled
+    defaultChecked
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">In a table row</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const InATable = () =&gt; (
+  &lt;div style={{ display: &quot;flex&quot;, gap: 16, alignItems: &quot;center&quot; }}&gt;
+    &lt;Checkbox aria-label=&quot;Select Credential stuffing on VPN gateway&quot; defaultChecked /&gt;
+    &lt;span&gt;Credential stuffing on VPN gateway&lt;/span&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="components-incident-card"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="IncidentCard">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> IncidentCard</h2>
+      <div class="badges">
+        <label for="c-4-components-incident-card-props" class="badge ok as-toggle">8 prop types</label>
+        
+        <label for="c-4-components-incident-card-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/IncidentCard.stories.tsx">components-incident-card · ./src/IncidentCard.stories.tsx</div>
+    
+    <div class="hint">One incident on the board. Resolved cards fade so open work stands out.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-4-components-incident-card-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-4-components-incident-card-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">8 prop types</span>
+            </div>
+            <pre><code>Component: src/IncidentCard.tsx::IncidentCard</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>href?: string
+
+id: string
+
+owner: string
+
+resolved?: boolean = false
+
+scope: string
+
+severity: &quot;critical&quot; | &quot;high&quot; | &quot;medium&quot; | &quot;low&quot;
+
+title: string
+
+when: string</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { IncidentCard } from 'flumekit';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Open</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Open = () =&gt; (
+  &lt;IncidentCard
+    id=&quot;INC-111&quot;
+    title=&quot;Credential stuffing on VPN gateway&quot;
+    severity=&quot;critical&quot;
+    scope=&quot;1 gateway · 212 accounts&quot;
+    owner=&quot;Dana Reyes&quot;
+    when=&quot;Opened 22 min ago&quot;
+    href=&quot;#&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Resolved</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Resolved = () =&gt; (
+  &lt;IncidentCard
+    id=&quot;INC-111&quot;
+    title=&quot;Credential stuffing on VPN gateway&quot;
+    severity=&quot;critical&quot;
+    scope=&quot;1 gateway · 212 accounts&quot;
+    owner=&quot;Dana Reyes&quot;
+    when=&quot;Closed Monday&quot;
+    href=&quot;#&quot;
+    resolved
+  /&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="components-meter"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Meter">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Meter</h2>
+      <div class="badges">
+        <label for="c-5-components-meter-props" class="badge ok as-toggle">3 prop types</label>
+        
+        <label for="c-5-components-meter-stories" class="badge ok as-toggle">4 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/Meter.stories.tsx">components-meter · ./src/Meter.stories.tsx</div>
+    
+    <div class="hint">Score meter. The gradient belongs to the scale, so the bar reveals more of it as the value grows.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-5-components-meter-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-5-components-meter-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">3 prop types</span>
+            </div>
+            <pre><code>Component: src/Meter.tsx::Meter</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * What the score measures, read by screen readers.
+ */
+label: string
+
+/**
+ * Show the number beside the bar. On by default.
+ */
+showValue?: boolean = true
+
+/**
+ * 0 to 100.
+ */
+value: number</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Meter } from 'flumekit';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Low</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Low = () =&gt; &lt;Meter value={12} label=&quot;Risk score&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Medium</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Medium = () =&gt; &lt;Meter value={58} label=&quot;Risk score&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">High</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const High = () =&gt; &lt;Meter value={98} label=&quot;Risk score&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">In a column</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Column = () =&gt; &lt;div style={{ display: &quot;grid&quot;, gap: 16 }}&gt;{[98, 71, 58, 33, 12].map((v) =&gt; &lt;Meter key={v} value={v} label={`Risk score ${v}`} /&gt;)}&lt;/div&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="components-nav-item"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  has-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="NavItem">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> NavItem</h2>
+      <div class="badges">
+        <label for="c-6-components-nav-item-props" class="badge ok as-toggle">3 prop types</label>
+        
+        <label for="c-6-components-nav-item-stories" class="badge ok as-toggle">3 stories · 3 incomplete</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/NavItem.stories.tsx">components-nav-item · ./src/NavItem.stories.tsx</div>
+    
+    <div class="hint">One link in the side navigation. The current page gets the soft violet wash.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-6-components-nav-item-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-6-components-nav-item-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">3 prop types</span>
+            </div>
+            <pre><code>Component: src/NavItem.tsx::NavItem</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * Optional count, like open alerts.
+ */
+count?: number
+
+/**
+ * The page this link points to is the one on screen.
+ */
+current?: boolean = false
+
+icon?: ReactNode</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { NavItem } from 'flumekit';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; &lt;NavItem href=&quot;#&quot; icon={&lt;Icon /&gt;}&gt;Alerts&lt;/NavItem&gt;;</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `Icon` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Current</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>const Current = () =&gt; (
+  &lt;NavItem href=&quot;#&quot; icon={&lt;Icon /&gt;} current&gt;
+    Alerts
+  &lt;/NavItem&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `Icon` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">With count</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>const WithCount = () =&gt; (
+  &lt;NavItem href=&quot;#&quot; icon={&lt;Icon /&gt;} count={7}&gt;
+    Alerts
+  &lt;/NavItem&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `Icon` could not be resolved statically.</div>
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="components-stat-card"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="StatCard">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> StatCard</h2>
+      <div class="badges">
+        <label for="c-7-components-stat-card-props" class="badge ok as-toggle">4 prop types</label>
+        
+        <label for="c-7-components-stat-card-stories" class="badge ok as-toggle">3 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/StatCard.stories.tsx">components-stat-card · ./src/StatCard.stories.tsx</div>
+    
+    <div class="hint">One number that matters, flat, corner 12.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-7-components-stat-card-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-7-components-stat-card-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">4 prop types</span>
+            </div>
+            <pre><code>Component: src/StatCard.tsx::StatCard</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * Short line under the number, like &quot;up 12 since yesterday&quot;.
+ */
+detail?: ReactNode
+
+label: string
+
+/**
+ * Colors the detail line. Neutral by default.
+ */
+tone?: &quot;neutral&quot; | &quot;danger&quot; | &quot;success&quot; = &quot;neutral&quot;
+
+value: ReactNode</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { StatCard } from 'flumekit';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; (
+  &lt;StatCard
+    label=&quot;Open incidents&quot;
+    value={4}
+    detail=&quot;2 opened today&quot;
+    tone=&quot;neutral&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Danger</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Danger = () =&gt; (
+  &lt;StatCard
+    label=&quot;Need you now&quot;
+    value={7}
+    detail=&quot;Up 3 since this morning&quot;
+    tone=&quot;danger&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Success</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Success = () =&gt; (
+  &lt;StatCard
+    label=&quot;Devices healthy&quot;
+    value=&quot;98%&quot;
+    detail=&quot;Up 2 this week&quot;
+    tone=&quot;success&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="components-status"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Status">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Status</h2>
+      <div class="badges">
+        <label for="c-8-components-status-props" class="badge ok as-toggle">3 prop types</label>
+        
+        <label for="c-8-components-status-stories" class="badge ok as-toggle">6 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/Status.stories.tsx">components-status · ./src/Status.stories.tsx</div>
+    
+    <div class="hint">Where something stands: a ring plus a word. Different shape from Badge on purpose.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-8-components-status-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-8-components-status-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">3 prop types</span>
+            </div>
+            <pre><code>Component: src/Status.tsx::Status</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>children: ReactNode
+
+/**
+ * Filled mark for a state that took action, like Isolated. Ring otherwise.
+ */
+filled?: boolean = false
+
+tone?: &quot;default&quot; | &quot;active&quot; | &quot;warning&quot; | &quot;danger&quot; | &quot;success&quot; | &quot;muted&quot; = &quot;default&quot;</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Status } from 'flumekit';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Open</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Open = () =&gt; &lt;Status tone=&quot;default&quot;&gt;Open&lt;/Status&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Investigating</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Investigating = () =&gt; &lt;Status tone=&quot;active&quot;&gt;Investigating&lt;/Status&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">At risk</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const AtRisk = () =&gt; &lt;Status tone=&quot;warning&quot;&gt;At risk&lt;/Status&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Isolated</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Isolated = () =&gt; &lt;Status tone=&quot;danger&quot; filled&gt;Isolated&lt;/Status&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Healthy</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Healthy = () =&gt; &lt;Status tone=&quot;success&quot;&gt;Healthy&lt;/Status&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Closed by rule</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Muted = () =&gt; &lt;Status tone=&quot;muted&quot;&gt;Closed by rule&lt;/Status&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="components-switch"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Switch">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Switch</h2>
+      <div class="badges">
+        <label for="c-9-components-switch-props" class="badge ok as-toggle">2 prop types</label>
+        
+        <label for="c-9-components-switch-stories" class="badge ok as-toggle">3 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/Switch.stories.tsx">components-switch · ./src/Switch.stories.tsx</div>
+    
+    <div class="hint">For settings that take effect right away. Use a Checkbox when changes wait for Save.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-9-components-switch-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-9-components-switch-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">2 prop types</span>
+            </div>
+            <pre><code>Component: src/Switch.tsx::Switch</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>description?: ReactNode
+
+label: ReactNode</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Switch } from 'flumekit';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Off</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Off = () =&gt; (
+  &lt;Switch
+    label=&quot;Quiet known scanners&quot;
+    description=&quot;Alerts from approved scanners skip the queue.&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">On</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const On = () =&gt; (
+  &lt;Switch
+    label=&quot;Quiet known scanners&quot;
+    description=&quot;Alerts from approved scanners skip the queue.&quot;
+    defaultChecked
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Disabled</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Disabled = () =&gt; (
+  &lt;Switch
+    label=&quot;Quiet known scanners&quot;
+    description=&quot;Alerts from approved scanners skip the queue.&quot;
+    disabled
+    defaultChecked
+  /&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="components-table"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Table">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Table</h2>
+      <div class="badges">
+        <label for="c-10-components-table-props" class="badge ok as-toggle">2 prop types</label>
+        
+        <label for="c-10-components-table-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/Table.stories.tsx">components-table · ./src/Table.stories.tsx</div>
+    
+    <div class="hint">Table shell. Compose cells with Badge, Status, Meter, Avatar and Checkbox.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-10-components-table-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-10-components-table-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">2 prop types</span>
+            </div>
+            <pre><code>Component: src/Table.tsx::Table</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>caption: string
+
+children: ReactNode</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Badge, Meter, Status, Table, TableRow } from 'flumekit';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">States</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const States = () =&gt; (
+  &lt;Table caption=&quot;Alerts&quot;&gt;
+    &lt;thead&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;Alert&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Severity&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Device&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Risk&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Status&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;TableRow&gt;&lt;td&gt;Credential stuffing on VPN gateway&lt;/td&gt;&lt;td&gt;&lt;Badge severity=&quot;critical&quot; /&gt;&lt;/td&gt;&lt;td className=&quot;fk-mono&quot;&gt;vpn-gw-01&lt;/td&gt;&lt;td&gt;&lt;Meter value={98} label=&quot;Risk score&quot; /&gt;&lt;/td&gt;&lt;td&gt;&lt;Status tone=&quot;active&quot;&gt;Investigating&lt;/Status&gt;&lt;/td&gt;&lt;/TableRow&gt;
+      &lt;TableRow state=&quot;selected&quot;&gt;&lt;td&gt;New admin added outside change window&lt;/td&gt;&lt;td&gt;&lt;Badge severity=&quot;high&quot; /&gt;&lt;/td&gt;&lt;td className=&quot;fk-mono&quot;&gt;dc-02&lt;/td&gt;&lt;td&gt;&lt;Meter value={71} label=&quot;Risk score&quot; /&gt;&lt;/td&gt;&lt;td&gt;&lt;Status&gt;Open&lt;/Status&gt;&lt;/td&gt;&lt;/TableRow&gt;
+      &lt;TableRow&gt;&lt;td&gt;Unsigned driver loaded&lt;/td&gt;&lt;td&gt;&lt;Badge severity=&quot;medium&quot; /&gt;&lt;/td&gt;&lt;td className=&quot;fk-mono&quot;&gt;lt-0457&lt;/td&gt;&lt;td&gt;&lt;Meter value={44} label=&quot;Risk score&quot; /&gt;&lt;/td&gt;&lt;td&gt;&lt;Status tone=&quot;danger&quot; filled&gt;Isolated&lt;/Status&gt;&lt;/td&gt;&lt;/TableRow&gt;
+      &lt;TableRow state=&quot;quiet&quot;&gt;&lt;td&gt;Port scan from approved scanner&lt;/td&gt;&lt;td&gt;&lt;Badge severity=&quot;low&quot; /&gt;&lt;/td&gt;&lt;td className=&quot;fk-mono&quot;&gt;scan-01&lt;/td&gt;&lt;td&gt;&lt;Meter value={8} label=&quot;Risk score&quot; /&gt;&lt;/td&gt;&lt;td&gt;&lt;Status tone=&quot;muted&quot;&gt;Closed by rule&lt;/Status&gt;&lt;/td&gt;&lt;/TableRow&gt;
+    &lt;/tbody&gt;
+  &lt;/Table&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="components-tabs"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Tabs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Tabs</h2>
+      <div class="badges">
+        <label for="c-11-components-tabs-props" class="badge ok as-toggle">5 prop types</label>
+        
+        <label for="c-11-components-tabs-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/Tabs.stories.tsx">components-tabs · ./src/Tabs.stories.tsx</div>
+    
+    <div class="hint">Views of the same data. Arrow keys move between tabs.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-11-components-tabs-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-11-components-tabs-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">5 prop types</span>
+            </div>
+            <pre><code>Component: src/Tabs.tsx::Tabs</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>items: TabItem[]
+
+/**
+ * Names the tab list for screen readers.
+ */
+label: string
+
+onChange: (id: string) =&gt; void
+
+/**
+ * Id prefix for the panels this list controls: panel ids are `${panelIdPrefix}-${item.id}`.
+ */
+panelIdPrefix?: string
+
+value: string</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Tabs } from 'flumekit';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">With counts</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const WithCounts = () =&gt; &lt;Demo /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="components-text-field"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="TextField">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> TextField</h2>
+      <div class="badges">
+        <label for="c-12-components-text-field-props" class="badge ok as-toggle">5 prop types</label>
+        
+        <label for="c-12-components-text-field-stories" class="badge ok as-toggle">7 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/TextField.stories.tsx">components-text-field · ./src/TextField.stories.tsx</div>
+    
+    <div class="hint">FlumeKit TextField: label, field, hint and error as one piece, so they are always wired together.
+A native &lt;input&gt;, labelled by &lt;label&gt;, with hint and error linked through aria-describedby.
+Every value comes from FlumeKit tokens, matching the Figma component.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-12-components-text-field-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-12-components-text-field-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">5 prop types</span>
+            </div>
+            <pre><code>Component: src/TextField.tsx::TextField</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * Error message. Say what happened and how to fix it. Turns the field into its error state.
+ */
+error?: string
+
+/**
+ * Short help under the label&#39;s field, for format or limits.
+ */
+hint?: string
+
+/**
+ * Always visible. A placeholder is never the label.
+ */
+label: string
+
+/**
+ * Adds &quot;(optional)&quot; to the label. Fields are required by default, so only the exceptions are marked.
+ */
+optional?: boolean
+
+/**
+ * Height: sm 32px, md 40px, lg 48px. Same heights as Button, so they line up in a row.
+ */
+size?: &quot;sm&quot; | &quot;md&quot; | &quot;lg&quot; = &quot;md&quot;</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Button, TextField } from 'flumekit';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; (
+  &lt;TextField
+    label=&quot;Email&quot;
+    placeholder=&quot;name@example.com&quot;
+    hint=&quot;Used for sign in only.&quot;
+    size=&quot;md&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Filled</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Filled = () =&gt; (
+  &lt;TextField
+    label=&quot;Email&quot;
+    placeholder=&quot;name@example.com&quot;
+    hint=&quot;Used for sign in only.&quot;
+    size=&quot;md&quot;
+    defaultValue=&quot;dan@kachdan.com&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Error</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const WithError = () =&gt; (
+  &lt;TextField
+    label=&quot;Email&quot;
+    placeholder=&quot;name@example.com&quot;
+    hint={undefined}
+    size=&quot;md&quot;
+    defaultValue=&quot;dan@&quot;
+    error=&quot;Enter an email address like name@example.com.&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Optional</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Optional = () =&gt; (
+  &lt;TextField
+    label=&quot;Company&quot;
+    placeholder=&quot;Acme Inc.&quot;
+    hint={undefined}
+    size=&quot;md&quot;
+    optional
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Disabled</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Disabled = () =&gt; (
+  &lt;TextField
+    label=&quot;Email&quot;
+    placeholder=&quot;name@example.com&quot;
+    hint=&quot;Used for sign in only.&quot;
+    size=&quot;md&quot;
+    disabled
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Sizes</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Sizes = () =&gt; &lt;div style={{ display: &quot;grid&quot;, gap: 24 }}&gt;
+  &lt;TextField
+    placeholder=&quot;name@example.com&quot;
+    hint=&quot;Used for sign in only.&quot;
+    size=&quot;sm&quot;
+    label=&quot;Small&quot;
+  /&gt;
+  &lt;TextField
+    placeholder=&quot;name@example.com&quot;
+    hint=&quot;Used for sign in only.&quot;
+    size=&quot;md&quot;
+    label=&quot;Medium&quot;
+  /&gt;
+  &lt;TextField
+    placeholder=&quot;name@example.com&quot;
+    hint=&quot;Used for sign in only.&quot;
+    size=&quot;lg&quot;
+    label=&quot;Large&quot;
+  /&gt;
+&lt;/div&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Lined up with a button</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const WithButton = () =&gt; (
+  &lt;form style={{ display: &quot;flex&quot;, gap: 8, alignItems: &quot;flex-end&quot; }} onSubmit={(e) =&gt; e.preventDefault()}&gt;
+    &lt;div style={{ flex: 1 }}&gt;&lt;TextField label=&quot;Email&quot; placeholder=&quot;name@example.com&quot; /&gt;&lt;/div&gt;
+    &lt;Button type=&quot;submit&quot;&gt;Subscribe&lt;/Button&gt;
+  &lt;/form&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+    </div>
+    
+    <h2 class="section-title">Unattached Docs</h2>
+    <div class="grid" role="list">
+      
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Start here/Built to flow</h2>
+      <div class="badges">
+        
+        <label for="doc-0-start-here-built-to-flow-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./src/docs/Introduction.mdx">start-here-built-to-flow--docs · ./src/docs/Introduction.mdx</div>
+    <div># FlumeKit **Built to flow. Quiet until it matters.** A flume is a channel that guides wat...</div>
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-0-start-here-built-to-flow-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+
+&lt;Meta title=&quot;Start here/Built to flow&quot; /&gt;
+
+# FlumeKit
+
+**Built to flow. Quiet until it matters.**
+
+A flume is a channel that guides water to where it needs to go. These rules are that channel. Every component passes through the same corners, strokes, spacing and voice, so they all arrive at the same place.
+
+Surfaces stay calm and flat. Light shows up in only 2 places: the primary button, lit from above, and layers that float, like menus and dialogs. When something stands out, it is because it is important.
+
+## The 7 rules
+
+1. **Corners follow the role, not the size.** Mark 2, control 6, container 12, overlay 16, pill fully round. A corner inside another is the outer corner minus the gap.
+2. **One stroke.** Every line is 1px. 2px only means something changed: focus, selected or error.
+3. **A 4px grid.** Inside components only 4, 8, 12, 16 and 24. Label to field 8, field to hint 4.
+4. **Three heights.** 32, 40 and 48, shared by buttons and fields so they always line up.
+5. **Focus is never hidden.** The same 2px violet ring with a 2px gap on every component.
+6. **Flat until it floats.** No shadows on cards. Shadows only on menus and dialogs.
+7. **Voice.** Sentence case. Buttons start with a verb. Errors say what happened and how to fix it. Color changes take 120ms, movement 200ms, and both turn off for reduced motion.
+
+## Light and dark, as equals
+
+Dark mode is not the light theme flipped. Each color is picked and checked on its own, so it stays calm at 9 at night in a dark room. Use the Theme button in the toolbar to switch.
+
+## For people and AI agents
+
+Every value is a token with a plain name, like `--fk-radius-control` or `--fk-color-status-danger-text`. Every component says why it exists, when to use it and when not to, so a teammate or an agent can make the right choice without asking.
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Foundations/Colors</h2>
+      <div class="badges">
+        
+        <label for="doc-1-foundations-colors-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./src/docs/Colors.mdx">foundations-colors--docs · ./src/docs/Colors.mdx</div>
+    <div># Colors Use the semantic tokens in components, never the raw palette. Each one has a ligh...</div>
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-1-foundations-colors-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ColorTable } from &quot;./ColorTable&quot;;
+
+&lt;Meta title=&quot;Foundations/Colors&quot; /&gt;
+
+# Colors
+
+Use the semantic tokens in components, never the raw palette. Each one has a light and a dark value, both checked for contrast. The swatches below follow the Theme switch in the toolbar.
+
+&lt;ColorTable /&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+    </div>
+    
+  </div>
+</main>
+</body>
+</html>  

@@ -1,0 +1,18 @@
+{
+  "components": {
+    "foundations-colors--docs": {
+      "id": "foundations-colors--docs",
+      "name": "foundations-colors--docs",
+      "docs": {
+        "foundations-colors--docs": {
+          "id": "foundations-colors--docs",
+          "name": "Docs",
+          "path": "./src/docs/Colors.mdx",
+          "title": "Foundations/Colors",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\nimport { ColorTable } from \"./ColorTable\";\n\n<Meta title=\"Foundations/Colors\" />\n\n# Colors\n\nUse the semantic tokens in components, never the raw palette. Each one has a light and a dark value, both checked for contrast. The swatches below follow the Theme switch in the toolbar.\n\n<ColorTable />\n",
+          "summary": "# Colors Use the semantic tokens in components, never the raw palette. Each one has a ligh..."
+        }
+      }
+    }
+  }
+}

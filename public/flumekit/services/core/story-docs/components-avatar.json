@@ -1,0 +1,109 @@
+{
+  "components": {
+    "components-avatar": {
+      "id": "components-avatar",
+      "name": "Avatar",
+      "path": "./src/Avatar.stories.tsx",
+      "import": "import { Avatar } from 'flumekit';",
+      "stories": {
+        "components-avatar--size-32": {
+          "id": "components-avatar--size-32",
+          "name": "32",
+          "snippet": "const Size32 = () => <Avatar name=\"Dana Reyes\" size={32} />;",
+          "template": [
+            "const Size32 = () => <Avatar",
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": " name=\"Dana Reyes\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size={32}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-avatar--size-24": {
+          "id": "components-avatar--size-24",
+          "name": "24",
+          "snippet": "const Size24 = () => <Avatar name=\"Dana Reyes\" size={24} />;",
+          "template": [
+            "const Size24 = () => <Avatar",
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": " name=\"Dana Reyes\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size={24}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-avatar--size-48": {
+          "id": "components-avatar--size-48",
+          "name": "48",
+          "snippet": "const Size48 = () => <Avatar name=\"Dana Reyes\" size={48} />;",
+          "template": [
+            "const Size48 = () => <Avatar",
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": " name=\"Dana Reyes\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size={48}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

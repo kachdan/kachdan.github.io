@@ -1,0 +1,30 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{E as t,H as n,n as r,r as i}from"./iframe-hqApl0Wd.js";import{n as a,t as o}from"./Button-B9XCkXGa.js";var s,c,l;function u(){return(u=e((()=>{s=n(),c=t(),l=s.forwardRef(function({label:e,hint:t,error:n,optional:r,size:i=`md`,id:a,className:o,disabled:l,...u},d){let f=s.useId(),p=a??`fk-tf-${f}`,m=t?`${p}-hint`:void 0,h=n?`${p}-error`:void 0,g=[m,h].filter(Boolean).join(` `)||void 0,_=[`fk-field`,`fk-field--${i}`,n?`fk-field--error`:null,l?`fk-field--disabled`:null,o].filter(Boolean).join(` `);return c.jsxs(`div`,{className:_,children:[c.jsxs(`label`,{className:`fk-field__label`,htmlFor:p,children:[e,r?c.jsx(`span`,{className:`fk-field__optional`,children:` (optional)`}):null]}),c.jsx(`input`,{ref:d,id:p,className:`fk-field__input`,"aria-invalid":n?!0:void 0,"aria-describedby":g,disabled:l,...u}),t?c.jsx(`p`,{id:m,className:`fk-field__hint`,children:t}):null,n?c.jsxs(`p`,{id:h,className:`fk-field__error`,children:[c.jsxs(`svg`,{viewBox:`0 0 16 16`,"aria-hidden":`true`,focusable:`false`,children:[c.jsx(`circle`,{cx:`8`,cy:`8`,r:`6.5`,fill:`none`,stroke:`currentColor`,strokeWidth:`1.5`}),c.jsx(`path`,{d:`M8 4.75v3.75`,stroke:`currentColor`,strokeWidth:`1.5`,strokeLinecap:`round`}),c.jsx(`circle`,{cx:`8`,cy:`11`,r:`0.9`,fill:`currentColor`})]}),n]}):null]})})})))()}var d,f,p,m,h,g,_,v,y,b;function x(){return(x=e((()=>{r(),a(),u(),d=t(),f=i.meta({title:`Components/Text field`,component:l,args:{label:`Email`,placeholder:`name@example.com`,hint:`Used for sign in only.`,size:`md`},argTypes:{size:{control:`inline-radio`,options:[`sm`,`md`,`lg`]}},decorators:[e=>d.jsx(`div`,{style:{maxWidth:320},children:d.jsx(e,{})})],parameters:{docs:{description:{component:`**Why it exists.** Label, field, hint and error come as one piece, so screen readers always connect them and nobody has to wire it by hand.
+
+**When to use.** Short, single line answers: names, emails, numbers.
+
+**When not to use.** Not for long text, use a text area. Not for picking from a known list, use a select or radio group. Never use the placeholder as the label.
+
+**Rules it follows.** Same 3 heights as Button so they line up in a row. 8 from label to field, 4 from field to hint. 1px edge that passes 3 to 1, 2px only when something changed: focus or error. 16px text at medium size so phones don't zoom in.
+
+**Voice.** Fields are required by default, so only the exceptions say (optional). Errors say what happened and how to fix it, and carry an icon so red is never the only signal.`}}}}),p=f.story({}),m=f.story({args:{defaultValue:`dan@kachdan.com`}}),h=f.story({name:`Error`,args:{defaultValue:`dan@`,hint:void 0,error:`Enter an email address like name@example.com.`}}),g=f.story({args:{label:`Company`,optional:!0,placeholder:`Acme Inc.`,hint:void 0}}),_=f.story({args:{disabled:!0}}),v=f.story({render:e=>d.jsxs(`div`,{style:{display:`grid`,gap:24},children:[d.jsx(l,{...e,size:`sm`,label:`Small`}),d.jsx(l,{...e,size:`md`,label:`Medium`}),d.jsx(l,{...e,size:`lg`,label:`Large`})]})}),y=f.story({name:`Lined up with a button`,decorators:[e=>d.jsx(`div`,{style:{maxWidth:480},children:d.jsx(e,{})})],render:()=>d.jsxs(`form`,{style:{display:`flex`,gap:8,alignItems:`flex-end`},onSubmit:e=>e.preventDefault(),children:[d.jsx(`div`,{style:{flex:1},children:d.jsx(l,{label:`Email`,placeholder:`name@example.com`})}),d.jsx(o,{type:`submit`,children:`Subscribe`})]}),parameters:{docs:{description:{story:`Same heights, so the button and the field line up without extra work.`}}}}),b=[`Default`,`Filled`,`WithError`,`Optional`,`Disabled`,`Sizes`,`WithButton`],p.input.parameters={...p.input.parameters,docs:{...p.input.parameters?.docs,source:{originalSource:`meta.story({})`,...p.input.parameters?.docs?.source}}},m.input.parameters={...m.input.parameters,docs:{...m.input.parameters?.docs,source:{originalSource:`meta.story({ args: { defaultValue: "dan@kachdan.com" } })`,...m.input.parameters?.docs?.source}}},h.input.parameters={...h.input.parameters,docs:{...h.input.parameters?.docs,source:{originalSource:`meta.story({
+  name: "Error",
+  args: { defaultValue: "dan@", hint: undefined, error: "Enter an email address like name@example.com." },
+})`,...h.input.parameters?.docs?.source}}},g.input.parameters={...g.input.parameters,docs:{...g.input.parameters?.docs,source:{originalSource:`meta.story({ args: { label: "Company", optional: true, placeholder: "Acme Inc.", hint: undefined } })`,...g.input.parameters?.docs?.source}}},_.input.parameters={..._.input.parameters,docs:{..._.input.parameters?.docs,source:{originalSource:`meta.story({ args: { disabled: true } })`,..._.input.parameters?.docs?.source}}},v.input.parameters={...v.input.parameters,docs:{...v.input.parameters?.docs,source:{originalSource:`meta.story({
+  render: (args) => (
+    <div style={{ display: "grid", gap: 24 }}>
+      <TextField {...args} size="sm" label="Small" />
+      <TextField {...args} size="md" label="Medium" />
+      <TextField {...args} size="lg" label="Large" />
+    </div>
+  ),
+})`,...v.input.parameters?.docs?.source}}},y.input.parameters={...y.input.parameters,docs:{...y.input.parameters?.docs,source:{originalSource:`meta.story({
+  name: "Lined up with a button",
+  decorators: [(Story) => <div style={{ maxWidth: 480 }}><Story /></div>],
+  render: () => (
+    <form style={{ display: "flex", gap: 8, alignItems: "flex-end" }} onSubmit={(e) => e.preventDefault()}>
+      <div style={{ flex: 1 }}><TextField label="Email" placeholder="name@example.com" /></div>
+      <Button type="submit">Subscribe</Button>
+    </form>
+  ),
+  parameters: { docs: { description: { story: "Same heights, so the button and the field line up without extra work." } } },
+})`,...y.input.parameters?.docs?.source}}}})))()}x();export{p as Default,_ as Disabled,m as Filled,g as Optional,v as Sizes,y as WithButton,h as WithError,b as __namedExportsOrder};

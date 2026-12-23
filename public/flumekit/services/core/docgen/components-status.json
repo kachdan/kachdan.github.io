@@ -1,0 +1,157 @@
+{
+  "components": {
+    "components-status": {
+      "id": "components-status",
+      "path": "./src/Status.stories.tsx",
+      "name": "Status",
+      "description": "Where something stands: a ring plus a word. Different shape from Badge on purpose.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Status",
+        "exportName": "Status",
+        "filePath": "src/Status.tsx",
+        "props": {
+          "tone": {
+            "name": "tone",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"default\" | \"active\" | \"warning\" | \"danger\" | \"success\" | \"muted\"",
+              "value": [
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"active\""
+                },
+                {
+                  "value": "\"warning\""
+                },
+                {
+                  "value": "\"danger\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"muted\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"default\""
+            },
+            "parent": {
+              "name": "StatusProps",
+              "fileName": "src/Status.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatusProps",
+                "fileName": "src/Status.tsx"
+              }
+            ]
+          },
+          "filled": {
+            "name": "filled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Filled mark for a state that took action, like Isolated. Ring otherwise.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "StatusProps",
+              "fileName": "src/Status.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatusProps",
+                "fileName": "src/Status.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatusProps",
+              "fileName": "src/Status.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatusProps",
+                "fileName": "src/Status.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "tone": {
+          "name": "tone",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"default\" | \"active\" | \"warning\" | \"danger\" | \"success\" | \"muted\"",
+            "name": "enum",
+            "value": [
+              "default",
+              "active",
+              "warning",
+              "danger",
+              "success",
+              "muted"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"default\" | \"active\" | \"warning\" | \"danger\" | \"success\" | \"muted\""
+            },
+            "defaultValue": {
+              "summary": "\"default\""
+            }
+          }
+        },
+        "filled": {
+          "name": "filled",
+          "description": "Filled mark for a state that took action, like Isolated. Ring otherwise.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

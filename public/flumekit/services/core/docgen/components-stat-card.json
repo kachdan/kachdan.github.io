@@ -1,0 +1,173 @@
+{
+  "components": {
+    "components-stat-card": {
+      "id": "components-stat-card",
+      "path": "./src/StatCard.stories.tsx",
+      "name": "StatCard",
+      "description": "One number that matters, flat, corner 12.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "StatCard",
+        "exportName": "StatCard",
+        "filePath": "src/StatCard.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatCardProps",
+              "fileName": "src/StatCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatCardProps",
+                "fileName": "src/StatCard.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatCardProps",
+              "fileName": "src/StatCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatCardProps",
+                "fileName": "src/StatCard.tsx"
+              }
+            ]
+          },
+          "detail": {
+            "name": "detail",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Short line under the number, like \"up 12 since yesterday\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatCardProps",
+              "fileName": "src/StatCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatCardProps",
+                "fileName": "src/StatCard.tsx"
+              }
+            ]
+          },
+          "tone": {
+            "name": "tone",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"neutral\" | \"danger\" | \"success\"",
+              "value": [
+                {
+                  "value": "\"neutral\""
+                },
+                {
+                  "value": "\"danger\""
+                },
+                {
+                  "value": "\"success\""
+                }
+              ]
+            },
+            "description": "Colors the detail line. Neutral by default.",
+            "defaultValue": {
+              "value": "\"neutral\""
+            },
+            "parent": {
+              "name": "StatCardProps",
+              "fileName": "src/StatCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatCardProps",
+                "fileName": "src/StatCard.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "detail": {
+          "name": "detail",
+          "description": "Short line under the number, like \"up 12 since yesterday\".",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "tone": {
+          "name": "tone",
+          "description": "Colors the detail line. Neutral by default.",
+          "type": {
+            "required": false,
+            "raw": "\"neutral\" | \"danger\" | \"success\"",
+            "name": "enum",
+            "value": [
+              "neutral",
+              "danger",
+              "success"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"neutral\" | \"danger\" | \"success\""
+            },
+            "defaultValue": {
+              "summary": "\"neutral\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

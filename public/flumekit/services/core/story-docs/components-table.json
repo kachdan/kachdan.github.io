@@ -1,0 +1,21 @@
+{
+  "components": {
+    "components-table": {
+      "id": "components-table",
+      "name": "Table",
+      "path": "./src/Table.stories.tsx",
+      "import": "import { Badge, Meter, Status, Table, TableRow } from 'flumekit';",
+      "stories": {
+        "components-table--states": {
+          "id": "components-table--states",
+          "name": "States",
+          "snippet": "const States = () => (\n  <Table caption=\"Alerts\">\n    <thead><tr><th scope=\"col\">Alert</th><th scope=\"col\">Severity</th><th scope=\"col\">Device</th><th scope=\"col\">Risk</th><th scope=\"col\">Status</th></tr></thead>\n    <tbody>\n      <TableRow><td>Credential stuffing on VPN gateway</td><td><Badge severity=\"critical\" /></td><td className=\"fk-mono\">vpn-gw-01</td><td><Meter value={98} label=\"Risk score\" /></td><td><Status tone=\"active\">Investigating</Status></td></TableRow>\n      <TableRow state=\"selected\"><td>New admin added outside change window</td><td><Badge severity=\"high\" /></td><td className=\"fk-mono\">dc-02</td><td><Meter value={71} label=\"Risk score\" /></td><td><Status>Open</Status></td></TableRow>\n      <TableRow><td>Unsigned driver loaded</td><td><Badge severity=\"medium\" /></td><td className=\"fk-mono\">lt-0457</td><td><Meter value={44} label=\"Risk score\" /></td><td><Status tone=\"danger\" filled>Isolated</Status></td></TableRow>\n      <TableRow state=\"quiet\"><td>Port scan from approved scanner</td><td><Badge severity=\"low\" /></td><td className=\"fk-mono\">scan-01</td><td><Meter value={8} label=\"Risk score\" /></td><td><Status tone=\"muted\">Closed by rule</Status></td></TableRow>\n    </tbody>\n  </Table>\n);",
+          "template": [
+            "const States = () => (\n  <Table caption=\"Alerts\">\n    <thead><tr><th scope=\"col\">Alert</th><th scope=\"col\">Severity</th><th scope=\"col\">Device</th><th scope=\"col\">Risk</th><th scope=\"col\">Status</th></tr></thead>\n    <tbody>\n      <TableRow><td>Credential stuffing on VPN gateway</td><td><Badge severity=\"critical\" /></td><td className=\"fk-mono\">vpn-gw-01</td><td><Meter value={98} label=\"Risk score\" /></td><td><Status tone=\"active\">Investigating</Status></td></TableRow>\n      <TableRow state=\"selected\"><td>New admin added outside change window</td><td><Badge severity=\"high\" /></td><td className=\"fk-mono\">dc-02</td><td><Meter value={71} label=\"Risk score\" /></td><td><Status>Open</Status></td></TableRow>\n      <TableRow><td>Unsigned driver loaded</td><td><Badge severity=\"medium\" /></td><td className=\"fk-mono\">lt-0457</td><td><Meter value={44} label=\"Risk score\" /></td><td><Status tone=\"danger\" filled>Isolated</Status></td></TableRow>\n      <TableRow state=\"quiet\"><td>Port scan from approved scanner</td><td><Badge severity=\"low\" /></td><td className=\"fk-mono\">scan-01</td><td><Meter value={8} label=\"Risk score\" /></td><td><Status tone=\"muted\">Closed by rule</Status></td></TableRow>\n    </tbody>\n  </Table>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

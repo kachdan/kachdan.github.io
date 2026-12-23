@@ -1,0 +1,7 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{n as t,r as n}from"./iframe-hqApl0Wd.js";import{n as r,t as i}from"./Avatar-0_m8pNqN.js";var a,o,s,c,l;function u(){return(u=e((()=>{t(),r(),a=n.meta({title:`Components/Avatar`,component:i,args:{name:`Dana Reyes`,size:32},parameters:{docs:{description:{component:`**Why it exists.** To show a person fast, by initials.
+
+**When to use.** 24 in cards, 32 in tables, 48 in profile headers.
+
+**When not to use.** As the only label. Write the name next to it, and set decorative when you do.
+
+**Rules it follows.** Pill corner, soft violet tint, medium weight initials. Names in examples are made up.`}}}}),o=a.story({name:`32`}),s=a.story({name:`24`,args:{size:24}}),c=a.story({name:`48`,args:{size:48}}),l=[`Size32`,`Size24`,`Size48`],o.input.parameters={...o.input.parameters,docs:{...o.input.parameters?.docs,source:{originalSource:`meta.story({ name: "32" })`,...o.input.parameters?.docs?.source}}},s.input.parameters={...s.input.parameters,docs:{...s.input.parameters?.docs,source:{originalSource:`meta.story({ name: "24", args: { size: 24 } })`,...s.input.parameters?.docs?.source}}},c.input.parameters={...c.input.parameters,docs:{...c.input.parameters?.docs,source:{originalSource:`meta.story({ name: "48", args: { size: 48 } })`,...c.input.parameters?.docs?.source}}}})))()}u();export{s as Size24,o as Size32,c as Size48,l as __namedExportsOrder};

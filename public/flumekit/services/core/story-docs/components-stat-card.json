@@ -1,0 +1,151 @@
+{
+  "components": {
+    "components-stat-card": {
+      "id": "components-stat-card",
+      "name": "StatCard",
+      "path": "./src/StatCard.stories.tsx",
+      "import": "import { StatCard } from 'flumekit';",
+      "stories": {
+        "components-stat-card--default": {
+          "id": "components-stat-card--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <StatCard\n    label=\"Open incidents\"\n    value={4}\n    detail=\"2 opened today\"\n    tone=\"neutral\"\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <StatCard",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Open incidents\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n    value={4}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "detail",
+              "text": "\n    detail=\"2 opened today\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "tone",
+              "text": "\n    tone=\"neutral\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "value",
+                "detail",
+                "tone"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-stat-card--danger": {
+          "id": "components-stat-card--danger",
+          "name": "Danger",
+          "snippet": "const Danger = () => (\n  <StatCard\n    label=\"Need you now\"\n    value={7}\n    detail=\"Up 3 since this morning\"\n    tone=\"danger\"\n  />\n);",
+          "template": [
+            "const Danger = () => (\n  <StatCard",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Need you now\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n    value={7}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "detail",
+              "text": "\n    detail=\"Up 3 since this morning\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "tone",
+              "text": "\n    tone=\"danger\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "value",
+                "detail",
+                "tone"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-stat-card--success": {
+          "id": "components-stat-card--success",
+          "name": "Success",
+          "snippet": "const Success = () => (\n  <StatCard\n    label=\"Devices healthy\"\n    value=\"98%\"\n    detail=\"Up 2 this week\"\n    tone=\"success\"\n  />\n);",
+          "template": [
+            "const Success = () => (\n  <StatCard",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Devices healthy\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n    value=\"98%\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "detail",
+              "text": "\n    detail=\"Up 2 this week\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "tone",
+              "text": "\n    tone=\"success\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "value",
+                "detail",
+                "tone"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

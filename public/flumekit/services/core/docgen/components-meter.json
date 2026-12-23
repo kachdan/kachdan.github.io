@@ -1,0 +1,121 @@
+{
+  "components": {
+    "components-meter": {
+      "id": "components-meter",
+      "path": "./src/Meter.stories.tsx",
+      "name": "Meter",
+      "description": "Score meter. The gradient belongs to the scale, so the bar reveals more of it as the value grows.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Meter",
+        "exportName": "Meter",
+        "filePath": "src/Meter.tsx",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "0 to 100.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MeterProps",
+              "fileName": "src/Meter.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MeterProps",
+                "fileName": "src/Meter.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "What the score measures, read by screen readers.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MeterProps",
+              "fileName": "src/Meter.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MeterProps",
+                "fileName": "src/Meter.tsx"
+              }
+            ]
+          },
+          "showValue": {
+            "name": "showValue",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Show the number beside the bar. On by default.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "MeterProps",
+              "fileName": "src/Meter.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MeterProps",
+                "fileName": "src/Meter.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "0 to 100.",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "What the score measures, read by screen readers.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "showValue": {
+          "name": "showValue",
+          "description": "Show the number beside the bar. On by default.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        }
+      }
+    }
+  }
+}

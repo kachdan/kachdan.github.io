@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "docs": {
+    "start-here-built-to-flow--docs": {
+      "id": "start-here-built-to-flow--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/start-here-built-to-flow--docs.json#/components/start-here-built-to-flow--docs/docs/start-here-built-to-flow--docs"
+      },
+      "title": "Start here/Built to flow",
+      "summary": "# FlumeKit **Built to flow. Quiet until it matters.** A flume is a channel that guides wat..."
+    },
+    "foundations-colors--docs": {
+      "id": "foundations-colors--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/foundations-colors--docs.json#/components/foundations-colors--docs/docs/foundations-colors--docs"
+      },
+      "title": "Foundations/Colors",
+      "summary": "# Colors Use the semantic tokens in components, never the raw palette. Each one has a ligh..."
+    }
+  }
+}

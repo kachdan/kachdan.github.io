@@ -1,0 +1,149 @@
+{
+  "components": {
+    "components-nav-item": {
+      "id": "components-nav-item",
+      "name": "NavItem",
+      "path": "./src/NavItem.stories.tsx",
+      "import": "import { NavItem } from 'flumekit';",
+      "stories": {
+        "components-nav-item--default": {
+          "id": "components-nav-item--default",
+          "name": "Default",
+          "snippet": "const Default = () => <NavItem href=\"#\" icon={<Icon />}>Alerts</NavItem>;",
+          "template": [
+            "const Default = () => <NavItem",
+            {
+              "kind": "attr",
+              "arg": "href",
+              "text": " href=\"#\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": " icon={<Icon />}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "href",
+                "icon",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Alerts"
+            },
+            "</NavItem>;"
+          ],
+          "warning": "Incomplete snippet: `Icon` could not be resolved statically."
+        },
+        "components-nav-item--current": {
+          "id": "components-nav-item--current",
+          "name": "Current",
+          "snippet": "const Current = () => (\n  <NavItem href=\"#\" icon={<Icon />} current>\n    Alerts\n  </NavItem>\n);",
+          "template": [
+            "const Current = () => (\n  <NavItem",
+            {
+              "kind": "attr",
+              "arg": "href",
+              "text": " href=\"#\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": " icon={<Icon />}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "current",
+              "text": " current",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "href",
+                "icon",
+                "current",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Alerts",
+              "space": "\n    "
+            },
+            "\n  </NavItem>\n);"
+          ],
+          "warning": "Incomplete snippet: `Icon` could not be resolved statically."
+        },
+        "components-nav-item--with-count": {
+          "id": "components-nav-item--with-count",
+          "name": "With count",
+          "snippet": "const WithCount = () => (\n  <NavItem href=\"#\" icon={<Icon />} count={7}>\n    Alerts\n  </NavItem>\n);",
+          "template": [
+            "const WithCount = () => (\n  <NavItem",
+            {
+              "kind": "attr",
+              "arg": "href",
+              "text": " href=\"#\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": " icon={<Icon />}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "count",
+              "text": " count={7}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "href",
+                "icon",
+                "count",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Alerts",
+              "space": "\n    "
+            },
+            "\n  </NavItem>\n);"
+          ],
+          "warning": "Incomplete snippet: `Icon` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

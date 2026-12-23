@@ -1,0 +1,212 @@
+{
+  "components": {
+    "components-status": {
+      "id": "components-status",
+      "name": "Status",
+      "path": "./src/Status.stories.tsx",
+      "import": "import { Status } from 'flumekit';",
+      "stories": {
+        "components-status--open": {
+          "id": "components-status--open",
+          "name": "Open",
+          "snippet": "const Open = () => <Status tone=\"default\">Open</Status>;",
+          "template": [
+            "const Open = () => <Status",
+            {
+              "kind": "attr",
+              "arg": "tone",
+              "text": " tone=\"default\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tone",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Open"
+            },
+            "</Status>;"
+          ]
+        },
+        "components-status--investigating": {
+          "id": "components-status--investigating",
+          "name": "Investigating",
+          "snippet": "const Investigating = () => <Status tone=\"active\">Investigating</Status>;",
+          "template": [
+            "const Investigating = () => <Status",
+            {
+              "kind": "attr",
+              "arg": "tone",
+              "text": " tone=\"active\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tone",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Investigating"
+            },
+            "</Status>;"
+          ]
+        },
+        "components-status--at-risk": {
+          "id": "components-status--at-risk",
+          "name": "At risk",
+          "snippet": "const AtRisk = () => <Status tone=\"warning\">At risk</Status>;",
+          "template": [
+            "const AtRisk = () => <Status",
+            {
+              "kind": "attr",
+              "arg": "tone",
+              "text": " tone=\"warning\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tone",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "At risk"
+            },
+            "</Status>;"
+          ]
+        },
+        "components-status--isolated": {
+          "id": "components-status--isolated",
+          "name": "Isolated",
+          "snippet": "const Isolated = () => <Status tone=\"danger\" filled>Isolated</Status>;",
+          "template": [
+            "const Isolated = () => <Status",
+            {
+              "kind": "attr",
+              "arg": "tone",
+              "text": " tone=\"danger\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "filled",
+              "text": " filled",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tone",
+                "filled",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Isolated"
+            },
+            "</Status>;"
+          ]
+        },
+        "components-status--healthy": {
+          "id": "components-status--healthy",
+          "name": "Healthy",
+          "snippet": "const Healthy = () => <Status tone=\"success\">Healthy</Status>;",
+          "template": [
+            "const Healthy = () => <Status",
+            {
+              "kind": "attr",
+              "arg": "tone",
+              "text": " tone=\"success\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tone",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Healthy"
+            },
+            "</Status>;"
+          ]
+        },
+        "components-status--muted": {
+          "id": "components-status--muted",
+          "name": "Closed by rule",
+          "snippet": "const Muted = () => <Status tone=\"muted\">Closed by rule</Status>;",
+          "template": [
+            "const Muted = () => <Status",
+            {
+              "kind": "attr",
+              "arg": "tone",
+              "text": " tone=\"muted\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tone",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Closed by rule"
+            },
+            "</Status>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

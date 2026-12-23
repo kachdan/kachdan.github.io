@@ -1,0 +1,134 @@
+{
+  "components": {
+    "components-nav-item": {
+      "id": "components-nav-item",
+      "path": "./src/NavItem.stories.tsx",
+      "name": "NavItem",
+      "description": "One link in the side navigation. The current page gets the soft violet wash.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "NavItem",
+        "exportName": "NavItem",
+        "filePath": "src/NavItem.tsx",
+        "props": {
+          "icon": {
+            "name": "icon",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "NavItemProps",
+              "fileName": "src/NavItem.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NavItemProps",
+                "fileName": "src/NavItem.tsx"
+              }
+            ]
+          },
+          "current": {
+            "name": "current",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "The page this link points to is the one on screen.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "NavItemProps",
+              "fileName": "src/NavItem.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NavItemProps",
+                "fileName": "src/NavItem.tsx"
+              }
+            ]
+          },
+          "count": {
+            "name": "count",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Optional count, like open alerts.",
+            "defaultValue": null,
+            "parent": {
+              "name": "NavItemProps",
+              "fileName": "src/NavItem.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NavItemProps",
+                "fileName": "src/NavItem.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "AnchorHTMLAttributes"
+            ],
+            "count": 286
+          }
+        ]
+      },
+      "argTypes": {
+        "icon": {
+          "name": "icon",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "current": {
+          "name": "current",
+          "description": "The page this link points to is the one on screen.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "count": {
+          "name": "count",
+          "description": "Optional count, like open alerts.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        }
+      }
+    }
+  }
+}

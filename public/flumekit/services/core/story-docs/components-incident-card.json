@@ -1,0 +1,154 @@
+{
+  "components": {
+    "components-incident-card": {
+      "id": "components-incident-card",
+      "name": "IncidentCard",
+      "path": "./src/IncidentCard.stories.tsx",
+      "import": "import { IncidentCard } from 'flumekit';",
+      "stories": {
+        "components-incident-card--open": {
+          "id": "components-incident-card--open",
+          "name": "Open",
+          "snippet": "const Open = () => (\n  <IncidentCard\n    id=\"INC-111\"\n    title=\"Credential stuffing on VPN gateway\"\n    severity=\"critical\"\n    scope=\"1 gateway · 212 accounts\"\n    owner=\"Dana Reyes\"\n    when=\"Opened 22 min ago\"\n    href=\"#\"\n  />\n);",
+          "template": [
+            "const Open = () => (\n  <IncidentCard",
+            {
+              "kind": "attr",
+              "arg": "id",
+              "text": "\n    id=\"INC-111\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Credential stuffing on VPN gateway\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "severity",
+              "text": "\n    severity=\"critical\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "scope",
+              "text": "\n    scope=\"1 gateway · 212 accounts\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "owner",
+              "text": "\n    owner=\"Dana Reyes\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "when",
+              "text": "\n    when=\"Opened 22 min ago\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "href",
+              "text": "\n    href=\"#\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "id",
+                "title",
+                "severity",
+                "scope",
+                "owner",
+                "when",
+                "href"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-incident-card--resolved": {
+          "id": "components-incident-card--resolved",
+          "name": "Resolved",
+          "snippet": "const Resolved = () => (\n  <IncidentCard\n    id=\"INC-111\"\n    title=\"Credential stuffing on VPN gateway\"\n    severity=\"critical\"\n    scope=\"1 gateway · 212 accounts\"\n    owner=\"Dana Reyes\"\n    when=\"Closed Monday\"\n    href=\"#\"\n    resolved\n  />\n);",
+          "template": [
+            "const Resolved = () => (\n  <IncidentCard",
+            {
+              "kind": "attr",
+              "arg": "id",
+              "text": "\n    id=\"INC-111\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Credential stuffing on VPN gateway\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "severity",
+              "text": "\n    severity=\"critical\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "scope",
+              "text": "\n    scope=\"1 gateway · 212 accounts\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "owner",
+              "text": "\n    owner=\"Dana Reyes\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "when",
+              "text": "\n    when=\"Closed Monday\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "href",
+              "text": "\n    href=\"#\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "resolved",
+              "text": "\n    resolved",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "id",
+                "title",
+                "severity",
+                "scope",
+                "owner",
+                "when",
+                "href",
+                "resolved"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,303 @@
+{
+  "components": {
+    "components-incident-card": {
+      "id": "components-incident-card",
+      "path": "./src/IncidentCard.stories.tsx",
+      "name": "IncidentCard",
+      "description": "One incident on the board. Resolved cards fade so open work stands out.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "IncidentCard",
+        "exportName": "IncidentCard",
+        "filePath": "src/IncidentCard.tsx",
+        "props": {
+          "id": {
+            "name": "id",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "IncidentCardProps",
+              "fileName": "src/IncidentCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "IncidentCardProps",
+                "fileName": "src/IncidentCard.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "IncidentCardProps",
+              "fileName": "src/IncidentCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "IncidentCardProps",
+                "fileName": "src/IncidentCard.tsx"
+              }
+            ]
+          },
+          "severity": {
+            "name": "severity",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"critical\" | \"high\" | \"medium\" | \"low\"",
+              "value": [
+                {
+                  "value": "\"critical\""
+                },
+                {
+                  "value": "\"high\""
+                },
+                {
+                  "value": "\"medium\""
+                },
+                {
+                  "value": "\"low\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "IncidentCardProps",
+              "fileName": "src/IncidentCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "IncidentCardProps",
+                "fileName": "src/IncidentCard.tsx"
+              }
+            ]
+          },
+          "scope": {
+            "name": "scope",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "IncidentCardProps",
+              "fileName": "src/IncidentCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "IncidentCardProps",
+                "fileName": "src/IncidentCard.tsx"
+              }
+            ]
+          },
+          "owner": {
+            "name": "owner",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "IncidentCardProps",
+              "fileName": "src/IncidentCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "IncidentCardProps",
+                "fileName": "src/IncidentCard.tsx"
+              }
+            ]
+          },
+          "when": {
+            "name": "when",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "IncidentCardProps",
+              "fileName": "src/IncidentCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "IncidentCardProps",
+                "fileName": "src/IncidentCard.tsx"
+              }
+            ]
+          },
+          "resolved": {
+            "name": "resolved",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "IncidentCardProps",
+              "fileName": "src/IncidentCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "IncidentCardProps",
+                "fileName": "src/IncidentCard.tsx"
+              }
+            ]
+          },
+          "href": {
+            "name": "href",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "IncidentCardProps",
+              "fileName": "src/IncidentCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "IncidentCardProps",
+                "fileName": "src/IncidentCard.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "id": {
+          "name": "id",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "severity": {
+          "name": "severity",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "\"critical\" | \"high\" | \"medium\" | \"low\"",
+            "name": "enum",
+            "value": [
+              "critical",
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"critical\" | \"high\" | \"medium\" | \"low\""
+            }
+          }
+        },
+        "scope": {
+          "name": "scope",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "owner": {
+          "name": "owner",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "when": {
+          "name": "when",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "resolved": {
+          "name": "resolved",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "href": {
+          "name": "href",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

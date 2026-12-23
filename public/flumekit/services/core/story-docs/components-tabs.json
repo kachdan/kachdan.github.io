@@ -1,0 +1,21 @@
+{
+  "components": {
+    "components-tabs": {
+      "id": "components-tabs",
+      "name": "Tabs",
+      "path": "./src/Tabs.stories.tsx",
+      "import": "import { Tabs } from 'flumekit';",
+      "stories": {
+        "components-tabs--with-counts": {
+          "id": "components-tabs--with-counts",
+          "name": "With counts",
+          "snippet": "const WithCounts = () => <Demo />;",
+          "template": [
+            "const WithCounts = () => <Demo />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

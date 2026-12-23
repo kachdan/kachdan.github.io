@@ -1,0 +1,130 @@
+{
+  "components": {
+    "components-switch": {
+      "id": "components-switch",
+      "name": "Switch",
+      "path": "./src/Switch.stories.tsx",
+      "import": "import { Switch } from 'flumekit';",
+      "stories": {
+        "components-switch--off": {
+          "id": "components-switch--off",
+          "name": "Off",
+          "snippet": "const Off = () => (\n  <Switch\n    label=\"Quiet known scanners\"\n    description=\"Alerts from approved scanners skip the queue.\"\n  />\n);",
+          "template": [
+            "const Off = () => (\n  <Switch",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Quiet known scanners\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"Alerts from approved scanners skip the queue.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "description"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-switch--on": {
+          "id": "components-switch--on",
+          "name": "On",
+          "snippet": "const On = () => (\n  <Switch\n    label=\"Quiet known scanners\"\n    description=\"Alerts from approved scanners skip the queue.\"\n    defaultChecked\n  />\n);",
+          "template": [
+            "const On = () => (\n  <Switch",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Quiet known scanners\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"Alerts from approved scanners skip the queue.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultChecked",
+              "text": "\n    defaultChecked",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "description",
+                "defaultChecked"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-switch--disabled": {
+          "id": "components-switch--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <Switch\n    label=\"Quiet known scanners\"\n    description=\"Alerts from approved scanners skip the queue.\"\n    disabled\n    defaultChecked\n  />\n);",
+          "template": [
+            "const Disabled = () => (\n  <Switch",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Quiet known scanners\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"Alerts from approved scanners skip the queue.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n    disabled",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultChecked",
+              "text": "\n    defaultChecked",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "description",
+                "disabled",
+                "defaultChecked"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

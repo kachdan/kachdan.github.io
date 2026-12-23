@@ -1,0 +1,143 @@
+{
+  "components": {
+    "components-avatar": {
+      "id": "components-avatar",
+      "path": "./src/Avatar.stories.tsx",
+      "name": "Avatar",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Avatar",
+        "exportName": "Avatar",
+        "filePath": "src/Avatar.tsx",
+        "props": {
+          "name": {
+            "name": "name",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Full name. Used for the initials and the accessible name.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AvatarProps",
+              "fileName": "src/Avatar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AvatarProps",
+                "fileName": "src/Avatar.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "24 | 32 | 48",
+              "value": [
+                {
+                  "value": "24"
+                },
+                {
+                  "value": "32"
+                },
+                {
+                  "value": "48"
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "32"
+            },
+            "parent": {
+              "name": "AvatarProps",
+              "fileName": "src/Avatar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AvatarProps",
+                "fileName": "src/Avatar.tsx"
+              }
+            ]
+          },
+          "decorative": {
+            "name": "decorative",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Set true when the name is already written next to it.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "AvatarProps",
+              "fileName": "src/Avatar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AvatarProps",
+                "fileName": "src/Avatar.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "name": {
+          "name": "name",
+          "description": "Full name. Used for the initials and the accessible name.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "24 | 32 | 48",
+            "name": "enum",
+            "value": [
+              24,
+              32,
+              48
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "24 | 32 | 48"
+            },
+            "defaultValue": {
+              "summary": "32"
+            }
+          }
+        },
+        "decorative": {
+          "name": "decorative",
+          "description": "Set true when the name is already written next to it.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

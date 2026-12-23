@@ -1,0 +1,151 @@
+{
+  "v": 1,
+  "components": {
+    "components-avatar": {
+      "id": "components-avatar",
+      "name": "Avatar",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-avatar.json#/components/components-avatar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-avatar.json#/components/components-avatar"
+      }
+    },
+    "components-badge": {
+      "id": "components-badge",
+      "name": "Badge",
+      "description": "Severity badge. Color is never the only signal: the word always shows.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-badge.json#/components/components-badge"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-badge.json#/components/components-badge"
+      }
+    },
+    "components-button": {
+      "id": "components-button",
+      "name": "Button",
+      "description": "FlumeKit Button. A native <button>, so keyboard, focus and screen readers work by default.\nColors, spacing, radius and type all come from FlumeKit tokens, matching the Figma component.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-button.json#/components/components-button"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-button.json#/components/components-button"
+      }
+    },
+    "components-checkbox": {
+      "id": "components-checkbox",
+      "name": "Checkbox",
+      "description": "FlumeKit Checkbox. A native checkbox, styled from tokens: 16px box, mark corner 2,\n1px edge, check drawn at 2px with round ends. With a label, the whole row is the target.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-checkbox.json#/components/components-checkbox"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-checkbox.json#/components/components-checkbox"
+      }
+    },
+    "components-incident-card": {
+      "id": "components-incident-card",
+      "name": "IncidentCard",
+      "description": "One incident on the board. Resolved cards fade so open work stands out.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-incident-card.json#/components/components-incident-card"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-incident-card.json#/components/components-incident-card"
+      }
+    },
+    "components-meter": {
+      "id": "components-meter",
+      "name": "Meter",
+      "description": "Score meter. The gradient belongs to the scale, so the bar reveals more of it as the value grows.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-meter.json#/components/components-meter"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-meter.json#/components/components-meter"
+      }
+    },
+    "components-nav-item": {
+      "id": "components-nav-item",
+      "name": "NavItem",
+      "description": "One link in the side navigation. The current page gets the soft violet wash.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-nav-item.json#/components/components-nav-item"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-nav-item.json#/components/components-nav-item"
+      }
+    },
+    "components-stat-card": {
+      "id": "components-stat-card",
+      "name": "StatCard",
+      "description": "One number that matters, flat, corner 12.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-stat-card.json#/components/components-stat-card"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-stat-card.json#/components/components-stat-card"
+      }
+    },
+    "components-status": {
+      "id": "components-status",
+      "name": "Status",
+      "description": "Where something stands: a ring plus a word. Different shape from Badge on purpose.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-status.json#/components/components-status"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-status.json#/components/components-status"
+      }
+    },
+    "components-switch": {
+      "id": "components-switch",
+      "name": "Switch",
+      "description": "For settings that take effect right away. Use a Checkbox when changes wait for Save.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-switch.json#/components/components-switch"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-switch.json#/components/components-switch"
+      }
+    },
+    "components-table": {
+      "id": "components-table",
+      "name": "Table",
+      "description": "Table shell. Compose cells with Badge, Status, Meter, Avatar and Checkbox.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-table.json#/components/components-table"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-table.json#/components/components-table"
+      }
+    },
+    "components-tabs": {
+      "id": "components-tabs",
+      "name": "Tabs",
+      "description": "Views of the same data. Arrow keys move between tabs.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-tabs.json#/components/components-tabs"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-tabs.json#/components/components-tabs"
+      }
+    },
+    "components-text-field": {
+      "id": "components-text-field",
+      "name": "TextField",
+      "description": "FlumeKit TextField: label, field, hint and error as one piece, so they are always wired together.\nA native <input>, labelled by <label>, with hint and error linked through aria-describedby.\nEvery value comes from FlumeKit tokens, matching the Figma component.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-text-field.json#/components/components-text-field"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-text-field.json#/components/components-text-field"
+      }
+    }
+  },
+  "meta": {
+    "docgen": "react-component-meta",
+    "durationMs": 0
+  }
+}

@@ -1,0 +1,217 @@
+{
+  "components": {
+    "components-text-field": {
+      "id": "components-text-field",
+      "path": "./src/TextField.stories.tsx",
+      "name": "TextField",
+      "description": "FlumeKit TextField: label, field, hint and error as one piece, so they are always wired together.\nA native <input>, labelled by <label>, with hint and error linked through aria-describedby.\nEvery value comes from FlumeKit tokens, matching the Figma component.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "TextField",
+        "exportName": "TextField",
+        "filePath": "src/TextField.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Always visible. A placeholder is never the label.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextFieldProps",
+              "fileName": "src/TextField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextFieldProps",
+                "fileName": "src/TextField.tsx"
+              }
+            ]
+          },
+          "hint": {
+            "name": "hint",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Short help under the label's field, for format or limits.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextFieldProps",
+              "fileName": "src/TextField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextFieldProps",
+                "fileName": "src/TextField.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Error message. Say what happened and how to fix it. Turns the field into its error state.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextFieldProps",
+              "fileName": "src/TextField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextFieldProps",
+                "fileName": "src/TextField.tsx"
+              }
+            ]
+          },
+          "optional": {
+            "name": "optional",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Adds \"(optional)\" to the label. Fields are required by default, so only the exceptions are marked.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextFieldProps",
+              "fileName": "src/TextField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextFieldProps",
+                "fileName": "src/TextField.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"sm\" | \"md\" | \"lg\"",
+              "value": [
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"lg\""
+                }
+              ]
+            },
+            "description": "Height: sm 32px, md 40px, lg 48px. Same heights as Button, so they line up in a row.",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "TextFieldProps",
+              "fileName": "src/TextField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextFieldProps",
+                "fileName": "src/TextField.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "InputHTMLAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 310
+          }
+        ]
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "Always visible. A placeholder is never the label.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "hint": {
+          "name": "hint",
+          "description": "Short help under the label's field, for format or limits.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Error message. Say what happened and how to fix it. Turns the field into its error state.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "optional": {
+          "name": "optional",
+          "description": "Adds \"(optional)\" to the label. Fields are required by default, so only the exceptions are marked.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Height: sm 32px, md 40px, lg 48px. Same heights as Button, so they line up in a row.",
+          "type": {
+            "required": false,
+            "raw": "\"sm\" | \"md\" | \"lg\"",
+            "name": "enum",
+            "value": [
+              "sm",
+              "md",
+              "lg"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"md\" | \"lg\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        }
+      }
+    }
+  }
+}
