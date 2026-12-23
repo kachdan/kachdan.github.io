@@ -197,9 +197,9 @@
         "components-button--sizes": {
           "id": "components-button--sizes",
           "name": "Sizes",
-          "snippet": "const Sizes = () => <div style={{ display: \"flex\", gap: 16, alignItems: \"center\" }}>\n  <Button variant=\"primary\" disabled={false} size=\"sm\">Small</Button>\n  <Button variant=\"primary\" disabled={false} size=\"md\">Medium</Button>\n  <Button variant=\"primary\" disabled={false} size=\"lg\">Large</Button>\n</div>;",
+          "snippet": "const Sizes = () => <div style={{ display: \"flex\", gap: 8, alignItems: \"center\" }}>\n  <Button variant=\"primary\" disabled={false} size=\"sm\">Small</Button>\n  <Button variant=\"primary\" disabled={false} size=\"md\">Medium</Button>\n  <Button variant=\"primary\" disabled={false} size=\"lg\">Large</Button>\n</div>;",
           "template": [
-            "const Sizes = () => <div style={{ display: \"flex\", gap: 16, alignItems: \"center\" }}>\n  <Button",
+            "const Sizes = () => <div style={{ display: \"flex\", gap: 8, alignItems: \"center\" }}>\n  <Button",
             {
               "kind": "attr",
               "arg": "variant",

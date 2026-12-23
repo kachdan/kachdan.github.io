@@ -1,4 +1,4 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{E as t,n,r}from"./iframe-Di4M5yAJ.js";import{n as i,t as a}from"./Meter-D4p4jykK.js";var o,s,c,l,u,d,f;function p(){return(p=e((()=>{n(),i(),o=t(),s=r.meta({title:`Components/Meter`,component:a,args:{value:58,label:`Risk score`},parameters:{docs:{description:{component:`**Why it exists.** To show a score from 0 to 100 and how close it is to trouble.
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{E as t,n,r}from"./iframe-C93hQFX2.js";import{n as i,t as a}from"./Meter-DDTBK4UO.js";var o,s,c,l,u,d,f;function p(){return(p=e((()=>{n(),i(),o=t(),s=r.meta({title:`Components/Meter`,component:a,args:{value:58,label:`Risk score`},parameters:{docs:{description:{component:`**Why it exists.** To show a score from 0 to 100 and how close it is to trouble.
 
 **When to use.** Risk scores, health, capacity.
 
