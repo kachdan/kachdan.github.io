@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # FlumeKit sends this after every merge to its main branch.
+  repository_dispatch:
+    types: [flumekit-updated]
 
 permissions:
   contents: read
@@ -27,6 +30,27 @@ jobs:
           if [ -f public/Dan_Kachula_Resume.pdf ]; then
             pip install --quiet pypdf
             python3 scripts/check_resume.py public/Dan_Kachula_Resume.pdf
+          fi
+      - name: Pull the latest FlumeKit (Storybook, Outpost, tokens)
+        # Works once the flumekit repo is public. If it can't be read, the copies
+        # already committed in public/ are used, so the site still builds.
+        run: |
+          if git clone --depth 1 https://github.com/kachdan/flumekit.git ../flumekit 2>/dev/null; then
+            cd ../flumekit
+            npm ci --no-audit --no-fund
+            npm run build-storybook
+            npm run build-outpost
+            cd - >/dev/null
+            rm -rf public/flumekit public/outpost
+            cp -r ../flumekit/storybook-static public/flumekit
+            cp -r ../flumekit/outpost-dist public/outpost
+            cp ../flumekit/dist/tokens.css src/flumekit/tokens.css
+            for f in ../flumekit/src/*.tsx ../flumekit/src/*.css ../flumekit/src/index.ts; do
+              case "$f" in *.stories.tsx) ;; *) cp "$f" src/flumekit/ ;; esac
+            done
+            echo "Built from FlumeKit $(git -C ../flumekit rev-parse --short HEAD)"
+          else
+            echo "FlumeKit repo not readable, using the committed copies"
           fi
       - run: npm install --no-audit --no-fund
       - run: npm run build
