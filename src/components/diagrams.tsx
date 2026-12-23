@@ -146,7 +146,7 @@ export function AppShell() {
             className="flex items-start rounded-[4px] bg-accent-tint px-2.5 pt-2"
             style={{ flex: "1.5 0 0" }}
           >
-            <span className="text-[9px] leading-none text-caption">Page title</span>
+            <span className="text-[9px] leading-none text-caption dark:text-body">Page title</span>
           </div>
 
           {/* Actions — short band */}
@@ -154,7 +154,7 @@ export function AppShell() {
             className="flex items-start rounded-[4px] bg-accent-tint px-2.5 pt-2"
             style={{ flex: "1.5 0 0" }}
           >
-            <span className="text-[9px] leading-none text-caption">Actions</span>
+            <span className="text-[9px] leading-none text-caption dark:text-body">Actions</span>
           </div>
 
           {/* Content sections — taller, equal */}
@@ -162,19 +162,19 @@ export function AppShell() {
             className="flex items-start rounded-[4px] bg-accent-tint px-2.5 pt-2"
             style={{ flex: "3 0 0" }}
           >
-            <span className="text-[9px] leading-none text-caption">Content section 1</span>
+            <span className="text-[9px] leading-none text-caption dark:text-body">Content section 1</span>
           </div>
           <div
             className="flex items-start rounded-[4px] bg-accent-tint px-2.5 pt-2"
             style={{ flex: "3 0 0" }}
           >
-            <span className="text-[9px] leading-none text-caption">Content section 2</span>
+            <span className="text-[9px] leading-none text-caption dark:text-body">Content section 2</span>
           </div>
           <div
             className="flex items-start rounded-[4px] bg-accent-tint px-2.5 pt-2"
             style={{ flex: "3 0 0" }}
           >
-            <span className="text-[9px] leading-none text-caption">Content section 3</span>
+            <span className="text-[9px] leading-none text-caption dark:text-body">Content section 3</span>
           </div>
         </div>
       </div>
