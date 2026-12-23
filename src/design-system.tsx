@@ -125,7 +125,7 @@ function DesignSystemPage() {
               A design system I built from scratch, in Figma and React.
             </h1>
             <p className="mt-6 max-w-[760px] text-[20px] leading-[1.55] text-heading">
-              13 components with design tokens shared by design and code, each one tested for accessibility in light and dark mode.
+              21 components with design tokens shared by design and code, each one tested for accessibility in light and dark mode.
             </p>
             <p className="mt-4 max-w-[760px] text-[16px] leading-[1.7] text-body">
               I led a design system for 6 years. This is the one I built after, from a blank page, in Figma and React at the same time, with every rule written down before the first component. Each component was added only once a real screen needed it.
