@@ -200,6 +200,25 @@
                 "fileName": "src/IncidentCard.tsx"
               }
             ]
+          },
+          "onOpen": {
+            "name": "onOpen",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Opens the incident, when it opens in place rather than at a link.",
+            "defaultValue": null,
+            "parent": {
+              "name": "IncidentCardProps",
+              "fileName": "src/IncidentCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "IncidentCardProps",
+                "fileName": "src/IncidentCard.tsx"
+              }
+            ]
           }
         }
       },
@@ -331,6 +350,20 @@
           "table": {
             "type": {
               "summary": "string"
+            }
+          }
+        },
+        "onOpen": {
+          "name": "onOpen",
+          "description": "Opens the incident, when it opens in place rather than at a link.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
             }
           }
         }

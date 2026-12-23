@@ -1,0 +1,77 @@
+{
+  "components": {
+    "components-toast": {
+      "id": "components-toast",
+      "name": "Toast",
+      "path": "./src/Toast.stories.tsx",
+      "import": "import { Toast } from 'flumekit';",
+      "stories": {
+        "components-toast--with-undo": {
+          "id": "components-toast--with-undo",
+          "name": "With undo",
+          "snippet": "const WithUndo = () => <Toast message=\"2 alerts resolved\" actionLabel=\"Undo\" />;",
+          "template": [
+            "const WithUndo = () => <Toast",
+            {
+              "kind": "attr",
+              "arg": "message",
+              "text": " message=\"2 alerts resolved\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "actionLabel",
+              "text": " actionLabel=\"Undo\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "message",
+                "actionLabel"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-toast--message-only": {
+          "id": "components-toast--message-only",
+          "name": "Message only",
+          "snippet": "const MessageOnly = () => (\n  <Toast message=\"Settings saved\" actionLabel={undefined} />\n);",
+          "template": [
+            "const MessageOnly = () => (\n  <Toast",
+            {
+              "kind": "attr",
+              "arg": "message",
+              "text": " message=\"Settings saved\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "actionLabel",
+              "text": " actionLabel={undefined}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "message",
+                "actionLabel"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

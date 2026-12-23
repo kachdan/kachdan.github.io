@@ -1,0 +1,241 @@
+{
+  "components": {
+    "components-menu": {
+      "id": "components-menu",
+      "path": "./src/Menu.stories.tsx",
+      "name": "Menu",
+      "description": "A button that opens a short list of actions or checkable options. Arrow keys move, Escape closes and returns focus.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Menu",
+        "exportName": "Menu",
+        "filePath": "src/Menu.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "What the button says.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MenuProps",
+              "fileName": "src/Menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MenuProps",
+                "fileName": "src/Menu.tsx"
+              }
+            ]
+          },
+          "ariaLabel": {
+            "name": "ariaLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name when the label is an icon or very short.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MenuProps",
+              "fileName": "src/Menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MenuProps",
+                "fileName": "src/Menu.tsx"
+              }
+            ]
+          },
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "MenuItem[]",
+              "element": {
+                "name": "MenuItem"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MenuProps",
+              "fileName": "src/Menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MenuProps",
+                "fileName": "src/Menu.tsx"
+              }
+            ]
+          },
+          "onSelect": {
+            "name": "onSelect",
+            "required": true,
+            "type": {
+              "name": "(id: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MenuProps",
+              "fileName": "src/Menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MenuProps",
+                "fileName": "src/Menu.tsx"
+              }
+            ]
+          },
+          "buttonClassName": {
+            "name": "buttonClassName",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Class for the trigger button, so it can look like a select, a ghost button, and so on.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MenuProps",
+              "fileName": "src/Menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MenuProps",
+                "fileName": "src/Menu.tsx"
+              }
+            ]
+          },
+          "align": {
+            "name": "align",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"start\" | \"end\"",
+              "value": [
+                {
+                  "value": "\"start\""
+                },
+                {
+                  "value": "\"end\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"start\""
+            },
+            "parent": {
+              "name": "MenuProps",
+              "fileName": "src/Menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MenuProps",
+                "fileName": "src/Menu.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "What the button says.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "ariaLabel": {
+          "name": "ariaLabel",
+          "description": "Accessible name when the label is an icon or very short.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "items": {
+          "name": "items",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "MenuItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "MenuItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "MenuItem[]"
+            }
+          }
+        },
+        "onSelect": {
+          "name": "onSelect",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(id: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(id: string) => void"
+            }
+          }
+        },
+        "buttonClassName": {
+          "name": "buttonClassName",
+          "description": "Class for the trigger button, so it can look like a select, a ghost button, and so on.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "align": {
+          "name": "align",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"start\" | \"end\"",
+            "name": "enum",
+            "value": [
+              "start",
+              "end"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"start\" | \"end\""
+            },
+            "defaultValue": {
+              "summary": "\"start\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

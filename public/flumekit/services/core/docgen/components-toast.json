@@ -1,0 +1,117 @@
+{
+  "components": {
+    "components-toast": {
+      "id": "components-toast",
+      "path": "./src/Toast.stories.tsx",
+      "name": "Toast",
+      "description": "A short note that something happened, bottom right, read out by screen readers. Comes in at 300ms, leaves at 200ms.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Toast",
+        "exportName": "Toast",
+        "filePath": "src/Toast.tsx",
+        "props": {
+          "message": {
+            "name": "message",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "The message. Empty hides the toast.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToastProps",
+              "fileName": "src/Toast.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToastProps",
+                "fileName": "src/Toast.tsx"
+              }
+            ]
+          },
+          "actionLabel": {
+            "name": "actionLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Optional one-word action, like Undo.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToastProps",
+              "fileName": "src/Toast.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToastProps",
+                "fileName": "src/Toast.tsx"
+              }
+            ]
+          },
+          "onAction": {
+            "name": "onAction",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToastProps",
+              "fileName": "src/Toast.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToastProps",
+                "fileName": "src/Toast.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "message": {
+          "name": "message",
+          "description": "The message. Empty hides the toast.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "actionLabel": {
+          "name": "actionLabel",
+          "description": "Optional one-word action, like Undo.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onAction": {
+          "name": "onAction",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

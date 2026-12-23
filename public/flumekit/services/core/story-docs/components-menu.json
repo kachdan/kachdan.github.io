@@ -1,0 +1,29 @@
+{
+  "components": {
+    "components-menu": {
+      "id": "components-menu",
+      "name": "Menu",
+      "path": "./src/Menu.stories.tsx",
+      "import": "import { Menu } from 'flumekit';",
+      "stories": {
+        "components-menu--actions-menu": {
+          "id": "components-menu--actions-menu",
+          "name": "Actions",
+          "snippet": "const ActionsMenu = () => <Actions />;",
+          "template": [
+            "const ActionsMenu = () => <Actions />;"
+          ]
+        },
+        "components-menu--checkable-options": {
+          "id": "components-menu--checkable-options",
+          "name": "Checkable options",
+          "snippet": "const CheckableOptions = () => <Checks />;",
+          "template": [
+            "const CheckableOptions = () => <Checks />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

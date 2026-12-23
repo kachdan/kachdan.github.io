@@ -1,0 +1,29 @@
+{
+  "components": {
+    "components-dialog": {
+      "id": "components-dialog",
+      "name": "Dialog",
+      "path": "./src/Dialog.stories.tsx",
+      "import": "import { Button, Dialog, TextField } from 'flumekit';",
+      "stories": {
+        "components-dialog--create-something": {
+          "id": "components-dialog--create-something",
+          "name": "Create",
+          "snippet": "const CreateSomething = () => <Create />;",
+          "template": [
+            "const CreateSomething = () => <Create />;"
+          ]
+        },
+        "components-dialog--confirm-danger": {
+          "id": "components-dialog--confirm-danger",
+          "name": "Confirm a destructive action",
+          "snippet": "const ConfirmDanger = () => <Confirm />;",
+          "template": [
+            "const ConfirmDanger = () => <Confirm />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

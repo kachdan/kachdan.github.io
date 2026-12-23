@@ -44,6 +44,17 @@
         "$ref": "../services/core/story-docs/components-checkbox.json#/components/components-checkbox"
       }
     },
+    "components-dialog": {
+      "id": "components-dialog",
+      "name": "Dialog",
+      "description": "A modal for one focused task, like creating something or confirming a destructive action.\nBuilt on the native dialog element, so focus stays inside, Escape closes, and focus returns to what opened it.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-dialog.json#/components/components-dialog"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-dialog.json#/components/components-dialog"
+      }
+    },
     "components-filter-panel": {
       "id": "components-filter-panel",
       "name": "FilterPanel",
@@ -75,6 +86,17 @@
       },
       "stories": {
         "$ref": "../services/core/story-docs/components-incident-card.json#/components/components-incident-card"
+      }
+    },
+    "components-menu": {
+      "id": "components-menu",
+      "name": "Menu",
+      "description": "A button that opens a short list of actions or checkable options. Arrow keys move, Escape closes and returns focus.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-menu.json#/components/components-menu"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-menu.json#/components/components-menu"
       }
     },
     "components-meter": {
@@ -196,6 +218,17 @@
       },
       "stories": {
         "$ref": "../services/core/story-docs/components-text-field.json#/components/components-text-field"
+      }
+    },
+    "components-toast": {
+      "id": "components-toast",
+      "name": "Toast",
+      "description": "A short note that something happened, bottom right, read out by screen readers. Comes in at 300ms, leaves at 200ms.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-toast.json#/components/components-toast"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-toast.json#/components/components-toast"
       }
     }
   },
