@@ -1,0 +1,21 @@
+{
+  "components": {
+    "components-filter-panel": {
+      "id": "components-filter-panel",
+      "name": "FilterPanel",
+      "path": "./src/FilterPanel.stories.tsx",
+      "import": "import { Badge, FilterPanel } from 'flumekit';",
+      "stories": {
+        "components-filter-panel--default": {
+          "id": "components-filter-panel--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Demo />;",
+          "template": [
+            "const Default = () => <Demo />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

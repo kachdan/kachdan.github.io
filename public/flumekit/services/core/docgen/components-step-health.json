@@ -1,0 +1,92 @@
+{
+  "components": {
+    "components-step-health": {
+      "id": "components-step-health",
+      "path": "./src/StepHealth.stories.tsx",
+      "name": "StepHealth",
+      "description": "A path broken into its steps, each with how well it's doing, so the slow step stands out. Flat; the weak step turns amber or red.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "StepHealth",
+        "exportName": "StepHealth",
+        "filePath": "src/StepHealth.tsx",
+        "props": {
+          "steps": {
+            "name": "steps",
+            "required": true,
+            "type": {
+              "name": "Step[]",
+              "element": {
+                "name": "Step"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StepHealthProps",
+              "fileName": "src/StepHealth.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StepHealthProps",
+                "fileName": "src/StepHealth.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Names the whole path, like \"Where alerts get stuck\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "StepHealthProps",
+              "fileName": "src/StepHealth.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StepHealthProps",
+                "fileName": "src/StepHealth.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "steps": {
+          "name": "steps",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "Step[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "Step"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "Step[]"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Names the whole path, like \"Where alerts get stuck\".",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

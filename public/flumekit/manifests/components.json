@@ -44,6 +44,28 @@
         "$ref": "../services/core/story-docs/components-checkbox.json#/components/components-checkbox"
       }
     },
+    "components-filter-panel": {
+      "id": "components-filter-panel",
+      "name": "FilterPanel",
+      "description": "Checkboxes grouped by field, each with how many items it matches, so people see the shape of the data before they filter.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-filter-panel.json#/components/components-filter-panel"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-filter-panel.json#/components/components-filter-panel"
+      }
+    },
+    "components-health-strip": {
+      "id": "components-health-strip",
+      "name": "HealthStrip",
+      "description": "A whole window of time in one calm line. Color shows up only where something went wrong.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-health-strip.json#/components/components-health-strip"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-health-strip.json#/components/components-health-strip"
+      }
+    },
     "components-incident-card": {
       "id": "components-incident-card",
       "name": "IncidentCard",
@@ -77,6 +99,17 @@
         "$ref": "../services/core/story-docs/components-nav-item.json#/components/components-nav-item"
       }
     },
+    "components-segmented-control": {
+      "id": "components-segmented-control",
+      "name": "SegmentedControl",
+      "description": "Pick one of a few short options, all visible at once. A radio group underneath, so arrow keys move the choice.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-segmented-control.json#/components/components-segmented-control"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-segmented-control.json#/components/components-segmented-control"
+      }
+    },
     "components-skeleton": {
       "id": "components-skeleton",
       "name": "Skeleton",
@@ -108,6 +141,17 @@
       },
       "stories": {
         "$ref": "../services/core/story-docs/components-status.json#/components/components-status"
+      }
+    },
+    "components-step-health": {
+      "id": "components-step-health",
+      "name": "StepHealth",
+      "description": "A path broken into its steps, each with how well it's doing, so the slow step stands out. Flat; the weak step turns amber or red.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-step-health.json#/components/components-step-health"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-step-health.json#/components/components-step-health"
       }
     },
     "components-switch": {

@@ -1,0 +1,208 @@
+{
+  "components": {
+    "components-segmented-control": {
+      "id": "components-segmented-control",
+      "path": "./src/SegmentedControl.stories.tsx",
+      "name": "SegmentedControl",
+      "description": "Pick one of a few short options, all visible at once. A radio group underneath, so arrow keys move the choice.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "SegmentedControl",
+        "exportName": "SegmentedControl",
+        "filePath": "src/SegmentedControl.tsx",
+        "props": {
+          "options": {
+            "name": "options",
+            "required": true,
+            "type": {
+              "name": "SegmentOption[]",
+              "element": {
+                "name": "SegmentOption"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SegmentedControlProps",
+              "fileName": "src/SegmentedControl.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SegmentedControlProps",
+                "fileName": "src/SegmentedControl.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SegmentedControlProps",
+              "fileName": "src/SegmentedControl.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SegmentedControlProps",
+                "fileName": "src/SegmentedControl.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": true,
+            "type": {
+              "name": "(value: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SegmentedControlProps",
+              "fileName": "src/SegmentedControl.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SegmentedControlProps",
+                "fileName": "src/SegmentedControl.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Names the group, like \"Time range\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "SegmentedControlProps",
+              "fileName": "src/SegmentedControl.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SegmentedControlProps",
+                "fileName": "src/SegmentedControl.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"sm\" | \"md\"",
+              "value": [
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"md\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"sm\""
+            },
+            "parent": {
+              "name": "SegmentedControlProps",
+              "fileName": "src/SegmentedControl.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SegmentedControlProps",
+                "fileName": "src/SegmentedControl.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "options": {
+          "name": "options",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "SegmentOption[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "SegmentOption"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "SegmentOption[]"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(value: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string) => void"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Names the group, like \"Time range\".",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"sm\" | \"md\"",
+            "name": "enum",
+            "value": [
+              "sm",
+              "md"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"md\""
+            },
+            "defaultValue": {
+              "summary": "\"sm\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

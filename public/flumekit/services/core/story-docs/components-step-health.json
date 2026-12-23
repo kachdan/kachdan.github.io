@@ -1,0 +1,45 @@
+{
+  "components": {
+    "components-step-health": {
+      "id": "components-step-health",
+      "name": "StepHealth",
+      "path": "./src/StepHealth.stories.tsx",
+      "import": "import { StepHealth } from 'flumekit';",
+      "stories": {
+        "components-step-health--default": {
+          "id": "components-step-health--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <StepHealth\n    label=\"Alert steps this week\"\n    steps={[\n      { label: \"Detect\", value: 100, detail: \"9,840 events seen\" }, { label: \"Group\", value: 98, detail: \"612 alerts\" },\n      { label: \"Triage\", value: 81, detail: \"Median 18 min\" }, { label: \"Contain\", value: 64, detail: \"1 incident still open\" }]}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <StepHealth",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Alert steps this week\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "steps",
+              "text": "\n    steps={[\n      { label: \"Detect\", value: 100, detail: \"9,840 events seen\" }, { label: \"Group\", value: 98, detail: \"612 alerts\" },\n      { label: \"Triage\", value: 81, detail: \"Median 18 min\" }, { label: \"Contain\", value: 64, detail: \"1 incident still open\" }]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "steps"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

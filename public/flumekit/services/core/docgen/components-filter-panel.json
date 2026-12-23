@@ -1,0 +1,163 @@
+{
+  "components": {
+    "components-filter-panel": {
+      "id": "components-filter-panel",
+      "path": "./src/FilterPanel.stories.tsx",
+      "name": "FilterPanel",
+      "description": "Checkboxes grouped by field, each with how many items it matches, so people see the shape of the data before they filter.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "FilterPanel",
+        "exportName": "FilterPanel",
+        "filePath": "src/FilterPanel.tsx",
+        "props": {
+          "groups": {
+            "name": "groups",
+            "required": true,
+            "type": {
+              "name": "FilterGroup[]",
+              "element": {
+                "name": "FilterGroup"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FilterPanelProps",
+              "fileName": "src/FilterPanel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FilterPanelProps",
+                "fileName": "src/FilterPanel.tsx"
+              }
+            ]
+          },
+          "selected": {
+            "name": "selected",
+            "required": true,
+            "type": {
+              "name": "Record<string, string[]>"
+            },
+            "description": "Selected values per group id. An empty group means no filter on it.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FilterPanelProps",
+              "fileName": "src/FilterPanel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FilterPanelProps",
+                "fileName": "src/FilterPanel.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": true,
+            "type": {
+              "name": "(selected: Record<string, string[]>) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FilterPanelProps",
+              "fileName": "src/FilterPanel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FilterPanelProps",
+                "fileName": "src/FilterPanel.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"Filters\""
+            },
+            "parent": {
+              "name": "FilterPanelProps",
+              "fileName": "src/FilterPanel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FilterPanelProps",
+                "fileName": "src/FilterPanel.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "groups": {
+          "name": "groups",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "FilterGroup[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "FilterGroup"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "FilterGroup[]"
+            }
+          }
+        },
+        "selected": {
+          "name": "selected",
+          "description": "Selected values per group id. An empty group means no filter on it.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "Record<string, string[]>"
+          },
+          "table": {
+            "type": {
+              "summary": "Record<string, string[]>"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(selected: Record<string, string[]>) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(selected: Record<string, string[]>) => void"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"Filters\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

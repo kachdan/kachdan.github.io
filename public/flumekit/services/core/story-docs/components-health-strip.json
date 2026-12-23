@@ -1,0 +1,105 @@
+{
+  "components": {
+    "components-health-strip": {
+      "id": "components-health-strip",
+      "name": "HealthStrip",
+      "path": "./src/HealthStrip.stories.tsx",
+      "import": "import { HealthStrip } from 'flumekit';",
+      "stories": {
+        "components-health-strip--default": {
+          "id": "components-health-strip--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <HealthStrip\n    start=\"24 h ago\"\n    end=\"Now\"\n    summary=\"2 outages and 1 warning in the last 24 hours.\"\n    marks={[{ at: 0.22, label: \"Outage at 4:10\" }, { at: 0.58, label: \"Slow responses at 13:50\", tone: \"warning\" }, { at: 0.86, label: \"Outage at 20:40\" }]}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <HealthStrip",
+            {
+              "kind": "attr",
+              "arg": "start",
+              "text": "\n    start=\"24 h ago\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "end",
+              "text": "\n    end=\"Now\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "summary",
+              "text": "\n    summary=\"2 outages and 1 warning in the last 24 hours.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "marks",
+              "text": "\n    marks={[{ at: 0.22, label: \"Outage at 4:10\" }, { at: 0.58, label: \"Slow responses at 13:50\", tone: \"warning\" }, { at: 0.86, label: \"Outage at 20:40\" }]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "start",
+                "end",
+                "summary",
+                "marks"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-health-strip--quiet": {
+          "id": "components-health-strip--quiet",
+          "name": "Quiet",
+          "snippet": "const Quiet = () => (\n  <HealthStrip\n    start=\"24 h ago\"\n    end=\"Now\"\n    summary=\"Nothing broke in the last 24 hours.\"\n    marks={[]}\n  />\n);",
+          "template": [
+            "const Quiet = () => (\n  <HealthStrip",
+            {
+              "kind": "attr",
+              "arg": "start",
+              "text": "\n    start=\"24 h ago\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "end",
+              "text": "\n    end=\"Now\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "summary",
+              "text": "\n    summary=\"Nothing broke in the last 24 hours.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "marks",
+              "text": "\n    marks={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "start",
+                "end",
+                "summary",
+                "marks"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

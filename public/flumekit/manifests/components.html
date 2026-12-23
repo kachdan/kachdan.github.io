@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">14 components ok</span><a class="filter-pill info" data-k="infos" href="#filter-infos">1/14 info</a><span class="filter-pill ok" aria-disabled="true">57 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">3/57 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">2 docs ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">18 components ok</span><a class="filter-pill info" data-k="infos" href="#filter-infos">1/18 info</a><span class="filter-pill ok" aria-disabled="true">62 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">3/62 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">2 docs ok</a></div>
   </div>
 </header>
 <main>
@@ -1235,6 +1235,212 @@ label?: string</code></pre>
   </div>
 </article>
 <article
+  id="components-filter-panel"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="FilterPanel">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> FilterPanel</h2>
+      <div class="badges">
+        <label for="c-4-components-filter-panel-props" class="badge ok as-toggle">4 prop types</label>
+        
+        <label for="c-4-components-filter-panel-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/FilterPanel.stories.tsx">components-filter-panel · ./src/FilterPanel.stories.tsx</div>
+    
+    <div class="hint">Checkboxes grouped by field, each with how many items it matches, so people see the shape of the data before they filter.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-4-components-filter-panel-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-4-components-filter-panel-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">4 prop types</span>
+            </div>
+            <pre><code>Component: src/FilterPanel.tsx::FilterPanel</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>groups: FilterGroup[]
+
+label?: string = &quot;Filters&quot;
+
+onChange: (selected: Record&lt;string, string[]&gt;) =&gt; void
+
+/**
+ * Selected values per group id. An empty group means no filter on it.
+ */
+selected: Record&lt;string, string[]&gt;</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Badge, FilterPanel } from 'flumekit';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; &lt;Demo /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="components-health-strip"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="HealthStrip">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> HealthStrip</h2>
+      <div class="badges">
+        <label for="c-5-components-health-strip-props" class="badge ok as-toggle">4 prop types</label>
+        
+        <label for="c-5-components-health-strip-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/HealthStrip.stories.tsx">components-health-strip · ./src/HealthStrip.stories.tsx</div>
+    
+    <div class="hint">A whole window of time in one calm line. Color shows up only where something went wrong.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-5-components-health-strip-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-5-components-health-strip-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">4 prop types</span>
+            </div>
+            <pre><code>Component: src/HealthStrip.tsx::HealthStrip</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>end: string
+
+/**
+ * Where each mark sits, 0 at the start of the window and 1 at now.
+ */
+marks: HealthMark[]
+
+/**
+ * Start and end labels, like &quot;24 h ago&quot; and &quot;Now&quot;.
+ */
+start: string
+
+/**
+ * One sentence that says what the strip shows, for screen readers and as the visible caption.
+ */
+summary: string</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { HealthStrip } from 'flumekit';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; (
+  &lt;HealthStrip
+    start=&quot;24 h ago&quot;
+    end=&quot;Now&quot;
+    summary=&quot;2 outages and 1 warning in the last 24 hours.&quot;
+    marks={[{ at: 0.22, label: &quot;Outage at 4:10&quot; }, { at: 0.58, label: &quot;Slow responses at 13:50&quot;, tone: &quot;warning&quot; }, { at: 0.86, label: &quot;Outage at 20:40&quot; }]}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Quiet</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Quiet = () =&gt; (
+  &lt;HealthStrip
+    start=&quot;24 h ago&quot;
+    end=&quot;Now&quot;
+    summary=&quot;Nothing broke in the last 24 hours.&quot;
+    marks={[]}
+  /&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
   id="components-incident-card"
   class="card 
   no-error
@@ -1249,9 +1455,9 @@ label?: string</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> IncidentCard</h2>
       <div class="badges">
-        <label for="c-4-components-incident-card-props" class="badge ok as-toggle">9 prop types</label>
+        <label for="c-6-components-incident-card-props" class="badge ok as-toggle">9 prop types</label>
         
-        <label for="c-4-components-incident-card-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-6-components-incident-card-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -1265,10 +1471,10 @@ label?: string</code></pre>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-4-components-incident-card-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-6-components-incident-card-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-4-components-incident-card-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-6-components-incident-card-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -1381,9 +1587,9 @@ when: string</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Meter</h2>
       <div class="badges">
-        <label for="c-5-components-meter-props" class="badge ok as-toggle">3 prop types</label>
+        <label for="c-7-components-meter-props" class="badge ok as-toggle">3 prop types</label>
         
-        <label for="c-5-components-meter-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-7-components-meter-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -1397,10 +1603,10 @@ when: string</code></pre>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-5-components-meter-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-7-components-meter-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-5-components-meter-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-7-components-meter-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -1503,9 +1709,9 @@ value: number</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> NavItem</h2>
       <div class="badges">
-        <label for="c-6-components-nav-item-props" class="badge ok as-toggle">3 prop types</label>
+        <label for="c-8-components-nav-item-props" class="badge ok as-toggle">3 prop types</label>
         
-        <label for="c-6-components-nav-item-stories" class="badge ok as-toggle">3 stories · 3 incomplete</label>
+        <label for="c-8-components-nav-item-stories" class="badge ok as-toggle">3 stories · 3 incomplete</label>
         
         
       </div>
@@ -1519,10 +1725,10 @@ value: number</code></pre>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-6-components-nav-item-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-8-components-nav-item-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-6-components-nav-item-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-8-components-nav-item-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -1606,6 +1812,96 @@ icon?: ReactNode</code></pre>
   </div>
 </article>
 <article
+  id="components-segmented-control"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="SegmentedControl">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> SegmentedControl</h2>
+      <div class="badges">
+        <label for="c-9-components-segmented-control-props" class="badge ok as-toggle">5 prop types</label>
+        
+        <label for="c-9-components-segmented-control-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/SegmentedControl.stories.tsx">components-segmented-control · ./src/SegmentedControl.stories.tsx</div>
+    
+    <div class="hint">Pick one of a few short options, all visible at once. A radio group underneath, so arrow keys move the choice.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-9-components-segmented-control-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-9-components-segmented-control-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">5 prop types</span>
+            </div>
+            <pre><code>Component: src/SegmentedControl.tsx::SegmentedControl</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * Names the group, like &quot;Time range&quot;.
+ */
+label: string
+
+onChange: (value: string) =&gt; void
+
+options: SegmentOption[]
+
+size?: &quot;sm&quot; | &quot;md&quot; = &quot;sm&quot;
+
+value: string</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { SegmentedControl } from 'flumekit';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Time range</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const TimeRange = () =&gt; &lt;Demo /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
   id="components-skeleton"
   class="card 
   no-error
@@ -1620,9 +1916,9 @@ icon?: ReactNode</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Skeleton</h2>
       <div class="badges">
-        <label for="c-7-components-skeleton-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-10-components-skeleton-props" class="badge ok as-toggle">4 prop types</label>
         
-        <label for="c-7-components-skeleton-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-10-components-skeleton-stories" class="badge ok as-toggle">6 stories</label>
         
         
       </div>
@@ -1637,10 +1933,10 @@ carries aria-busy and a visible or hidden &quot;Loading&quot; message, not each 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-7-components-skeleton-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-10-components-skeleton-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-7-components-skeleton-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-10-components-skeleton-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -1774,9 +2070,9 @@ width?: string | number | undefined = &quot;100%&quot;</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> StatCard</h2>
       <div class="badges">
-        <label for="c-8-components-stat-card-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-11-components-stat-card-props" class="badge ok as-toggle">4 prop types</label>
         
-        <label for="c-8-components-stat-card-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-11-components-stat-card-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -1790,10 +2086,10 @@ width?: string | number | undefined = &quot;100%&quot;</code></pre>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-8-components-stat-card-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-11-components-stat-card-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-8-components-stat-card-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-11-components-stat-card-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -1906,9 +2202,9 @@ value: ReactNode</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Status</h2>
       <div class="badges">
-        <label for="c-9-components-status-props" class="badge ok as-toggle">3 prop types</label>
+        <label for="c-12-components-status-props" class="badge ok as-toggle">3 prop types</label>
         
-        <label for="c-9-components-status-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-12-components-status-stories" class="badge ok as-toggle">6 stories</label>
         
         
       </div>
@@ -1922,10 +2218,10 @@ value: ReactNode</code></pre>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-9-components-status-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-12-components-status-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-9-components-status-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-12-components-status-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -2028,6 +2324,97 @@ tone?: &quot;default&quot; | &quot;active&quot; | &quot;warning&quot; | &quot;da
   </div>
 </article>
 <article
+  id="components-step-health"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="StepHealth">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> StepHealth</h2>
+      <div class="badges">
+        <label for="c-13-components-step-health-props" class="badge ok as-toggle">2 prop types</label>
+        
+        <label for="c-13-components-step-health-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/StepHealth.stories.tsx">components-step-health · ./src/StepHealth.stories.tsx</div>
+    
+    <div class="hint">A path broken into its steps, each with how well it&#39;s doing, so the slow step stands out. Flat; the weak step turns amber or red.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-13-components-step-health-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-13-components-step-health-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">2 prop types</span>
+            </div>
+            <pre><code>Component: src/StepHealth.tsx::StepHealth</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * Names the whole path, like &quot;Where alerts get stuck&quot;.
+ */
+label: string
+
+steps: Step[]</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { StepHealth } from 'flumekit';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; (
+  &lt;StepHealth
+    label=&quot;Alert steps this week&quot;
+    steps={[
+      { label: &quot;Detect&quot;, value: 100, detail: &quot;9,840 events seen&quot; }, { label: &quot;Group&quot;, value: 98, detail: &quot;612 alerts&quot; },
+      { label: &quot;Triage&quot;, value: 81, detail: &quot;Median 18 min&quot; }, { label: &quot;Contain&quot;, value: 64, detail: &quot;1 incident still open&quot; }]}
+  /&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
   id="components-switch"
   class="card 
   no-error
@@ -2042,9 +2429,9 @@ tone?: &quot;default&quot; | &quot;active&quot; | &quot;warning&quot; | &quot;da
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Switch</h2>
       <div class="badges">
-        <label for="c-10-components-switch-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-14-components-switch-props" class="badge ok as-toggle">2 prop types</label>
         
-        <label for="c-10-components-switch-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-14-components-switch-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -2058,10 +2445,10 @@ tone?: &quot;default&quot; | &quot;active&quot; | &quot;warning&quot; | &quot;da
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-10-components-switch-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-14-components-switch-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-10-components-switch-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-14-components-switch-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -2161,9 +2548,9 @@ label: ReactNode</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Table</h2>
       <div class="badges">
-        <label for="c-11-components-table-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-15-components-table-props" class="badge ok as-toggle">2 prop types</label>
         
-        <label for="c-11-components-table-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-15-components-table-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -2177,10 +2564,10 @@ label: ReactNode</code></pre>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-11-components-table-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-15-components-table-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-11-components-table-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-15-components-table-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -2252,9 +2639,9 @@ children: ReactNode</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Tabs</h2>
       <div class="badges">
-        <label for="c-12-components-tabs-props" class="badge ok as-toggle">5 prop types</label>
+        <label for="c-16-components-tabs-props" class="badge ok as-toggle">5 prop types</label>
         
-        <label for="c-12-components-tabs-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-16-components-tabs-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -2268,10 +2655,10 @@ children: ReactNode</code></pre>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-12-components-tabs-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-16-components-tabs-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-12-components-tabs-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-16-components-tabs-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -2345,9 +2732,9 @@ value: string</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> TextField</h2>
       <div class="badges">
-        <label for="c-13-components-text-field-props" class="badge ok as-toggle">5 prop types</label>
+        <label for="c-17-components-text-field-props" class="badge ok as-toggle">5 prop types</label>
         
-        <label for="c-13-components-text-field-stories" class="badge ok as-toggle">7 stories</label>
+        <label for="c-17-components-text-field-stories" class="badge ok as-toggle">7 stories</label>
         
         
       </div>
@@ -2363,10 +2750,10 @@ Every value comes from FlumeKit tokens, matching the Figma component.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-13-components-text-field-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-17-components-text-field-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-13-components-text-field-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-17-components-text-field-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     

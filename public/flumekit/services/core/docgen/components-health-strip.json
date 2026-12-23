@@ -1,0 +1,156 @@
+{
+  "components": {
+    "components-health-strip": {
+      "id": "components-health-strip",
+      "path": "./src/HealthStrip.stories.tsx",
+      "name": "HealthStrip",
+      "description": "A whole window of time in one calm line. Color shows up only where something went wrong.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "HealthStrip",
+        "exportName": "HealthStrip",
+        "filePath": "src/HealthStrip.tsx",
+        "props": {
+          "marks": {
+            "name": "marks",
+            "required": true,
+            "type": {
+              "name": "HealthMark[]",
+              "element": {
+                "name": "HealthMark"
+              }
+            },
+            "description": "Where each mark sits, 0 at the start of the window and 1 at now.",
+            "defaultValue": null,
+            "parent": {
+              "name": "HealthStripProps",
+              "fileName": "src/HealthStrip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HealthStripProps",
+                "fileName": "src/HealthStrip.tsx"
+              }
+            ]
+          },
+          "start": {
+            "name": "start",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Start and end labels, like \"24 h ago\" and \"Now\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "HealthStripProps",
+              "fileName": "src/HealthStrip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HealthStripProps",
+                "fileName": "src/HealthStrip.tsx"
+              }
+            ]
+          },
+          "end": {
+            "name": "end",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HealthStripProps",
+              "fileName": "src/HealthStrip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HealthStripProps",
+                "fileName": "src/HealthStrip.tsx"
+              }
+            ]
+          },
+          "summary": {
+            "name": "summary",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "One sentence that says what the strip shows, for screen readers and as the visible caption.",
+            "defaultValue": null,
+            "parent": {
+              "name": "HealthStripProps",
+              "fileName": "src/HealthStrip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HealthStripProps",
+                "fileName": "src/HealthStrip.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "marks": {
+          "name": "marks",
+          "description": "Where each mark sits, 0 at the start of the window and 1 at now.",
+          "type": {
+            "required": true,
+            "raw": "HealthMark[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "HealthMark"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "HealthMark[]"
+            }
+          }
+        },
+        "start": {
+          "name": "start",
+          "description": "Start and end labels, like \"24 h ago\" and \"Now\".",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "end": {
+          "name": "end",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "summary": {
+          "name": "summary",
+          "description": "One sentence that says what the strip shows, for screen readers and as the visible caption.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

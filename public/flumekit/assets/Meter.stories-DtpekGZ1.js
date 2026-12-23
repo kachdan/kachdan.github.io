@@ -1,0 +1,10 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{E as t,n,r}from"./iframe-BtSywzSP.js";import{n as i,t as a}from"./Meter-CXEsp6-O.js";var o,s,c,l,u,d,f;function p(){return(p=e((()=>{n(),i(),o=t(),s=r.meta({title:`Components/Meter`,component:a,args:{value:58,label:`Risk score`},parameters:{docs:{description:{component:`**Why it exists.** To show a score from 0 to 100 and how close it is to trouble.
+
+**When to use.** Risk scores, health, capacity.
+
+**When not to use.** For progress over time, use a progress bar. For a value with no scale, just write the number.
+
+**Rules it follows.** The flow gradient belongs to the scale, not the bar: green to 40, amber to 70, red above, lighter on the left. The number always shows. Never a glow. Goes flat under high contrast.`}}}}),c=s.story({args:{value:12}}),l=s.story({}),u=s.story({args:{value:98}}),d=s.story({name:`In a column`,render:()=>o.jsx(`div`,{style:{display:`grid`,gap:16},children:[98,71,58,33,12].map(e=>o.jsx(a,{value:e,label:`Risk score ${e}`},e))})}),f=[`Low`,`Medium`,`High`,`Column`],c.input.parameters={...c.input.parameters,docs:{...c.input.parameters?.docs,source:{originalSource:`meta.story({ args: { value: 12 } })`,...c.input.parameters?.docs?.source}}},l.input.parameters={...l.input.parameters,docs:{...l.input.parameters?.docs,source:{originalSource:`meta.story({})`,...l.input.parameters?.docs?.source}}},u.input.parameters={...u.input.parameters,docs:{...u.input.parameters?.docs,source:{originalSource:`meta.story({ args: { value: 98 } })`,...u.input.parameters?.docs?.source}}},d.input.parameters={...d.input.parameters,docs:{...d.input.parameters?.docs,source:{originalSource:`meta.story({
+  name: "In a column",
+  render: () => <div style={{ display: "grid", gap: 16 }}>{[98, 71, 58, 33, 12].map((v) => <Meter key={v} value={v} label={\`Risk score \${v}\`} />)}</div>,
+})`,...d.input.parameters?.docs?.source}}}})))()}p();export{d as Column,u as High,c as Low,l as Medium,f as __namedExportsOrder};

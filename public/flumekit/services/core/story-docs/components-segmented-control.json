@@ -1,0 +1,21 @@
+{
+  "components": {
+    "components-segmented-control": {
+      "id": "components-segmented-control",
+      "name": "SegmentedControl",
+      "path": "./src/SegmentedControl.stories.tsx",
+      "import": "import { SegmentedControl } from 'flumekit';",
+      "stories": {
+        "components-segmented-control--time-range": {
+          "id": "components-segmented-control--time-range",
+          "name": "Time range",
+          "snippet": "const TimeRange = () => <Demo />;",
+          "template": [
+            "const TimeRange = () => <Demo />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
