@@ -683,6 +683,16 @@ function DesignSystemPlatform() {
             already decided, so the team started well into the build instead of from zero.
           </ProseSection>
 
+          <p className="max-w-[800px] text-[16px] leading-[1.65] text-body">
+            After 6 years I started over from a blank page.{" "}
+            <a
+              href="/design-system/"
+              className="font-medium text-accent underline underline-offset-4 hover:text-accent-pressed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              FlumeKit is that design system, live and clickable.
+            </a>
+          </p>
+
           <div className="mt-8 border-t border-rule-strong pt-8">
             <p className="text-[13px] leading-[1.65] text-caption">
               The system and the documentation platform were team work, built with a lead
@@ -1224,6 +1234,12 @@ function FieldReportApp() {
 /* ─── Work index, chips, nav ───────────────────────────────────────── */
 
 const workCards = [
+  {
+    href: "/design-system/",
+    heading: "Design System · FlumeKit",
+    tags: ["Design systems", "Figma and React", "Accessibility", "Live and clickable"],
+    line: "21 components and a working concept product, built from a blank page in Figma and React",
+  },
   {
     href: "#case-analyst-platform",
     heading: "Case Study 01 · Analyst platform",
