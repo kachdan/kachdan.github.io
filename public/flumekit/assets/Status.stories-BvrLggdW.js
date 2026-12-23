@@ -1,4 +1,4 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{n as t,r as n}from"./iframe-BKS_3tO8.js";import{n as r,t as i}from"./Status-HIb-fLY_.js";var a,o,s,c,l,u,d,f;function p(){return(p=e((()=>{t(),r(),a=n.meta({title:`Components/Status`,component:i,args:{tone:`default`,children:`Open`},parameters:{docs:{description:{component:`**Why it exists.** To say where something stands: Open, Investigating, Isolated, Healthy.
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{n as t,r as n}from"./iframe-Di4M5yAJ.js";import{n as r,t as i}from"./Status-BWKU9U5W.js";var a,o,s,c,l,u,d,f;function p(){return(p=e((()=>{t(),r(),a=n.meta({title:`Components/Status`,component:i,args:{tone:`default`,children:`Open`},parameters:{docs:{description:{component:`**Why it exists.** To say where something stands: Open, Investigating, Isolated, Healthy.
 
 **When to use.** In tables and headers, next to the thing it describes.
 

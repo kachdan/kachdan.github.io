@@ -1,0 +1,182 @@
+{
+  "components": {
+    "components-skeleton": {
+      "id": "components-skeleton",
+      "path": "./src/Skeleton.stories.tsx",
+      "name": "Skeleton",
+      "description": "Placeholder shape while content loads. Decorative: the region that is loading\ncarries aria-busy and a visible or hidden \"Loading\" message, not each shape.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Skeleton",
+        "exportName": "Skeleton",
+        "filePath": "src/Skeleton.tsx",
+        "props": {
+          "width": {
+            "name": "width",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "Width in px or any CSS length. Defaults to 100%.",
+            "defaultValue": {
+              "value": "\"100%\""
+            },
+            "parent": {
+              "name": "SkeletonProps",
+              "fileName": "src/Skeleton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SkeletonProps",
+                "fileName": "src/Skeleton.tsx"
+              }
+            ]
+          },
+          "height": {
+            "name": "height",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "Height in px or any CSS length. Text defaults to one line.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SkeletonProps",
+              "fileName": "src/Skeleton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SkeletonProps",
+                "fileName": "src/Skeleton.tsx"
+              }
+            ]
+          },
+          "shape": {
+            "name": "shape",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"text\" | \"control\" | \"container\" | \"circle\"",
+              "value": [
+                {
+                  "value": "\"text\""
+                },
+                {
+                  "value": "\"control\""
+                },
+                {
+                  "value": "\"container\""
+                },
+                {
+                  "value": "\"circle\""
+                }
+              ]
+            },
+            "description": "Corner follows the role, like the real thing it stands in for.",
+            "defaultValue": {
+              "value": "\"text\""
+            },
+            "parent": {
+              "name": "SkeletonProps",
+              "fileName": "src/Skeleton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SkeletonProps",
+                "fileName": "src/Skeleton.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SkeletonProps",
+              "fileName": "src/Skeleton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SkeletonProps",
+                "fileName": "src/Skeleton.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "width": {
+          "name": "width",
+          "description": "Width in px or any CSS length. Defaults to 100%.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            },
+            "defaultValue": {
+              "summary": "\"100%\""
+            }
+          }
+        },
+        "height": {
+          "name": "height",
+          "description": "Height in px or any CSS length. Text defaults to one line.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            }
+          }
+        },
+        "shape": {
+          "name": "shape",
+          "description": "Corner follows the role, like the real thing it stands in for.",
+          "type": {
+            "required": false,
+            "raw": "\"text\" | \"control\" | \"container\" | \"circle\"",
+            "name": "enum",
+            "value": [
+              "text",
+              "control",
+              "container",
+              "circle"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"text\" | \"control\" | \"container\" | \"circle\""
+            },
+            "defaultValue": {
+              "summary": "\"text\""
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

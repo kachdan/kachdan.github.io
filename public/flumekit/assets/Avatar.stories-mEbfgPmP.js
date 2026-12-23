@@ -1,4 +1,4 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{n as t,r as n}from"./iframe-BKS_3tO8.js";import{n as r,t as i}from"./Avatar-Dvs8Lj2F.js";var a,o,s,c,l;function u(){return(u=e((()=>{t(),r(),a=n.meta({title:`Components/Avatar`,component:i,args:{name:`Dana Reyes`,size:32},parameters:{docs:{description:{component:`**Why it exists.** To show a person fast, by initials.
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{n as t,r as n}from"./iframe-Di4M5yAJ.js";import{n as r,t as i}from"./Avatar-BBJ48YjO.js";var a,o,s,c,l;function u(){return(u=e((()=>{t(),r(),a=n.meta({title:`Components/Avatar`,component:i,args:{name:`Dana Reyes`,size:32},parameters:{docs:{description:{component:`**Why it exists.** To show a person fast, by initials.
 
 **When to use.** 24 in cards, 32 in tables, 48 in profile headers.
 

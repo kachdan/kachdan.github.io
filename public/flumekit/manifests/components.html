@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">13 components ok</span><a class="filter-pill info" data-k="infos" href="#filter-infos">1/13 info</a><span class="filter-pill ok" aria-disabled="true">51 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">3/51 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">2 docs ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">14 components ok</span><a class="filter-pill info" data-k="infos" href="#filter-infos">1/14 info</a><span class="filter-pill ok" aria-disabled="true">57 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">3/57 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">2 docs ok</a></div>
   </div>
 </header>
 <main>
@@ -1606,6 +1606,160 @@ icon?: ReactNode</code></pre>
   </div>
 </article>
 <article
+  id="components-skeleton"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Skeleton">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Skeleton</h2>
+      <div class="badges">
+        <label for="c-7-components-skeleton-props" class="badge ok as-toggle">4 prop types</label>
+        
+        <label for="c-7-components-skeleton-stories" class="badge ok as-toggle">6 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/Skeleton.stories.tsx">components-skeleton · ./src/Skeleton.stories.tsx</div>
+    
+    <div class="hint">Placeholder shape while content loads. Decorative: the region that is loading
+carries aria-busy and a visible or hidden &quot;Loading&quot; message, not each shape.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-7-components-skeleton-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-7-components-skeleton-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">4 prop types</span>
+            </div>
+            <pre><code>Component: src/Skeleton.tsx::Skeleton</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>className?: string
+
+/**
+ * Height in px or any CSS length. Text defaults to one line.
+ */
+height?: string | number | undefined
+
+/**
+ * Corner follows the role, like the real thing it stands in for.
+ */
+shape?: &quot;text&quot; | &quot;control&quot; | &quot;container&quot; | &quot;circle&quot; = &quot;text&quot;
+
+/**
+ * Width in px or any CSS length. Defaults to 100%.
+ */
+width?: string | number | undefined = &quot;100%&quot;</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Skeleton, SkeletonText } from 'flumekit';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Text</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Text = () =&gt; &lt;Skeleton shape=&quot;text&quot; width={240} /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Paragraph</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Paragraph = () =&gt; &lt;div style={{ width: 320 }}&gt;&lt;SkeletonText lines={3} /&gt;&lt;/div&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Control</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Control = () =&gt; &lt;Skeleton shape=&quot;control&quot; width={160} /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Card</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Card = () =&gt; &lt;Skeleton shape=&quot;container&quot; width={280} /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Avatar</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Avatar = () =&gt; &lt;Skeleton shape=&quot;circle&quot; width={32} /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Table rows</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const TableRows = () =&gt; (
+  &lt;div aria-busy=&quot;true&quot; style={{ display: &quot;grid&quot;, gap: 16, width: 560 }}&gt;
+    &lt;span style={{ position: &quot;absolute&quot;, width: 1, height: 1, overflow: &quot;hidden&quot;, clipPath: &quot;inset(50%)&quot; }}&gt;Loading&lt;/span&gt;
+    {[0, 1, 2, 3].map((i) =&gt; (
+      &lt;div key={i} style={{ display: &quot;grid&quot;, gridTemplateColumns: &quot;72px 1fr 96px 56px&quot;, gap: 16, alignItems: &quot;center&quot; }}&gt;
+        &lt;Skeleton height={20} shape=&quot;circle&quot; /&gt;&lt;Skeleton /&gt;&lt;Skeleton /&gt;&lt;Skeleton /&gt;
+      &lt;/div&gt;
+    ))}
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
   id="components-stat-card"
   class="card 
   no-error
@@ -1620,9 +1774,9 @@ icon?: ReactNode</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> StatCard</h2>
       <div class="badges">
-        <label for="c-7-components-stat-card-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-8-components-stat-card-props" class="badge ok as-toggle">4 prop types</label>
         
-        <label for="c-7-components-stat-card-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-8-components-stat-card-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -1636,10 +1790,10 @@ icon?: ReactNode</code></pre>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-7-components-stat-card-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-8-components-stat-card-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-7-components-stat-card-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-8-components-stat-card-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -1752,9 +1906,9 @@ value: ReactNode</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Status</h2>
       <div class="badges">
-        <label for="c-8-components-status-props" class="badge ok as-toggle">3 prop types</label>
+        <label for="c-9-components-status-props" class="badge ok as-toggle">3 prop types</label>
         
-        <label for="c-8-components-status-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-9-components-status-stories" class="badge ok as-toggle">6 stories</label>
         
         
       </div>
@@ -1768,10 +1922,10 @@ value: ReactNode</code></pre>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-8-components-status-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-9-components-status-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-8-components-status-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-9-components-status-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -1888,9 +2042,9 @@ tone?: &quot;default&quot; | &quot;active&quot; | &quot;warning&quot; | &quot;da
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Switch</h2>
       <div class="badges">
-        <label for="c-9-components-switch-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-10-components-switch-props" class="badge ok as-toggle">2 prop types</label>
         
-        <label for="c-9-components-switch-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-10-components-switch-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -1904,10 +2058,10 @@ tone?: &quot;default&quot; | &quot;active&quot; | &quot;warning&quot; | &quot;da
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-9-components-switch-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-10-components-switch-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-9-components-switch-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-10-components-switch-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -2007,9 +2161,9 @@ label: ReactNode</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Table</h2>
       <div class="badges">
-        <label for="c-10-components-table-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-11-components-table-props" class="badge ok as-toggle">2 prop types</label>
         
-        <label for="c-10-components-table-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-11-components-table-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -2023,10 +2177,10 @@ label: ReactNode</code></pre>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-10-components-table-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-11-components-table-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-10-components-table-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-11-components-table-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -2098,9 +2252,9 @@ children: ReactNode</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Tabs</h2>
       <div class="badges">
-        <label for="c-11-components-tabs-props" class="badge ok as-toggle">5 prop types</label>
+        <label for="c-12-components-tabs-props" class="badge ok as-toggle">5 prop types</label>
         
-        <label for="c-11-components-tabs-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-12-components-tabs-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -2114,10 +2268,10 @@ children: ReactNode</code></pre>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-11-components-tabs-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-12-components-tabs-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-11-components-tabs-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-12-components-tabs-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -2191,9 +2345,9 @@ value: string</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> TextField</h2>
       <div class="badges">
-        <label for="c-12-components-text-field-props" class="badge ok as-toggle">5 prop types</label>
+        <label for="c-13-components-text-field-props" class="badge ok as-toggle">5 prop types</label>
         
-        <label for="c-12-components-text-field-stories" class="badge ok as-toggle">7 stories</label>
+        <label for="c-13-components-text-field-stories" class="badge ok as-toggle">7 stories</label>
         
         
       </div>
@@ -2209,10 +2363,10 @@ Every value comes from FlumeKit tokens, matching the Figma component.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-12-components-text-field-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-13-components-text-field-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-12-components-text-field-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-13-components-text-field-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     

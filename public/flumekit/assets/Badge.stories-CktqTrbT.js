@@ -1,4 +1,4 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{E as t,n,r}from"./iframe-BKS_3tO8.js";import{n as i,t as a}from"./Badge-C_wAoerV.js";var o,s,c,l,u,d,f,p;function m(){return(m=e((()=>{n(),i(),o=t(),s=r.meta({title:`Components/Badge`,component:a,args:{severity:`critical`},parameters:{docs:{description:{component:`**Why it exists.** To say how bad something is, at a glance, in a row or on a card.
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{E as t,n,r}from"./iframe-Di4M5yAJ.js";import{n as i,t as a}from"./Badge-DlCQByd4.js";var o,s,c,l,u,d,f,p;function m(){return(m=e((()=>{n(),i(),o=t(),s=r.meta({title:`Components/Badge`,component:a,args:{severity:`critical`},parameters:{docs:{description:{component:`**Why it exists.** To say how bad something is, at a glance, in a row or on a card.
 
 **When to use.** Severity only: Critical, High, Medium, Low.
 

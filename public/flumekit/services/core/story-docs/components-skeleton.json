@@ -1,0 +1,157 @@
+{
+  "components": {
+    "components-skeleton": {
+      "id": "components-skeleton",
+      "name": "Skeleton",
+      "path": "./src/Skeleton.stories.tsx",
+      "import": "import { Skeleton, SkeletonText } from 'flumekit';",
+      "stories": {
+        "components-skeleton--text": {
+          "id": "components-skeleton--text",
+          "name": "Text",
+          "snippet": "const Text = () => <Skeleton shape=\"text\" width={240} />;",
+          "template": [
+            "const Text = () => <Skeleton",
+            {
+              "kind": "attr",
+              "arg": "shape",
+              "text": " shape=\"text\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": " width={240}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "shape",
+                "width"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-skeleton--paragraph": {
+          "id": "components-skeleton--paragraph",
+          "name": "Paragraph",
+          "snippet": "const Paragraph = () => <div style={{ width: 320 }}><SkeletonText lines={3} /></div>;",
+          "template": [
+            "const Paragraph = () => <div style={{ width: 320 }}><SkeletonText lines={3} /></div>;"
+          ]
+        },
+        "components-skeleton--control": {
+          "id": "components-skeleton--control",
+          "name": "Control",
+          "snippet": "const Control = () => <Skeleton shape=\"control\" width={160} />;",
+          "template": [
+            "const Control = () => <Skeleton",
+            {
+              "kind": "attr",
+              "arg": "shape",
+              "text": " shape=\"control\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": " width={160}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "shape",
+                "width"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-skeleton--card": {
+          "id": "components-skeleton--card",
+          "name": "Card",
+          "snippet": "const Card = () => <Skeleton shape=\"container\" width={280} />;",
+          "template": [
+            "const Card = () => <Skeleton",
+            {
+              "kind": "attr",
+              "arg": "shape",
+              "text": " shape=\"container\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": " width={280}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "shape",
+                "width"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-skeleton--avatar": {
+          "id": "components-skeleton--avatar",
+          "name": "Avatar",
+          "snippet": "const Avatar = () => <Skeleton shape=\"circle\" width={32} />;",
+          "template": [
+            "const Avatar = () => <Skeleton",
+            {
+              "kind": "attr",
+              "arg": "shape",
+              "text": " shape=\"circle\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": " width={32}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "shape",
+                "width"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-skeleton--table-rows": {
+          "id": "components-skeleton--table-rows",
+          "name": "Table rows",
+          "snippet": "const TableRows = () => (\n  <div aria-busy=\"true\" style={{ display: \"grid\", gap: 16, width: 560 }}>\n    <span style={{ position: \"absolute\", width: 1, height: 1, overflow: \"hidden\", clipPath: \"inset(50%)\" }}>Loading</span>\n    {[0, 1, 2, 3].map((i) => (\n      <div key={i} style={{ display: \"grid\", gridTemplateColumns: \"72px 1fr 96px 56px\", gap: 16, alignItems: \"center\" }}>\n        <Skeleton height={20} shape=\"circle\" /><Skeleton /><Skeleton /><Skeleton />\n      </div>\n    ))}\n  </div>\n);",
+          "template": [
+            "const TableRows = () => (\n  <div aria-busy=\"true\" style={{ display: \"grid\", gap: 16, width: 560 }}>\n    <span style={{ position: \"absolute\", width: 1, height: 1, overflow: \"hidden\", clipPath: \"inset(50%)\" }}>Loading</span>\n    {[0, 1, 2, 3].map((i) => (\n      <div key={i} style={{ display: \"grid\", gridTemplateColumns: \"72px 1fr 96px 56px\", gap: 16, alignItems: \"center\" }}>\n        <Skeleton height={20} shape=\"circle\" /><Skeleton /><Skeleton /><Skeleton />\n      </div>\n    ))}\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

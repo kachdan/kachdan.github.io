@@ -77,6 +77,17 @@
         "$ref": "../services/core/story-docs/components-nav-item.json#/components/components-nav-item"
       }
     },
+    "components-skeleton": {
+      "id": "components-skeleton",
+      "name": "Skeleton",
+      "description": "Placeholder shape while content loads. Decorative: the region that is loading\ncarries aria-busy and a visible or hidden \"Loading\" message, not each shape.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-skeleton.json#/components/components-skeleton"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-skeleton.json#/components/components-skeleton"
+      }
+    },
     "components-stat-card": {
       "id": "components-stat-card",
       "name": "StatCard",

@@ -1,4 +1,4 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{E as t,c as n,l as r,s as i,u as a}from"./iframe-BKS_3tO8.js";function o(e){let t={code:`code`,h1:`h1`,h2:`h2`,li:`li`,ol:`ol`,p:`p`,strong:`strong`,...a(),...e.components};return c.jsxs(c.Fragment,{children:[c.jsx(i,{title:`Start here/Built to flow`}),`
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{E as t,c as n,l as r,s as i,u as a}from"./iframe-Di4M5yAJ.js";function o(e){let t={code:`code`,h1:`h1`,h2:`h2`,li:`li`,ol:`ol`,p:`p`,strong:`strong`,...a(),...e.components};return c.jsxs(c.Fragment,{children:[c.jsx(i,{title:`Start here/Built to flow`}),`
 `,c.jsx(t.h1,{id:`flumekit`,children:`FlumeKit`}),`
 `,c.jsx(t.p,{children:c.jsx(t.strong,{children:`Built to flow. Quiet until it matters.`})}),`
 `,c.jsx(t.p,{children:`A flume is a channel that guides water to where it needs to go. These rules are that channel. Every component passes through the same corners, strokes, spacing and voice, so they all arrive at the same place.`}),`
