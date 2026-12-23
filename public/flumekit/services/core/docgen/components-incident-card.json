@@ -104,12 +104,33 @@
           },
           "owner": {
             "name": "owner",
-            "required": true,
+            "required": false,
             "type": {
               "name": "string"
             },
-            "description": "",
+            "description": "Person who owns it. Leave out for Unassigned or Auto, and set ownerLabel.",
             "defaultValue": null,
+            "parent": {
+              "name": "IncidentCardProps",
+              "fileName": "src/IncidentCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "IncidentCardProps",
+                "fileName": "src/IncidentCard.tsx"
+              }
+            ]
+          },
+          "ownerLabel": {
+            "name": "ownerLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Shown in place of the avatar when there is no owner, like Unassigned or Auto.",
+            "defaultValue": {
+              "value": "\"Unassigned\""
+            },
             "parent": {
               "name": "IncidentCardProps",
               "fileName": "src/IncidentCard.tsx"
@@ -244,14 +265,30 @@
         },
         "owner": {
           "name": "owner",
-          "description": "",
+          "description": "Person who owns it. Leave out for Unassigned or Auto, and set ownerLabel.",
           "type": {
-            "required": true,
+            "required": false,
             "name": "string"
           },
           "table": {
             "type": {
               "summary": "string"
+            }
+          }
+        },
+        "ownerLabel": {
+          "name": "ownerLabel",
+          "description": "Shown in place of the avatar when there is no owner, like Unassigned or Auto.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"Unassigned\""
             }
           }
         },

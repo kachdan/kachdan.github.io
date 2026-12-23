@@ -1249,7 +1249,7 @@ label?: string</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> IncidentCard</h2>
       <div class="badges">
-        <label for="c-4-components-incident-card-props" class="badge ok as-toggle">8 prop types</label>
+        <label for="c-4-components-incident-card-props" class="badge ok as-toggle">9 prop types</label>
         
         <label for="c-4-components-incident-card-stories" class="badge ok as-toggle">2 stories</label>
         
@@ -1278,7 +1278,7 @@ label?: string</code></pre>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">8 prop types</span>
+              <span class="badge ok">9 prop types</span>
             </div>
             <pre><code>Component: src/IncidentCard.tsx::IncidentCard</code></pre>
             <pre><code>Props:</code></pre>
@@ -1286,7 +1286,15 @@ label?: string</code></pre>
 
 id: string
 
-owner: string
+/**
+ * Person who owns it. Leave out for Unassigned or Auto, and set ownerLabel.
+ */
+owner?: string
+
+/**
+ * Shown in place of the avatar when there is no owner, like Unassigned or Auto.
+ */
+ownerLabel?: string = &quot;Unassigned&quot;
 
 resolved?: boolean = false
 
