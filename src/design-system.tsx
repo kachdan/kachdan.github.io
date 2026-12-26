@@ -34,6 +34,33 @@ function Shot({ src, alt, w, h, lazy = true }: { src: string; alt: string; w: nu
   );
 }
 
+/** The FlumeKit wordmark, light or dark to match the page. */
+function Wordmark({ className = "" }: { className?: string }) {
+  return (
+    <>
+      <img src={img("flumekit-logo").replace(".webp", ".svg")} alt="FlumeKit" width={440} height={92} className={`${className} block dark:hidden`} />
+      <img src={img("flumekit-logo-dark").replace(".webp", ".svg")} alt="FlumeKit" width={440} height={92} className={`${className} hidden dark:block`} />
+    </>
+  );
+}
+
+/** Logo panel: the wordmark and app icon on paper and on ink, whatever mode the page is in. */
+function BrandPanel() {
+  const icon = img("flumekit-icon").replace(".webp", ".svg");
+  return (
+    <div className="grid grid-cols-1 overflow-hidden rounded-[8px] border border-hairline sm:grid-cols-2" role="group" aria-label="The FlumeKit logo and app icon, on light and on dark">
+      <div className="flex items-center justify-center gap-6 bg-[#f4f1ea] px-6 py-12">
+        <img src={img("flumekit-logo").replace(".webp", ".svg")} alt="FlumeKit logo on light" width={440} height={92} className="h-auto w-[min(70%,260px)]" />
+        <img src={icon} alt="FlumeKit app icon" width={56} height={56} className="h-[56px] w-[56px]" />
+      </div>
+      <div className="flex items-center justify-center gap-6 bg-[#0b1226] px-6 py-12">
+        <img src={img("flumekit-logo-dark").replace(".webp", ".svg")} alt="FlumeKit logo on dark" width={440} height={92} className="h-auto w-[min(70%,260px)]" />
+        <img src={icon} alt="" width={56} height={56} className="h-[56px] w-[56px]" />
+      </div>
+    </div>
+  );
+}
+
 /** A live FlumeKit panel, shown in light and dark side by side, whatever mode the page is in. */
 function LivePanels({ label, children }: { label: string; children: (mode: "light" | "dark") => React.ReactNode }) {
   return (
@@ -120,6 +147,7 @@ function DesignSystemPage() {
             Back to the portfolio
           </a>
           <div className="mt-10 max-w-[900px]">
+            <Wordmark className="mb-8 h-[36px] w-auto md:h-[44px]" />
             <Eyebrow>DESIGN SYSTEM</Eyebrow>
             <h1 className="mt-5 font-serif font-semibold text-heading text-[38px] leading-[1.12] sm:text-[46px] md:text-[56px]">
               A design system I built from scratch, in Figma and React.
@@ -158,6 +186,7 @@ function DesignSystemPage() {
           </Section>
 
           <Section title="FlumeKit, the system">
+            <BrandPanel />
             <p className="font-serif text-[24px] leading-[1.3] text-heading">Built to flow, quiet until it matters.</p>
             <p>A flume is a channel that carries water where it needs to go. FlumeKit’s rules are that channel, so every component ends up in the same place. I studied how the big public systems solve the small details, then set rules of my own.</p>
             <h3 className="mt-2 font-sans text-[18px] font-semibold text-heading">The 7 rules</h3>
