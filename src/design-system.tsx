@@ -187,6 +187,7 @@ function DesignSystemPage() {
 
           <Section title="FlumeKit, the system">
             <BrandPanel />
+            <p><strong className="text-heading">Why I built it.</strong> For 6 years my design system work lived behind a login, I could talk about it but never show it. FlumeKit is the one I can show, every token, component and rule out in the open. I built it the way I would want to start one on day one, rules first, Figma and code together, and with the pieces I never had time for before: specs that design and code both follow, a plugin that keeps them in sync, and guidance written for people and AI tools alike.</p>
             <p className="font-serif text-[24px] leading-[1.3] text-heading">Built to flow, quiet until it matters.</p>
             <p>A flume is a channel that carries water where it needs to go. FlumeKit’s rules are that channel, so every component ends up in the same place. I studied how the big public systems solve the small details, then set rules of my own.</p>
             <h3 className="mt-2 font-sans text-[18px] font-semibold text-heading">The 7 rules</h3>
