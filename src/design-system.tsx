@@ -186,6 +186,9 @@ function DesignSystemPage() {
             <p>The delete button stays flat on purpose, so a destructive action never looks more inviting than the safe one.</p>
             <p><strong className="text-heading">Built in Figma and React together.</strong> Tokens live in one place and feed Figma variables and CSS. Every component has a Figma set, a React component, a Storybook page and an automatic accessibility check in light and dark.</p>
             <LivePanels label="Live FlumeKit controls in light and dark">{(m) => <ControlsExample mode={m} />}</LivePanels>
+            <p><strong className="text-heading">Change it once, in Figma or in code.</strong> I built a small Figma plugin for FlumeKit called Token Sync. I change a color in Figma, press one button, and it opens a pull request with only the values that changed. It works the other way too, when a token changes in code it shows me what’s different and brings it back into Figma. It also checks every component against a spec file, so if the button has an icon in code and not in Figma, it tells me and can add it. Checks rebuild Storybook and Outpost before anything can merge, and once I merge, this page, the Storybook and Outpost update on their own. The code is public on GitHub, plugin included.</p>
+            <div className="max-w-[420px]"><Shot src={img("token-sync")} alt="Token Sync open in Figma, showing 1 difference: color paper is #faf9f7 in Figma and #f4f1ea in code" w={840} h={492} /></div>
+            <p><a href="https://github.com/kachdan/flumekit/tree/main/figma-plugin" target="_blank" rel="noopener" className="inline-flex min-h-[44px] items-center gap-2 font-medium text-accent underline underline-offset-4 hover:text-accent-pressed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">See the code on GitHub <NewTab /></a></p>
           </Section>
 
           <Section title="Outpost, a concept product">
