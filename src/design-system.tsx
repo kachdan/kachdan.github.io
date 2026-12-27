@@ -252,7 +252,7 @@ function DesignSystemPage() {
           <Section title="What the screens taught the system">
             <p>Real screens show which components hold up and which ones are missing, much better than designing them alone. Outpost started with 2 components, a button and a text field. Every screen after that asked for something new, a severity badge, a stat card, navigation, a table, a switch, and each one went back into FlumeKit only once a screen needed it.</p>
             <p>The notes from each pass go into 2 buckets: changes to components that exist, and new components a screen asked for. Existing ones get fixed first, new ones get built in order of how often they show up.</p>
-            <p>What’s next: component specs as data, and a second concept product on a different theme, to show FlumeKit works for more than one product.</p>
+            <p>What’s next: a second concept product, built by an AI tool using only the FlumeKit skill, to see how well the rules hold up without me in the room.</p>
           </Section>
         </main>
       </Shell>
