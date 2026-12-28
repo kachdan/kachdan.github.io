@@ -168,7 +168,7 @@ function DesignSystemPage() {
         <main className="flex flex-col gap-16 pb-24 md:gap-20 md:pb-32">
           <figure>
             <Shot src={img("overview")} w={1600} h={1000} lazy={false}
-              alt="Outpost overview in dark mode: the flume chart narrowing 1,912 raw events to 7 that need a person, an alerts table, and a detail panel with an AI suggestion" />
+              alt="Outpost overview in dark mode: a chart of 1,912 events over 24 hours with this hour far above the usual level, an alerts table, and a detail panel with an AI suggestion" />
             <figcaption className="mt-4 text-[13px] leading-[1.5] text-caption">Outpost, a concept product built with FlumeKit. The company, people and data are made up.</figcaption>
           </figure>
 
@@ -227,14 +227,14 @@ function DesignSystemPage() {
             <p><strong className="text-heading">The problem.</strong> Security tools shout all the time. Everything is red, every alert looks urgent, so people stop listening. The real job is finding the few things that need a person, fast.</p>
             <h3 className="mt-2 font-sans text-[18px] font-semibold text-heading">What I designed</h3>
             <ul className="flex list-disc flex-col gap-3 pl-5">
-              <li><strong>The flume.</strong> The overview leads with one sentence, “1 in 273 events needs a person”, and a channel that narrows from 1,912 raw events to the 7 that need you now.</li>
+              <li><strong>The water level.</strong> The overview leads with one sentence, “5 times busier than usual this hour”. A line shows the usual level, and when something is wrong, that hour breaks the surface.</li>
               <li><strong>Quiet rows.</strong> Medium and low alerts go quiet in muted text. Only critical and high show at full strength.</li>
               <li><strong>Outpost’s read.</strong> The AI suggestion has its own look, says why it thinks what it thinks and how sure it is, and the person still makes the call.</li>
               <li><strong>Replay the attack.</strong> A scrubber to watch how an incident spread, step by step.</li>
               <li><strong>Quiet rules.</strong> In Settings, the team decides what Outpost handles on its own.</li>
             </ul>
             <p><strong className="text-heading">7 screens, all clickable:</strong> Overview, Alerts, Incidents, Devices, Identities, Reports and Settings, in dark mode first.</p>
-            <p><strong className="text-heading">What I borrowed and what I made my own.</strong> I studied how the big security tools lay out their screens. They agree on a table with a detail panel beside it, actions pinned at the bottom, and severity that never relies on color alone. I kept those because they work. The flume, the quiet rows and the light that carries meaning are my own.</p>
+            <p><strong className="text-heading">What I borrowed and what I made my own.</strong> I studied how the big security tools lay out their screens. They agree on a table with a detail panel beside it, actions pinned at the bottom, and severity that never relies on color alone. I kept those because they work. The water level, the quiet rows and the light that carries meaning are my own.</p>
           </Section>
 
           <div>
