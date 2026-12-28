@@ -54,6 +54,21 @@ jobs:
           fi
       - run: npm install --no-audit --no-fund
       - run: npm run build
+      # Browsers and GitHub's servers can hold an old page for about 10 minutes. That page asks for
+      # the old script file, so files from the last day stay online. Without them the page is blank.
+      - name: Get files from recent versions
+        uses: actions/cache/restore@v4
+        with:
+          path: recent-assets
+          key: recent-assets-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: recent-assets-
+      - name: Keep files from recent versions online
+        run: bash scripts/keep_recent_assets.sh dist recent-assets
+      - name: Remember this version's files
+        uses: actions/cache/save@v4
+        with:
+          path: recent-assets
+          key: recent-assets-${{ github.run_id }}-${{ github.run_attempt }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
