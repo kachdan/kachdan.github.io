@@ -24,6 +24,7 @@ import {
   MetricBand,
   ProseSection,
   PullQuote,
+  Summary,
 } from "./components/primitives";
 
 /* ─── Dark mode hook ──────────────────────────────────────────────────── */
@@ -441,6 +442,11 @@ export function AnalystPlatform() {
               after. The people using it were employees doing regulated work
               on deadlines.
             </p>
+            <Summary
+              problem="Credit review, deal intake and rating committee prep were spread across documents, spreadsheets and email."
+              did="I mapped how analysts really worked, and designed one place around the decisions they were making."
+              changed="A daily task went from 30 to 60 minutes to under 10, with full adoption across the analyst group."
+            />
           </Reveal>
 
           <MetaStrip
@@ -468,8 +474,8 @@ export function AnalystPlatform() {
           <MetricBand
             metrics={[
               {
-                figure: "Discovery led",
-                caption: "Multi week workshops with analysts and Product Owners",
+                figure: "Under 10 min",
+                caption: "A daily task that used to take 30 to 60",
               },
               {
                 figure: "Measured, not guessed",
@@ -501,7 +507,8 @@ export function AnalystPlatform() {
           />
 
           <ProseSection heading="How I framed it">
-            I ran multi week discovery workshops with analysts and Product Owners
+            I didn't speak the analysts' language at first, so I sat with them and learned how they
+            actually worked before I trusted my own screens. I ran multi week discovery workshops with analysts and Product Owners
             and mapped the process people actually followed day to day, which was different from the one on paper. Then I built journey maps that showed where the hour went, across correspondence, form completion, data logging and analysis. Once we could see which part was eating most of the time, it was pretty clear what had to go in the MVP, and the conversation stopped being about opinions.
           </ProseSection>
 
@@ -571,6 +578,11 @@ export function DesignSystemPlatform() {
               application could start from something real instead of a blank
               file, the number of components never mattered much.
             </p>
+            <Summary
+              problem="Designers, developers and Product Owners had 3 versions of the truth, and they kept drifting apart."
+              did="I owned the design side, set up the tokens in 3 tiers, and kept pushing for one shared place."
+              changed="It grew from 15 to 57 components, and a new application starts from a real app shell instead of a blank file."
+            />
           </Reveal>
 
           <MetaStrip
@@ -809,6 +821,11 @@ export function PitchCountApp() {
               on a phone in the dugout, one handed, in the sun. It's one
               coach's tool for one team, I'm showing it for how it was built.
             </p>
+            <Summary
+              problem="Pitch counts and rest days were tracked on paper and from memory, and a wrong count can put a kid's arm at risk."
+              did="I made every scope and rules call and tested it at games, Claude did the building."
+              changed="34 tickets shipped in 11 days, and it's live and in use at real games."
+            />
           </Reveal>
 
           <MetaStrip
@@ -1054,6 +1071,11 @@ export function FieldReportApp() {
               built it end to end, from the first plan to a real report sent from
               a company iPhone in 6 days.
             </p>
+            <Summary
+              problem="Every end-of-day report came in as a text, and the general contractor expects a PDF."
+              did="I designed and built the app end to end, and tested it as a foreman on a real iPhone."
+              changed="A report is now a one-tap PDF, 6 days after the first plan. A pilot with one foreman is next."
+            />
           </Reveal>
 
           <MetaStrip

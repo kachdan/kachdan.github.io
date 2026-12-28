@@ -46,6 +46,25 @@ export function MetaStrip({
   );
 }
 
+/** The whole case study in 3 lines, right under the title. */
+export function Summary({ problem, did, changed }: { problem: string; did: string; changed: string }) {
+  const rows = [
+    ["The problem", problem],
+    ["What I did", did],
+    ["What changed", changed],
+  ];
+  return (
+    <dl className="mt-10 max-w-[800px] border-l-2 border-accent pl-6">
+      {rows.map(([label, text]) => (
+        <div key={label} className="py-2 sm:grid sm:grid-cols-[140px_1fr] sm:gap-4">
+          <dt className="text-[16px] font-semibold leading-[1.6] text-heading">{label}</dt>
+          <dd className="text-[16px] leading-[1.6] text-body">{text}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 export function MetricBand({
   metrics,
 }: {
