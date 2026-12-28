@@ -185,8 +185,11 @@ function FollowOneChange({ isDark }: { isDark: boolean }) {
   const inside = (i: number) => Math.max(0, Math.min(1, p * 4 - i));
   const pick = (id: string) => setTrip((t) => ({ from: p < 1 ? t.from : t.to, to: id, run: t.run + 1 }));
   const shown = inside(3) > 0.35 ? to : from;
-  const vars = shown.id === "violet" ? {} : Object.fromEntries(
-    ([[100, 100], [200, 200], [300, 300], [400, 600], [500, 600], [700, 700], [900, 900]] as const).map(([a, b]) => [`--fk-color-violet-${a}`, `var(--fk-color-${shown.id}-${b})`]));
+  // The same 2 tokens the button reads, pointed at the new color.
+  const vars = shown.id === "violet" ? {} : {
+    "--fk-color-action-primary-top": `var(--fk-color-${shown.id}-${isDark ? 200 : 600})`,
+    "--fk-color-action-primary": `var(--fk-color-${shown.id}-${isDark ? 300 : 600})`,
+  };
 
   const inner = [
     <div key="figma" role="radiogroup" aria-label="New color" className="flex gap-1">
