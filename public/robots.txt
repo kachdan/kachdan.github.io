@@ -1,2 +1,16 @@
+# Dan wants this site off search engines, so everything is closed by default.
 User-agent: *
 Disallow: /
+
+# These only build the little picture card when someone shares the link
+# (LinkedIn, Facebook, iMessage, X, Slack, WhatsApp, Teams, Discord). Keep them open.
+User-agent: LinkedInBot
+User-agent: facebookexternalhit
+User-agent: Twitterbot
+User-agent: Slackbot
+User-agent: Slackbot-LinkExpanding
+User-agent: Slack-ImgProxy
+User-agent: WhatsApp
+User-agent: SkypeUriPreview
+User-agent: Discordbot
+Disallow:

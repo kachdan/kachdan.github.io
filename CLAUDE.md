@@ -36,6 +36,11 @@ This is Dan Kachula's public portfolio. Copy and claims are approved by Dan word
 - It must match Dan's current resume exactly, except it has no phone number. Email, LinkedIn, kachdan.com and Charlotte, NC stay.
 - When Dan updates his resume, replace this file with the new version, keeping the same filename and path. Run `python3 scripts/check_resume.py` before pushing. The deploy also runs it and stops if a phone number appears in the text or metadata.
 
+## Search and sharing
+
+- Dan wants the site off search engines. Every page has `noindex`, and `public/robots.txt` closes the site except to the bots that build share cards. Don't open it without asking him.
+- Share pictures: `public/share-home.png` for the site, `public/share-flumekit.png` for the design system page.
+
 ## Analytics
 
 - Microsoft Clarity (project "kachdan.com portfolio", id z91ei7wmsr, in Dan's kachdan@gmail.com Clarity account) is in the head of `index.html` and `field-report/index.html`. Any new page gets the same snippet.
