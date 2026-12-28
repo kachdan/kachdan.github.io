@@ -159,3 +159,25 @@ html.dark-transition *::after {
       transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
   }
 }
+
+/* Quiet life on the cards. Nothing moves until you point at a card or tab to it. */
+.card-lift {
+  transition: border-color 0.2s, box-shadow 0.35s, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .card-nudge,
+  .card-rise {
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .group:focus-visible .card-nudge { transform: translateX(5px); }
+  .group:focus-visible .card-rise { transform: translateY(-6px); }
+  .card-lift:focus-visible { transform: translateY(-3px); }
+  @media (hover: hover) {
+    .group:hover .card-nudge { transform: translateX(5px); }
+    .group:hover .card-rise { transform: translateY(-6px); }
+    .card-lift:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
+    }
+  }
+}

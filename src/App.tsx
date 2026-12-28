@@ -1393,7 +1393,7 @@ export function NextUp({ id }: { id: string }) {
           <span className="block text-[13px] text-caption">Next</span>
           <span className="mt-2 flex items-center justify-between gap-6">
             <span className="font-serif text-[26px] font-semibold leading-[1.2] text-heading transition-colors group-hover:text-accent md:text-[30px]">{next.heading}</span>
-            <ArrowRight width={26} height={26} aria-hidden="true" className="shrink-0 text-accent" />
+            <ArrowRight width={26} height={26} aria-hidden="true" className="card-nudge shrink-0 text-accent" />
           </span>
         </a>
       </Shell>
