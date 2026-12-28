@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import use from "virtual:token-use";
+import { Check } from "lucide-react";
+import { Button } from "../flumekit";
 
 /* "Try it yourself" on the design system page. Copy approved by Dan, Dec 28, 2026. */
 
@@ -122,6 +124,122 @@ function ChangeOneToken({ isDark }: { isDark: boolean }) {
   );
 }
 
+/* ─── Demo 2 ─── */
+
+const TRIP = 4800;
+const steps = [
+  { title: "Figma", text: "I pick a new color." },
+  { title: "Pull request", text: "Only the value that changed." },
+  { title: "Checks", text: "Colors, specs and accessibility." },
+  { title: "Product", text: "Storybook and Outpost update." },
+];
+
+/** A channel that narrows step by step. Drawn on a 1000 by 100 grid, sideways or top down. */
+function channel(down: boolean) {
+  const half = [44, 33, 24, 17];
+  const pt = (along: number, across: number) => (down ? `${across} ${along}` : `${along} ${across}`);
+  let top = `M${pt(0, 50 - half[0])}`, back = "";
+  half.forEach((h, i) => {
+    const end = (i + 1) * 250;
+    if (i === 3) { top += `L${pt(1000, 50 - h)}L${pt(1000, 50 + h)}`; return; }
+    const n = half[i + 1];
+    top += `L${pt(end - 60, 50 - h)}C${pt(end - 10, 50 - h)} ${pt(end - 10, 50 - n)} ${pt(end + 40, 50 - n)}`;
+    back = `L${pt(end + 40, 50 + n)}C${pt(end - 10, 50 + n)} ${pt(end - 10, 50 + h)} ${pt(end - 60, 50 + h)}` + back;
+  });
+  return `${top}${back}L${pt(0, 50 + half[0])}Z`;
+}
+/** The front edge of the new color, a small wave instead of a straight cut. */
+function front(p: number, down: boolean) {
+  const at = p * 1060 - 30, pt = (a: number, b: number) => (down ? `${b} ${a}` : `${a} ${b}`);
+  return `M${pt(-40, 0)}L${pt(at, 0)}C${pt(at + 34, 18)} ${pt(at + 34, 32)} ${pt(at, 50)}C${pt(at - 34, 68)} ${pt(at - 34, 82)} ${pt(at, 100)}L${pt(-40, 100)}Z`;
+}
+
+function Flume({ from, to, p, down }: { from: string; to: string; p: number; down: boolean }) {
+  const id = down ? "flume-down" : "flume-across";
+  return (
+    <svg aria-hidden="true" viewBox={down ? "0 0 100 1000" : "0 0 1000 100"} preserveAspectRatio="none"
+      className={down ? "h-full w-[36px] lg:hidden" : "hidden h-[110px] w-full lg:block"}>
+      <clipPath id={id}><path d={front(p, down)} /></clipPath>
+      <path d={channel(down)} fill={from} />
+      <path d={channel(down)} fill={to} clipPath={`url(#${id})`} />
+    </svg>
+  );
+}
+
+function FollowOneChange({ isDark }: { isDark: boolean }) {
+  const [trip, setTrip] = useState({ from: "violet", to: "violet", run: 0 });
+  const [p, setP] = useState(1);
+  useEffect(() => {
+    if (!trip.run) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setP(1); return; }
+    let frame = 0; const start = performance.now();
+    const tick = (now: number) => { const v = Math.min(1, (now - start) / TRIP); setP(v); if (v < 1) frame = requestAnimationFrame(tick); };
+    setP(0); frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [trip]);
+
+  const mode = isDark ? "dark" : "light";
+  const from = brands.find((b) => b.id === trip.from)!, to = brands.find((b) => b.id === trip.to)!;
+  const value = (b: (typeof brands)[number]) => `${b.id}/${b.token[isDark ? 1 : 0]}`;
+  const at = p >= 1 ? 4 : Math.floor(p * 4);
+  const inside = (i: number) => Math.max(0, Math.min(1, p * 4 - i));
+  const pick = (id: string) => setTrip((t) => ({ from: p < 1 ? t.from : t.to, to: id, run: t.run + 1 }));
+  const shown = inside(3) > 0.35 ? to : from;
+  const vars = shown.id === "violet" ? {} : Object.fromEntries(
+    ([[100, 100], [200, 200], [300, 300], [400, 600], [500, 600], [700, 700], [900, 900]] as const).map(([a, b]) => [`--fk-color-violet-${a}`, `var(--fk-color-${shown.id}-${b})`]));
+
+  const inner = [
+    <div key="figma" role="radiogroup" aria-label="New color" className="flex gap-1">
+      {brands.map((b) => (
+        <label key={b.id} title={b.label} className="relative flex h-11 w-11 cursor-pointer items-center justify-center rounded-full has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent">
+          <input type="radio" name="demo-follow" value={b.id} aria-label={b.label} checked={trip.to === b.id} onChange={() => pick(b.id)} className="absolute inset-0 cursor-pointer opacity-0" />
+          <span aria-hidden="true" className={`h-7 w-7 rounded-full ${trip.to === b.id ? "outline-2 outline-offset-2 outline-heading" : ""}`} style={{ background: b[mode] }} />
+        </label>
+      ))}
+    </div>,
+    <div key="pr" className="w-full rounded-[6px] bg-[#0b1226] px-3 py-2 font-mono text-[13px] leading-[1.7]">
+      {trip.from === trip.to || inside(1) < 0.2
+        ? <><div className="text-[#c3c9d4]">color/action/primary</div><div className="text-white">{value(trip.from === trip.to ? to : from)}</div></>
+        : <><div className="text-[#f8c4c4]">- {value(from)}</div><div className="text-[#aee2c0]">+ {value(to)}</div></>}
+    </div>,
+    <ul key="checks" className="flex flex-col gap-1 text-[14px] text-heading">
+      {["Colors", "Specs", "Accessibility"].map((c, i) => {
+        const ok = inside(2) >= 0.3 + i * 0.27;
+        return (
+          <li key={c} className="flex items-center gap-2">
+            <span aria-hidden="true" className={`flex h-[18px] w-[18px] items-center justify-center rounded-full transition-colors ${ok ? "bg-[#167a3e] text-white" : "border border-rule-strong"}`}>{ok && <Check width={12} height={12} strokeWidth={3} />}</span>{c}
+          </li>
+        );
+      })}
+    </ul>,
+    <div key="product" inert data-theme={mode} style={vars as React.CSSProperties}><Button size="sm">New incident</Button></div>,
+  ];
+
+  return (
+    <article aria-labelledby="demo-follow" className="flex flex-col gap-6">
+      <DemoIntro id="demo-follow" title="One change, all the way down"
+        problem="A color changes in Figma, and the code finds out weeks later."
+        todo="Pick a color and follow it from Figma to the product." />
+      <div className="grid grid-cols-[36px_minmax(0,1fr)] gap-x-4 lg:grid-cols-1 lg:gap-y-4">
+        <Flume from={from[mode]} to={to[mode]} p={p} down />
+        <Flume from={from[mode]} to={to[mode]} p={p} down={false} />
+        <ol className="grid grid-cols-1 gap-3 lg:grid-cols-4 lg:gap-4">
+          {steps.map((s, i) => (
+            <li key={s.title} aria-current={at === i ? "step" : undefined}
+              className={`flex min-h-[172px] flex-col items-start gap-1 rounded-[8px] border bg-panel p-4 transition-[border-color,box-shadow] duration-200 ${at === i ? "border-heading shadow-[inset_0_0_0_1px_var(--color-heading)]" : "border-rule"}`}>
+              <h4 className="text-[16px] font-semibold leading-[1.4] text-heading">{i + 1}. {s.title}</h4>
+              <p className="mb-3 text-[14px] leading-[1.5] text-caption">{s.text}</p>
+              <div className="mt-auto w-full">{inner[i]}</div>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <p className="text-[14px] leading-[1.6] text-caption">This is a sped up replay. The real trip takes a few minutes.</p>
+      <p role="status" className="sr-only">{trip.run > 0 && p >= 1 ? `${to.label}. ${steps[3].title}. ${steps[3].text}` : ""}</p>
+    </article>
+  );
+}
+
 export function TryIt({ isDark }: { isDark: boolean }) {
   return (
     <section aria-labelledby="try-it" className="flex flex-col gap-12 border-t border-rule-strong pt-12">
@@ -130,6 +248,7 @@ export function TryIt({ isDark }: { isDark: boolean }) {
         <p className="mt-3 max-w-[760px] text-[16px] leading-[1.7] text-body">Here are 3 problems design teams run into, and what FlumeKit does about each one.</p>
       </div>
       <ChangeOneToken isDark={isDark} />
+      <FollowOneChange isDark={isDark} />
     </section>
   );
 }
