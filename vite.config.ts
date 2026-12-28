@@ -2,6 +2,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import path from 'node:path'
+import { tokenUse } from './scripts/token-use'
 
 // The site is served from the root of kachdan.com (and kachdan.github.io), so base is "/".
 export default defineConfig({
@@ -15,7 +16,7 @@ export default defineConfig({
       },
     },
   },
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), tokenUse(path.resolve(__dirname, 'src/flumekit'))],
   resolve: {
     alias: { '@': path.resolve(__dirname, './src') },
     dedupe: ['react', 'react-dom'],

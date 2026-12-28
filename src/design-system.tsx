@@ -3,6 +3,7 @@ import ReactDOM from "react-dom/client";
 import { ArrowLeft, ExternalLink, LayoutDashboard } from "lucide-react";
 import { DarkModeToggle, Shell, useDarkMode } from "./App";
 import { Eyebrow } from "./components/primitives";
+import { TryIt } from "./components/TryIt";
 import "./index.css";
 // The live examples on this page are the real FlumeKit components, not pictures of them.
 import "./flumekit/tokens.css";
@@ -220,6 +221,8 @@ function DesignSystemPage() {
             <div className="max-w-[420px]"><Shot src={img("token-sync")} alt="Token Sync open in Figma, showing 1 difference: color paper is #faf9f7 in Figma and #f4f1ea in code" w={840} h={492} /></div>
             <p><a href="https://github.com/kachdan/flumekit/tree/main/figma-plugin" target="_blank" rel="noopener" className="inline-flex min-h-[44px] items-center gap-2 font-medium text-accent underline underline-offset-4 hover:text-accent-pressed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">See the code on GitHub <NewTab /></a></p>
           </Section>
+
+          <TryIt isDark={isDark} />
 
           <Section title="Outpost, a concept product">
             <p>Outpost is a concept security operations console I designed to put FlumeKit under real pressure. I picked the problem, the users and the constraints myself. Security made sense, it’s going to matter more every year.</p>
