@@ -63,7 +63,7 @@ function FieldReportPage() {
       <Shell>
         <header className="pt-24 pb-14 md:pt-32 md:pb-20">
           <a
-            href="/#case-field-report"
+            href="/work/field-reporting-app/"
             className="inline-flex min-h-[44px] items-center gap-2 text-[14px] text-caption transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             <ArrowLeft width={16} height={16} strokeWidth={2} aria-hidden="true" />

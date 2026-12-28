@@ -12,7 +12,10 @@ This is Dan Kachula's public portfolio. Copy and claims are approved by Dan word
 
 ## Project map
 
-- `src/App.tsx` is the home page: Hero, work cards, case studies 01 to 04, recommendations. Sections are components in that file.
+- `src/App.tsx` holds the parts: Hero, the 4 case studies, all recommendations, `workCards`, the top bar and the "Next" link. Look a card up with `cardFor(id)`, never by its place in the list.
+- `src/HomePage.tsx` is the short home page, started by `src/home.tsx`: FlumeKit card, case study cards, 3 recommendations.
+- Each case study has its own page in `work/<id>/index.html`, and all recommendations are at `recommendations/index.html`. They all load `src/inner.tsx`, which reads `data-page`. New pages also go in `vite.config.ts`.
+- Old links like `/#case-ai-build` are sent to the new pages by a small script in `index.html`. Keep it.
 - `src/components/primitives.tsx` holds the shared building blocks (Eyebrow, MetaStrip, MetricBand, ProseSection, PullQuote, DiagramFrame). Reuse them for new sections.
 - `src/index.css` holds the color tokens for light and dark mode. The site always loads in light mode, and the toggle to dark is not remembered.
 - `field-report/index.html` and `src/field-report.tsx` are the every-screen page for case study 04, at kachdan.com/field-report/. Screen data lives in `src/components/fieldReportScreens.ts`.

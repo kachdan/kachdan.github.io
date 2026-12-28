@@ -93,7 +93,7 @@ export function TheLoop() {
         >
           <p
             className={`font-sans font-semibold uppercase text-[11px] leading-[1.2] tracking-[0.08em] ${
-              step.accent ? "text-accent" : "text-caption"
+              step.accent ? "text-accent-pressed" : "text-caption"
             }`}
           >
             {step.tag}

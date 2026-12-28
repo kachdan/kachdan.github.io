@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, ExternalLink, Moon, Sun } from "lucide-react";
+import { ArrowLeft, ArrowRight, ExternalLink, Menu, Moon, Sun, X } from "lucide-react";
 import danPhoto from "@/assets/Dan_Kach.png";
 import screenCountLight from "@/assets/screen-count-light.png";
 import screenCountDark from "@/assets/screen-count-dark.png";
@@ -164,7 +164,7 @@ function NewTabIcon({ size = 14 }: { size?: number }) {
   );
 }
 
-function Hero() {
+export function Hero() {
   const contact = [
     { label: "EMAIL", value: "kachdan@gmail.com", href: "mailto:kachdan@gmail.com" },
     {
@@ -179,7 +179,7 @@ function Hero() {
     { label: "RESUME", value: "View PDF", href: "/Dan_Kachula_Resume.pdf", external: true, rel: "noopener" },
   ] as { label: string; value: string; href?: string; external?: boolean; rel?: string }[];
   return (
-    <header className="pt-32 pb-28 md:pt-44 md:pb-36">
+    <header className="pt-12 pb-14 md:pt-[72px] md:pb-[72px]">
       <Shell>
         {/* Mobile-only: photo centred above the eyebrow */}
         <div className="mb-8 flex justify-center md:hidden">
@@ -265,7 +265,7 @@ function Hero() {
 
 // Full text of every LinkedIn recommendation from Feb 2014 on, word for word,
 // including the authors' own spelling and punctuation. Do not edit.
-const testimonials = [
+export const testimonials = [
   {
     name: "Mandy Linton",
     role: "Product Experience Executive. Managed Dan for 6 years at Moody's Ratings",
@@ -368,15 +368,15 @@ const testimonials = [
   },
 ];
 
-function Testimonials() {
+export function Testimonials() {
   return (
-    <section id="recommendations" className="section-anchor bg-dark-surface py-28 md:py-36 dark:border-t dark:border-b dark:border-rule-strong">
+    <section className="min-h-screen bg-dark-surface py-16 md:py-24 dark:border-b dark:border-rule-strong">
       <Shell>
         <Reveal className="max-w-[62ch]">
           <Eyebrow onDark>WHAT IT IS LIKE TO WORK WITH ME</Eyebrow>
-          <h2 className="mt-5 font-serif font-semibold text-on-dark text-[32px] leading-[1.2] sm:text-[38px]">
+          <h1 className="mt-5 font-serif font-semibold text-on-dark text-[32px] leading-[1.2] sm:text-[38px]">
             In other people's words
-          </h2>
+          </h1>
           <p className="mt-5 text-[17px] leading-[1.65] text-[#9ba2aa] dark:text-body">
             These are unedited recommendations from people who managed me, partnered with
             me and shipped work alongside me, across 12 years and 4 companies.
@@ -423,17 +423,17 @@ function Testimonials() {
 
 /* ─── Analyst Platform ─────────────────────────────────────────────────── */
 
-function AnalystPlatform() {
+export function AnalystPlatform() {
   return (
-    <section id="case-analyst-platform" className="section-anchor py-24 md:py-32">
+    <section className="py-14 md:py-20">
       <Shell>
         <div className="flex flex-col gap-16">
           <Reveal>
             <Eyebrow>CASE STUDY 01&nbsp;&nbsp;·&nbsp;&nbsp;INTERNAL BUSINESS TOOLING</Eyebrow>
-            <TagChips tags={workCards[0].tags} className="mt-4" />
-            <h2 className="mt-5 max-w-[18ch] font-serif font-semibold text-heading text-[42px] leading-[1.1] sm:text-[50px] md:text-[62px]">
+            <TagChips tags={cardFor("analyst-platform").tags} className="mt-4" />
+            <h1 className="mt-5 max-w-[18ch] font-serif font-semibold text-heading text-[42px] leading-[1.1] sm:text-[50px] md:text-[62px]">
               Digitizing the process would have saved nothing
-            </h2>
+            </h1>
             <p className="mt-5 max-w-[800px] text-[18px] leading-[1.65] text-body">
               An internal platform at Moody's Ratings that pulled credit review, deal intake
               and rating committee work into one place. I was the only
@@ -552,17 +552,17 @@ function AnalystPlatform() {
 
 /* ─── Design System Platform ───────────────────────────────────────────── */
 
-function DesignSystemPlatform() {
+export function DesignSystemPlatform() {
   return (
-    <section id="case-design-system" className="section-anchor border-t border-rule-strong py-24 md:py-32">
+    <section className="py-14 md:py-20">
       <Shell>
         <div className="flex flex-col gap-16">
           <Reveal>
             <Eyebrow>CASE STUDY 02&nbsp;&nbsp;·&nbsp;&nbsp;ENTERPRISE DESIGN SYSTEMS</Eyebrow>
-            <TagChips tags={workCards[1].tags} className="mt-4" />
-            <h2 className="mt-5 max-w-[18ch] font-serif font-semibold text-heading text-[42px] leading-[1.1] sm:text-[50px] md:text-[62px]">
+            <TagChips tags={cardFor("enterprise-design-system").tags} className="mt-4" />
+            <h1 className="mt-5 max-w-[18ch] font-serif font-semibold text-heading text-[42px] leading-[1.1] sm:text-[50px] md:text-[62px]">
               One source of truth for 3 audiences
-            </h2>
+            </h1>
             <p className="mt-5 max-w-[800px] text-[18px] leading-[1.65] text-body">
               At Moody's Ratings I owned the design side of an internal design system, and
               pushed it from a component library into one shared place that
@@ -790,17 +790,17 @@ function ScreenStrip() {
   );
 }
 
-function PitchCountApp() {
+export function PitchCountApp() {
   return (
-    <section id="case-ai-build" className="section-anchor border-t border-rule-strong py-24 md:py-32">
+    <section className="py-14 md:py-20">
       <Shell>
         <div className="flex flex-col gap-16">
           <Reveal>
             <Eyebrow>CASE STUDY 03&nbsp;&nbsp;·&nbsp;&nbsp;DESIGNING WITH AI</Eyebrow>
-            <TagChips tags={workCards[2].tags} className="mt-4" />
-            <h2 className="mt-5 max-w-[18ch] font-serif font-semibold text-heading text-[42px] leading-[1.1] sm:text-[50px] md:text-[62px]">
+            <TagChips tags={cardFor("designing-with-ai").tags} className="mt-4" />
+            <h1 className="mt-5 max-w-[18ch] font-serif font-semibold text-heading text-[42px] leading-[1.1] sm:text-[50px] md:text-[62px]">
               The roles collapsed. Mine did not.
-            </h2>
+            </h1>
             <p className="mt-5 max-w-[800px] text-[18px] leading-[1.65] text-body">
               A pitch count app for a youth baseball team, built in September 2026 and used
               at real games. The league caps how many pitches a kid can throw
@@ -866,9 +866,9 @@ function PitchCountApp() {
           </ProseSection>
 
           <Reveal className="w-full">
-            <h3 className="max-w-[800px] font-sans font-semibold text-[20px] leading-[1.4] text-heading">
+            <h2 className="max-w-[800px] font-sans font-semibold text-[20px] leading-[1.4] text-heading">
               Where I overruled it, and where it overruled me
-            </h3>
+            </h2>
             <p className="mt-3.5 max-w-[800px] text-[16px] leading-[1.65] text-body">
               Claude built the design system in Figma, 12 component sets and 74
               states in light and dark, with every color an alias and no raw hex
@@ -883,9 +883,9 @@ function PitchCountApp() {
           </Reveal>
 
           <Reveal className="w-full">
-            <h3 className="max-w-[800px] font-sans font-semibold text-[20px] leading-[1.4] text-heading">
+            <h2 className="max-w-[800px] font-sans font-semibold text-[20px] leading-[1.4] text-heading">
               One correction, from the commit history
-            </h3>
+            </h2>
             <div className="mt-5 grid max-w-[1040px] grid-cols-1 gap-5 md:grid-cols-2">
               <figure className="rounded-[4px] border border-hairline bg-panel p-6">
                 <figcaption className="text-[12px] uppercase leading-[1.5] tracking-[0.06em] text-caption">
@@ -1035,17 +1035,17 @@ function OfficeScreen() {
   );
 }
 
-function FieldReportApp() {
+export function FieldReportApp() {
   return (
-    <section id="case-field-report" className="section-anchor border-t border-rule-strong py-24 md:py-32">
+    <section className="py-14 md:py-20">
       <Shell>
         <div className="flex flex-col gap-16">
           <Reveal>
             <Eyebrow>CASE STUDY 04&nbsp;&nbsp;·&nbsp;&nbsp;CLIENT WORK</Eyebrow>
-            <TagChips tags={workCards[3].tags} className="mt-4" />
-            <h2 className="mt-5 max-w-[18ch] font-serif font-semibold text-heading text-[42px] leading-[1.1] sm:text-[50px] md:text-[62px]">
+            <TagChips tags={cardFor("field-reporting-app").tags} className="mt-4" />
+            <h1 className="mt-5 max-w-[18ch] font-serif font-semibold text-heading text-[42px] leading-[1.1] sm:text-[50px] md:text-[62px]">
               The report was never the problem. Sharing it was.
-            </h2>
+            </h1>
             <p className="mt-5 max-w-[800px] text-[18px] leading-[1.65] text-body">
               A commercial construction subcontractor in Charlotte, with about 10
               staff, 3 foremen running daily crews and 7 active job sites. The
@@ -1231,42 +1231,55 @@ function FieldReportApp() {
   );
 }
 
-/* ─── Work index, chips, nav ───────────────────────────────────────── */
+/* ─── Work cards, chips, menu ──────────────────────────────────────── */
 
-const workCards = [
+// FlumeKit first, then the case studies in order. This order also drives the "Next" link on each page.
+export const workCards = [
   {
+    id: "flumekit",
     href: "/design-system/",
     heading: "Design System · FlumeKit",
     tags: ["Design systems", "Figma and React", "Accessibility", "Live and clickable"],
     line: "21 components and a working concept product, built from a blank page in Figma and React",
   },
   {
-    href: "#case-analyst-platform",
+    id: "analyst-platform",
+    href: "/work/analyst-platform/",
     heading: "Case Study 01 · Analyst platform",
     tags: ["Financial services", "Internal tooling", "Regulated workflows", "Sole designer"],
     line: "A daily task cut from 30 to 60 minutes to under 10, with full analyst adoption",
   },
   {
-    href: "#case-design-system",
+    id: "enterprise-design-system",
+    href: "/work/enterprise-design-system/",
     heading: "Case Study 02 · Enterprise design system",
     tags: ["Design systems", "Tokens", "Accessibility", "Angular and Tailwind"],
     line: "15 to 57 components, 400+ tokens, supporting 4 to 26 designers",
   },
   {
-    href: "#case-ai-build",
+    id: "designing-with-ai",
+    href: "/work/designing-with-ai/",
     heading: "Case Study 03 · Designing with AI",
     tags: ["AI-assisted build", "Claude and Claude Code", "0 to 1", "Field tested"],
     line: "34 tickets shipped in 11 days, live and in use at real games",
   },
   {
-    href: "#case-field-report",
+    id: "field-reporting-app",
+    href: "/work/field-reporting-app/",
     heading: "Case Study 04 · Field reporting app",
     tags: ["Client project", "Field operations", "Microsoft 365", "0 to 1"],
     line: "From a text thread to a one-tap PDF for the general contractor, designed and shipped in 6 days",
   },
 ];
 
-function TagChips({ tags, className = "" }: { tags: string[]; className?: string }) {
+/** Always look a card up by its id, never by its place in the list. */
+export function cardFor(id: string) {
+  const card = workCards.find((c) => c.id === id);
+  if (!card) throw new Error(`No work card called ${id}`);
+  return card;
+}
+
+export function TagChips({ tags, className = "" }: { tags: string[]; className?: string }) {
   return (
     <ul className={`flex flex-wrap gap-2 ${className}`}>
       {tags.map((t) => (
@@ -1281,138 +1294,112 @@ function TagChips({ tags, className = "" }: { tags: string[]; className?: string
   );
 }
 
-function WorkIndex() {
-  return (
-    <section id="work" className="section-anchor pb-8 md:pb-12">
-      <Shell>
-        <ul className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          {workCards.map((c) => (
-            <li key={c.href}>
-              <a
-                href={c.href}
-                onClick={revealAll}
-                className="group flex h-full flex-col gap-4 rounded-[4px] border border-hairline bg-panel p-8 shadow-[0_2px_8px_rgba(0,0,0,0.06)] transition-colors hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-              >
-                <h2 className="text-[17px] font-semibold leading-[1.4] text-heading transition-colors group-hover:text-accent">
-                  {c.heading}
-                </h2>
-                <TagChips tags={c.tags} />
-                <p className="text-[15px] leading-[1.6] text-body">{c.line}</p>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </Shell>
-    </section>
-  );
-}
-
-const navLinks = [
-  { id: "work", label: "Work" },
-  { id: "case-analyst-platform", label: "Analyst platform" },
-  { id: "case-design-system", label: "Design system" },
-  { id: "case-ai-build", label: "Designing with AI" },
-  { id: "case-field-report", label: "Field reporting" },
-  { id: "recommendations", label: "Recommendations" },
-  { id: "contact", label: "Contact" },
+const menuLinks: { label: string; href: string; external?: boolean }[] = [
+  { label: "Work", href: "/#work" },
+  { label: "Recommendations", href: "/recommendations/" },
+  { label: "Contact", href: "/#contact" },
+  // Opens the PDF in a new tab. No download attribute, so it shows inline.
+  { label: "Resume", href: "/Dan_Kachula_Resume.pdf", external: true },
 ];
 
-function TopNav() {
-  const [shown, setShown] = useState(false);
-  const [active, setActive] = useState<string | null>(null);
-
+/** The bar on top of every page. The light and dark switch sits on its right side. */
+export function TopBar({ back = false }: { back?: boolean }) {
+  const [open, setOpen] = useState(false);
+  const button = useRef<HTMLButtonElement>(null);
+  const bar = useRef<HTMLElement>(null);
+  const here = typeof window === "undefined" ? "" : window.location.pathname;
+  const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
   useEffect(() => {
-    const onScroll = () => {
-      const hero = document.querySelector("header");
-      setShown(!!hero && hero.getBoundingClientRect().bottom <= 0);
-      // Contact lives inside the hero, so it is never "in view" once the nav shows.
-      // A section counts as current once its top passes 40% of the way down
-      // the screen. At the very bottom the last section can never get that
-      // high, so it wins whenever the page is scrolled all the way down.
-      const sections = navLinks.slice(0, 6);
-      const line = window.innerHeight * 0.4;
-      let current: string | null = null;
-      for (const l of sections) {
-        const el = document.getElementById(l.id);
-        if (el && el.getBoundingClientRect().top <= line) current = l.id;
-      }
-      const atBottom =
-        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-      if (atBottom && current) current = sections[sections.length - 1].id;
-      setActive(current);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    if (!open) return;
+    const key = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(false); button.current?.focus(); } };
+    const away = (e: Event) => { if (!bar.current?.contains(e.target as Node)) setOpen(false); };
+    window.addEventListener("keydown", key);
+    window.addEventListener("pointerdown", away);
+    window.addEventListener("focusin", away);
     return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("keydown", key);
+      window.removeEventListener("pointerdown", away);
+      window.removeEventListener("focusin", away);
     };
-  }, []);
-
-  // On phones the links scroll sideways. Keep the current one in view.
-  const listRef = useRef<HTMLUListElement>(null);
-  useEffect(() => {
-    const list = listRef.current;
-    if (!list || !active) return;
-    const link = list.querySelector<HTMLElement>(`a[href="#${active}"]`);
-    if (!link) return;
-    const left = link.offsetLeft - list.offsetLeft;
-    const right = left + link.offsetWidth;
-    if (left < list.scrollLeft || right > list.scrollLeft + list.clientWidth) {
-      list.scrollTo({ left: Math.max(0, left - 24), behavior: "smooth" });
-    }
-  }, [active]);
-
-  return (
-    <nav
-      aria-label="Sections"
-      className={`fixed inset-x-0 top-0 z-40 h-14 border-b border-hairline bg-canvas transition-[opacity,transform] duration-300 motion-reduce:transition-none ${
-        shown ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-full opacity-0"
-      }`}
-      {...(!shown ? { inert: true } : {})}
+  }, [open]);
+  const link = (l: (typeof menuLinks)[number], className: string) => (
+    <a
+      href={l.href}
+      onClick={() => { setOpen(false); revealAll(); }}
+      aria-current={l.href === here ? "page" : undefined}
+      {...(l.external ? { target: "_blank", rel: "noopener" } : {})}
+      className={`${className} ${focus} inline-flex items-center gap-1.5 text-[14px] transition-colors hover:text-accent ${l.href === here ? "text-accent" : "text-body"}`}
     >
-      <div className="mx-auto flex h-full w-full max-w-[1440px] items-center pl-6 pr-[88px] sm:pl-10 sm:pr-[180px] lg:pl-20">
-        <ul
-          ref={listRef}
-          className="no-scrollbar flex h-full min-w-0 flex-1 items-center gap-6 overflow-x-auto whitespace-nowrap [mask-image:linear-gradient(to_right,black_80%,transparent)] md:gap-8 md:[mask-image:none]"
-        >
-          {navLinks.map((l) => (
-            <li key={l.id} className="h-full">
-              <a
-                href={`#${l.id}`}
-                onClick={revealAll}
-                aria-current={active === l.id ? "location" : undefined}
-                className={`flex h-full items-center text-[13px] leading-none transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent ${
-                  active === l.id ? "text-accent" : "text-caption"
-                }`}
-              >
-                {l.label}
-              </a>
-            </li>
-          ))}
-          <li className="h-full">
-            {/* Opens the PDF in a new tab. No download attribute, so the
-                browser shows it inline and nothing lands on the visitor's computer. */}
-            <a
-              href="/Dan_Kachula_Resume.pdf"
-              target="_blank"
-              rel="noopener"
-              className="flex h-full items-center text-[13px] leading-none text-caption transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent"
-            >
-              <span className="inline-flex items-center gap-1">
-                Resume
-                <NewTabIcon size={12} />
-              </span>
-            </a>
-          </li>
+      {l.label}
+      {l.external && <NewTabIcon size={12} />}
+    </a>
+  );
+  return (
+    <nav ref={bar} aria-label="Main" className="sticky top-0 z-40 border-b border-hairline bg-panel">
+      <div className="mx-auto flex h-14 w-full max-w-[1440px] items-center justify-between gap-4 pl-6 pr-[88px] sm:pl-10 sm:pr-[180px] lg:pl-20">
+        {back ? (
+          <a href="/#work" className={`${focus} inline-flex min-h-[44px] items-center gap-2 text-[14px] text-body transition-colors hover:text-accent`}>
+            <ArrowLeft width={16} height={16} strokeWidth={2} aria-hidden="true" />
+            All work
+          </a>
+        ) : (
+          <a href="/" className={`${focus} inline-flex min-h-[44px] items-center font-serif text-[18px] font-semibold text-heading`}>Dan Kachula</a>
+        )}
+        <ul className="hidden items-center gap-7 md:flex">
+          {menuLinks.map((l) => <li key={l.label}>{link(l, "min-h-[44px]")}</li>)}
         </ul>
+        <button
+          ref={button}
+          type="button"
+          aria-expanded={open}
+          aria-controls="site-menu"
+          onClick={() => setOpen(!open)}
+          className={`${focus} inline-flex min-h-[44px] items-center gap-2 text-[14px] text-body md:hidden`}
+        >
+          Menu
+          {open ? <X width={16} height={16} strokeWidth={2} aria-hidden="true" /> : <Menu width={16} height={16} strokeWidth={2} aria-hidden="true" />}
+        </button>
       </div>
+      <ul id="site-menu" hidden={!open} className="absolute inset-x-0 top-full border-b border-hairline bg-panel px-6 py-2 shadow-[0_12px_24px_rgba(0,0,0,0.12)] sm:px-10 md:hidden">
+        {menuLinks.map((l) => <li key={l.label} className="border-t border-hairline first:border-t-0">{link(l, "min-h-[52px] w-full")}</li>)}
+      </ul>
     </nav>
   );
 }
 
-/* ─── App root ─────────────────────────────────────────────────────────── */
+/** Page frame: texture, light and dark switch, top bar. */
+export function Page({ back, children }: { back?: boolean; children: React.ReactNode }) {
+  const { isDark, toggle } = useDarkMode();
+  useInitialHashScroll();
+  return (
+    <div className="relative min-h-screen w-full">
+      {/* Fixed grid-paper texture, behind all content, hidden from screen readers */}
+      <div aria-hidden="true" className="page-texture" />
+      <DarkModeToggle isDark={isDark} toggle={toggle} />
+      <TopBar back={back} />
+      <main>{children}</main>
+    </div>
+  );
+}
+
+/** The end of a case study: the next one, or FlumeKit after the last. */
+export function NextUp({ id }: { id: string }) {
+  const at = workCards.findIndex((c) => c.id === id);
+  const next = workCards[(at + 1) % workCards.length];
+  return (
+    <section className="border-t border-rule-strong">
+      <Shell>
+        <a href={next.href} className="group block py-14 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+          <span className="block text-[13px] text-caption">Next</span>
+          <span className="mt-2 flex items-center justify-between gap-6">
+            <span className="font-serif text-[26px] font-semibold leading-[1.2] text-heading transition-colors group-hover:text-accent md:text-[30px]">{next.heading}</span>
+            <ArrowRight width={26} height={26} aria-hidden="true" className="shrink-0 text-accent" />
+          </span>
+        </a>
+      </Shell>
+    </section>
+  );
+}
 
 /* ─── Deep links ───────────────────────────────────────────────────────── */
 
@@ -1441,25 +1428,4 @@ function useInitialHashScroll() {
       window.removeEventListener("load", jump);
     };
   }, []);
-}
-
-export default function App() {
-  const { isDark, toggle } = useDarkMode();
-  useInitialHashScroll();
-
-  return (
-    <div className="relative min-h-screen w-full">
-      {/* Fixed grid-paper texture — behind all content, hidden from screen readers */}
-      <div aria-hidden="true" className="page-texture" />
-      <DarkModeToggle isDark={isDark} toggle={toggle} />
-      <TopNav />
-      <Hero />
-      <WorkIndex />
-      <AnalystPlatform />
-      <DesignSystemPlatform />
-      <PitchCountApp />
-      <FieldReportApp />
-      <Testimonials />
-    </div>
-  );
 }

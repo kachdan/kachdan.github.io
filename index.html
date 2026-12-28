@@ -14,6 +14,10 @@
     <meta property="og:image" content="https://kachdan.com/social-image.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://kachdan.com/social-image.png" />
+    <!-- Case studies used to be sections of this page. Links people already have still land in the right place. -->
+    <script>
+      (function(){var to={"#case-analyst-platform":"analyst-platform","#case-design-system":"enterprise-design-system","#case-ai-build":"designing-with-ai","#case-field-report":"field-reporting-app"},go=function(){var p=to[location.hash];if(p)location.replace("/work/"+p+"/")};go();addEventListener("hashchange",go)})();
+    </script>
     <!-- The site loads in light mode. The toggle switches to dark for this visit only. -->
     <!-- Microsoft Clarity, project kachdan.com portfolio (z91ei7wmsr). Visitor analytics: heatmaps and session recordings. -->
     <script type="text/javascript">
@@ -26,6 +30,6 @@
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <script type="module" src="/src/home.tsx"></script>
   </body>
 </html>

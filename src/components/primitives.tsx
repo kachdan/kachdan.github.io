@@ -84,9 +84,9 @@ export function ProseSection({
 }) {
   return (
     <Reveal className="w-full">
-      <h3 className="max-w-[800px] font-sans font-semibold text-[20px] leading-[1.4] text-heading">
+      <h2 className="max-w-[800px] font-sans font-semibold text-[20px] leading-[1.4] text-heading">
         {heading}
-      </h3>
+      </h2>
       <p className="mt-3.5 max-w-[800px] text-[16px] leading-[1.65] text-body">
         {children}
       </p>
