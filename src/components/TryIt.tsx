@@ -71,6 +71,8 @@ function ChangeOneToken({ isDark }: { isDark: boolean }) {
   const byColor = brand === "violet" ? [] : isDark ? use.dark : use.light;
   const changed = new Set([...byColor, ...(corner === 6 ? [] : use.corner)]).size;
   const now = brands.find((b) => b.id === brand)!;
+  // "Put it back" goes away once it is pressed, so the keyboard returns to the first choice.
+  const first = useRef<HTMLFieldSetElement>(null);
   return (
     <article aria-labelledby="demo-token" className="flex flex-col gap-6">
       <DemoIntro id="demo-token" title="Change one token"
@@ -79,7 +81,7 @@ function ChangeOneToken({ isDark }: { isDark: boolean }) {
       {/* On a phone Outpost sits right under the choices, so the change happens in view. */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[280px_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-10 lg:gap-y-5">
         <div className="flex flex-col gap-5">
-          <fieldset>
+          <fieldset ref={first}>
             <legend className="mb-2 text-[14px] font-semibold text-heading">Brand color</legend>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-2">
               {brands.map((b) => (
@@ -114,7 +116,7 @@ function ChangeOneToken({ isDark }: { isDark: boolean }) {
               {changed > 0 && `${changed} of ${use.total} components changed. 0 were edited by hand.`}
             </p>
             {changed > 0 && (
-              <button type="button" onClick={() => { setBrand("violet"); setCorner(6); }}
+              <button type="button" onClick={() => { setBrand("violet"); setCorner(6); first.current?.querySelector("input")?.focus({ preventScroll: true }); }}
                 className="inline-flex min-h-[44px] items-center text-[15px] font-medium text-accent underline underline-offset-4 hover:text-accent-pressed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Put it back</button>
             )}
           </div>
@@ -258,6 +260,7 @@ function TryToBreakIt({ isDark }: { isDark: boolean }) {
   const [run, setRun] = useState(0);
   // How many checks have answered so far. They go one by one and stop at the one that fails.
   const [answered, setAnswered] = useState(checks.length);
+  const list = useRef<HTMLDivElement>(null);
   const cut = shortcuts.find((c) => c.id === picked);
   const last = cut ? cut.fails + 1 : checks.length;
 
@@ -277,11 +280,11 @@ function TryToBreakIt({ isDark }: { isDark: boolean }) {
 
   return (
     <article aria-labelledby="demo-break" className="flex flex-col gap-6">
-      <DemoIntro id="demo-break" title="Go ahead, try to break it"
+      <DemoIntro id="demo-break" title="Take a shortcut"
         problem="Someone is in a hurry and takes a shortcut."
         todo="Pick a shortcut and see if it gets through." />
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[360px_minmax(0,1fr)] lg:gap-10">
-        <div className="flex flex-col items-start gap-2">
+        <div ref={list} className="flex flex-col items-start gap-2">
           {shortcuts.map((c) => (
             <button key={c.id} type="button" aria-pressed={picked === c.id} onClick={() => pick(c.id)}
               className="min-h-[56px] w-full rounded-[6px] border border-rule bg-panel px-4 py-3 text-left text-[15px] font-medium leading-[1.4] text-heading transition-colors hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent aria-pressed:border-heading aria-pressed:shadow-[inset_0_0_0_1px_var(--color-heading)]">
@@ -290,7 +293,7 @@ function TryToBreakIt({ isDark }: { isDark: boolean }) {
           ))}
           <div className="min-h-[44px]">
             {picked && (
-              <button type="button" onClick={() => pick(null)}
+              <button type="button" onClick={() => { list.current?.querySelector<HTMLElement>("[aria-pressed=true]")?.focus({ preventScroll: true }); pick(null); }}
                 className="inline-flex min-h-[44px] items-center text-[15px] font-medium text-accent underline underline-offset-4 hover:text-accent-pressed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Undo</button>
             )}
           </div>
