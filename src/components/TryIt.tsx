@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import use from "virtual:token-use";
-import { Check } from "lucide-react";
-import { Button } from "../flumekit";
+import { Check, X } from "lucide-react";
+import { Button, Checkbox } from "../flumekit";
 
 /* "Try it yourself" on the design system page. Copy approved by Dan, Dec 28, 2026. */
 
@@ -243,6 +243,109 @@ function FollowOneChange({ isDark }: { isDark: boolean }) {
   );
 }
 
+/* ─── Demo 3 ─── */
+
+// Each shortcut was tried for real in a copy of FlumeKit on Dec 28, 2026. `fails` is the check that caught it.
+const shortcuts = [
+  { id: "color", fails: 1, name: "Use a color that isn’t in the system", verdict: "Stopped.", why: "This color isn’t a token.", fix: "Pick one from the system." },
+  { id: "label", fails: 3, name: "Remove a label", verdict: "Stopped.", why: "A screen reader can’t tell what this checkbox is for.", fix: "Add a label." },
+  { id: "figma", fails: 0, name: "Add an option only in Figma", verdict: "Caught by Token Sync.", why: "This option is in Figma but not in the spec.", fix: "Add it to the spec or take it out." },
+];
+const checks = ["Token Sync", "Colors", "Specs", "Accessibility"];
+
+function TryToBreakIt({ isDark }: { isDark: boolean }) {
+  const [picked, setPicked] = useState<string | null>(null);
+  const [run, setRun] = useState(0);
+  // How many checks have answered so far. They go one by one and stop at the one that fails.
+  const [answered, setAnswered] = useState(checks.length);
+  const cut = shortcuts.find((c) => c.id === picked);
+  const last = cut ? cut.fails + 1 : checks.length;
+
+  useEffect(() => {
+    if (!run) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setAnswered(last); return; }
+    setAnswered(0);
+    const timers = Array.from({ length: last }, (_, i) => window.setTimeout(() => setAnswered(i + 1), 450 + i * 380));
+    return () => timers.forEach(window.clearTimeout);
+  }, [run, last]);
+
+  const pick = (id: string | null) => { setPicked(id); setAnswered(0); setRun((n) => n + 1); };
+  const done = answered >= last;
+  const badColor = picked === "color" ? { "--fk-color-action-primary-top": "#c2185b", "--fk-color-action-primary": "#c2185b", "--fk-color-action-primary-text": "#ffffff" } : {};
+  const sizes = ["Small", "Medium", "Large"];
+  const chip = "rounded-[4px] border px-2 py-[2px] text-[13px]";
+
+  return (
+    <article aria-labelledby="demo-break" className="flex flex-col gap-6">
+      <DemoIntro id="demo-break" title="Go ahead, try to break it"
+        problem="Someone is in a hurry and takes a shortcut."
+        todo="Pick a shortcut and see if it gets through." />
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[360px_minmax(0,1fr)] lg:gap-10">
+        <div className="flex flex-col items-start gap-2">
+          {shortcuts.map((c) => (
+            <button key={c.id} type="button" aria-pressed={picked === c.id} onClick={() => pick(c.id)}
+              className="min-h-[56px] w-full rounded-[6px] border border-rule bg-panel px-4 py-3 text-left text-[15px] font-medium leading-[1.4] text-heading transition-colors hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent aria-pressed:border-heading aria-pressed:shadow-[inset_0_0_0_1px_var(--color-heading)]">
+              {c.name}
+            </button>
+          ))}
+          <div className="min-h-[44px]">
+            {picked && (
+              <button type="button" onClick={() => pick(null)}
+                className="inline-flex min-h-[44px] items-center text-[15px] font-medium text-accent underline underline-offset-4 hover:text-accent-pressed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Undo</button>
+            )}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 overflow-hidden rounded-[8px] border border-rule bg-panel sm:grid-cols-2">
+          <div className="flex min-h-[196px] items-center justify-center border-b border-rule p-6 sm:min-h-[300px] sm:border-r sm:border-b-0"
+            style={{ background: isDark ? "#0b1226" : "#faf9f7" }}>
+            {picked === "figma" ? (
+              <dl className="grid w-full max-w-[260px] gap-4 text-[13px]" style={{ color: isDark ? "#c3c9d4" : "#4b5468" }}>
+                {[{ t: "In Figma", o: [...sizes, "Extra large"] }, { t: "In the spec", o: sizes }].map((g) => (
+                  <div key={g.t}><dt className="mb-2 font-semibold">{g.t}</dt>
+                    <dd className="flex flex-wrap gap-1">{g.o.map((o) => (
+                      <span key={o} className={chip} style={o === "Extra large" ? { borderColor: isDark ? "#f49a9a" : "#c62828", color: isDark ? "#f8c4c4" : "#a11f1f", fontWeight: 600 } : { borderColor: isDark ? "#6b7487" : "#98a1b2" }}>{o}</span>
+                    ))}</dd></div>
+                ))}
+              </dl>
+            ) : (
+              <div inert data-theme={isDark ? "dark" : "light"} className="flex flex-col items-start gap-5" style={{ color: isDark ? "#fff" : "#0b1226", ...badColor } as React.CSSProperties}>
+                <Checkbox id="demo-break-box" label={picked === "label" ? undefined : "Critical"} defaultChecked />
+                <Button size="md">New incident</Button>
+              </div>
+            )}
+          </div>
+          <div className="flex flex-col gap-5 p-5 sm:p-6">
+            <ul className="flex flex-col gap-2 text-[15px] text-heading">
+              {checks.map((c, i) => {
+                const bad = cut?.fails === i && answered > i, ok = !bad && answered > i;
+                return (
+                  <li key={c} className={`flex items-center gap-3 ${bad ? "font-semibold" : ""}`}>
+                    <span aria-hidden="true" className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${bad ? "bg-[#c62828] text-white" : ok ? "bg-[#167a3e] text-white" : "border border-rule-strong"}`}>
+                      {bad ? <X width={13} height={13} strokeWidth={3} /> : ok ? <Check width={13} height={13} strokeWidth={3} /> : null}
+                    </span>
+                    {c}<span className="sr-only">{bad ? ", failed" : ok ? ", passed" : ", not run"}</span>
+                  </li>
+                );
+              })}
+            </ul>
+            <div role="status" className="mt-auto flex min-h-[132px] flex-col justify-end gap-3">
+              {done && cut && (
+                <p className="text-[15px] leading-[1.55] text-body"><strong className="block text-[17px] text-heading">{cut.verdict}</strong>{cut.why} {cut.fix}</p>
+              )}
+              {done && picked !== "figma" && (
+                <p className={`rounded-[6px] px-4 py-3 text-center text-[15px] font-semibold ${cut ? "border border-rule-strong text-heading" : "bg-[#167a3e] text-white"}`}>
+                  {cut ? "Merge is blocked" : "Ready to merge"}
+                </p>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+}
+
 export function TryIt({ isDark }: { isDark: boolean }) {
   return (
     <section aria-labelledby="try-it" className="flex flex-col gap-12 border-t border-rule-strong pt-12">
@@ -252,6 +355,7 @@ export function TryIt({ isDark }: { isDark: boolean }) {
       </div>
       <ChangeOneToken isDark={isDark} />
       <FollowOneChange isDark={isDark} />
+      <TryToBreakIt isDark={isDark} />
     </section>
   );
 }
